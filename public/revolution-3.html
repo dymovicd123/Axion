@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Cylindrical shells and method selection | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/course-revolution.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-limits-meta.js">
+  </script>
+  <script defer="" src="assets/course-applied-meta.js">
+  </script>
+  <script defer="" src="assets/course-revolution-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-revolution-model.js">
+  </script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script>
+  <script defer src="assets/revolution-mesh.js"></script>
+  <script defer src="assets/revolution-three.js"></script>
+  <script defer src="assets/workshop-math.js"></script>
+  <script defer src="assets/algebra-workshop-model.js"></script>
+  <script defer src="assets/workshop-ui.js"></script>
+  <script defer src="assets/revolution-workshop-model.js"></script>
+  <script defer src="assets/revolution-workshop-ui.js"></script>
+  <script defer="" src="assets/course-revolution-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ </head>
+ <body data-lesson="revolution-3" data-page="lesson">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Solids of revolution
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="revolution-1.html">
+        1. Disks and slicing
+       </a>
+      </li>
+      <li>
+       <a href="revolution-2.html">
+        2. Washers and shifted axes
+       </a>
+      </li>
+      <li class="current">
+       <a href="revolution-3.html">
+        3. Cylindrical shells and method selection
+       </a>
+       <nav class="lesson-outline">
+        <a href="#shell">
+         Why a strip becomes a cylindrical shell
+        </a>
+        <a href="#methods">
+         Choose a method before integrating
+        </a>
+        <a href="#shell-build">
+         Compare two decompositions of a solid
+        </a>
+        <a href="#survey-workshop">Measure what cannot be integrated directly</a>
+<a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="revolution-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="5" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Solids of revolution
+     </div>
+     <p class="eyebrow">
+      Lesson 3 of 3
+     </p>
+     <h1>
+      Cylindrical shells and method selection
+     </h1>
+     <p class="lead">
+      Use strips parallel to the axis, derive the shell formula, and solve the same volume with two independent methods.
+     </p>
+     <p class="rw-jump"><a class="secondary" href="#survey-workshop">Applied workshop: Estimate a scanned vessel →</a></p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+    <section class="lesson-section" id="shell">
+     <h2>
+      1. Why a strip becomes a cylindrical shell
+     </h2>
+     <p>
+      A vertical strip parallel to the y-axis, at x&gt;0, has height h(x) and small width Δx. Rotating the strip produces a thin cylindrical shell. The shell is not a disk: it is a thin layer wrapped around the axis. Its circumference is 2πx and its height is h(x).
+     </p>
+     <figure class="rev-theory-figure" data-rev-theory="shell">
+     </figure>
+     <p>
+      Cut the shell along a vertical line and imagine unrolling it. For a thin shell the unrolled layer is approximately a rectangular block with dimensions 2πr, h and Δr. Its volume is approximately 2πrhΔr. More precisely, for a shell of constant height with inner radius r−Δr/2 and outer radius r+Δr/2, subtraction of cylinder volumes gives exactly 2πrhΔr.
+     </p>
+     <div class="equation">
+      V = 2π∫
+      <sub>
+       a
+      </sub>
+      <sup>
+       b
+      </sup>
+      r(t)h(t) dt
+     </div>
+     <p>
+      The radius r is the perpendicular distance to the axis, while the height is the length of the generating segment parallel to it. When rotating about x=k and the region stays on one side, r(x)=|x−k|. If the region crosses the axis, opposite strips can sweep overlapping shells; do not count both automatically.
+     </p>
+     <div class="worked">
+      <h3>
+       Worked example: shells around y-axis
+      </h3>
+      <p>
+       Rotate 0≤x≤3, 0≤y≤3−x about the y-axis. A vertical strip has radius x and height 3−x. V=2π∫₀³ x(3−x) dx = 2π[3x²/2−x³/3]₀³=9π. This is a cone of radius 3 and height 3, agreeing with V=πr²h/3.
+      </p>
+     </div>
+     <form class="exercise" data-exercise="shell-height">
+      <div class="exercise-head">
+       <h3>
+        Set up a shell integral
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Rotate 1≤x≤3, 0≤y≤x about the y-axis. Enter radius, height, integrand including the factor 2 but not π, and V/π.
+      </p>
+      <div class="fields">
+       <label>
+        r(x)
+        <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+       </label>
+       <label>
+        h(x)
+        <input autocomplete="off" maxlength="60" name="height" required="" spellcheck="false"/>
+       </label>
+       <label>
+        2rh
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+       </label>
+       <label>
+        V/π
+        <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+       </label>
+      </div>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="methods">
+     <h2>
+      2. Choose a method before integrating
+     </h2>
+     <p>
+      Disks and washers use strips perpendicular to the rotation axis. Shells use strips parallel to it. Both methods describe the same volume when applied correctly, but the algebra can be very different.
+     </p>
+     <table class="lesson-table">
+      <thead>
+       <tr>
+        <th>
+         Rotation axis
+        </th>
+        <th>
+         Disks / washers
+        </th>
+        <th>
+         Shells
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         Horizontal
+        </td>
+        <td>
+         Vertical strips, dx
+        </td>
+        <td>
+         Horizontal strips, dy
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Vertical
+        </td>
+        <td>
+         Horizontal strips, dy
+        </td>
+        <td>
+         Vertical strips, dx
+        </td>
+       </tr>
+      </tbody>
+     </table>
+     <p>
+      Pick a method by asking which direction expresses the region as a single simple segment. If a function is given as y=f(x), a vertical strip often avoids having to solve for x. A horizontal strip may require finding an inverse function or splitting a region. The easiest method depends on the particular boundaries, not on the appearance of the final solid.
+     </p>
+     <div class="worked">
+      <h3>
+       Worked example: two integrals for one solid
+      </h3>
+      <p>
+       Rotate 0≤x≤2, 0≤y≤2−x about the y-axis. Shells: r=x, h=2−x; V/π=∫₀²(4x−2x²)dx=8/3.
+      </p>
+      <p>
+       Disks: solve y=2−x for x=2−y. A horizontal segment extends from x=0 to x=2−y, so V/π=∫₀²(2−y)²dy=8/3. These two integrals have different integrands and describe the same cone. The agreement is a check on the setup, not a coincidence.
+      </p>
+     </div>
+     <p>
+      <strong>
+       Common error:
+      </strong>
+      using shell circumference 2πr but squaring the radius as in a disk. The shell volume uses circumference × height × radial thickness. Each factor has a different geometric role.
+     </p>
+     <form class="exercise" data-exercise="shell-shift">
+      <div class="exercise-head">
+       <h3>
+        Choose a shifted axis
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Rotate 0≤x≤2, 0≤y≤x+1 around x=−1. Enter r, h, the shell integrand without π, and V/π.
+      </p>
+      <div class="fields">
+       <label>
+        r(x)
+        <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+       </label>
+       <label>
+        h(x)
+        <input autocomplete="off" maxlength="60" name="height" required="" spellcheck="false"/>
+       </label>
+       <label>
+        2rh
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+       </label>
+       <label>
+        V/π
+        <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+       </label>
+      </div>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="shell-build">
+     <h2>
+      3. Compare two decompositions of a solid
+     </h2>
+     <p>
+      In the investigation, the same paraboloid is viewed as a set of concentric cylindrical shells and a stack of horizontal disks. A shell at a fixed radius is tall near the centre and short near the outer edge; a horizontal disk is wide at the bottom and narrow at the top. The pieces fill the same region in different directions.
+     </p>
+     <p>
+      To check that the two integrals really represent the same solid, derive each independently: use the original height function for shells, and solve the boundary equation for the outer disk radius. The two exact volumes must agree. Numerical estimates are helpful for checking scale, but they are not replacements for integration.
+     </p>
+     <form class="exercise rev-workspace" data-exercise="shell-compare" data-rev-kind="shell">
+      <div class="exercise-head">
+       <h3>
+        Guided integral practice
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Rotate 0 ≤ x ≤ 2, 0 ≤ y ≤ 4 − x² about the y-axis. Construct a vertical strip at x = 1. Assemble concentric shells, then decompose the same solid into horizontal disks and verify both exact integrals.
+      </p>
+      <nav aria-label="Construction stages" class="rev-stage-nav">
+      </nav>
+      <section class="rev-stage" data-stage="1">
+       <h4>
+        1. Construct the generating segment
+       </h4>
+       <p>
+        The rotation axis is fixed by the problem. Select the two ends of a strip of the shaded region at x=1. The orange segment rotates into a section in the 3D view. Identify the type of section using the menu; you can select the endpoints in either order.
+       </p>
+       <div class="fields rev-geometry">
+        <label>
+         Rotation axis
+         <select name="axis" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="x-axis">
+           x-axis (y = 0)
+          </option>
+          <option value="y-axis">
+           y-axis (x = 0)
+          </option>
+          <option value="y=-1">
+           y = −1
+          </option>
+         </select>
+        </label>
+        <label>
+         Generating strip
+         <select name="direction" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="horizontal">
+           Horizontal
+          </option>
+          <option value="vertical">
+           Vertical
+          </option>
+         </select>
+        </label>
+        <label>
+         Volume method
+         <select name="method" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="disk">
+           Disk
+          </option>
+          <option value="washer">
+           Washer
+          </option>
+          <option value="shell">
+           Cylindrical shell
+          </option>
+         </select>
+        </label>
+       </div>
+       <div data-rev-tool="construct">
+       </div>
+       <input name="first" required="" type="hidden"/>
+       <input name="second" required="" type="hidden"/>
+       <div class="fields">
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="2">
+       <h4>
+        2. Inspect the solid and derive the integral
+       </h4>
+       <p>
+        Rotate the model with the mouse; use the cutaway to inspect the representative piece. Express all functions using x. Enter the entire volume integrand except π (include the factor 2 for shells). Do not substitute the sample coordinate into the symbolic functions.
+       </p>
+       <div data-rev-tool="inspect">
+       </div>
+       <div class="fields">
+        <label>
+         Shell radius in x
+         <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Shell height in x
+         <input autocomplete="off" maxlength="60" name="secondFunction" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Shell radius at x=1
+         <input autocomplete="off" maxlength="60" name="sampleR" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Shell height at x=1
+         <input autocomplete="off" maxlength="60" name="sampleOther" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Lower integration limit
+         <input autocomplete="off" maxlength="60" name="lower" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Upper integration limit
+         <input autocomplete="off" maxlength="60" name="upper" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Volume integrand / π in x
+         <input autocomplete="off" maxlength="60" name="integrand" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="3">
+       <h4>
+        3. Assemble and compare approximations
+       </h4>
+       <p>
+        Construct all four midpoint pieces on the plane, then refine the partition to eight pieces. You can inspect a piece in 3D, remove it, and rebuild. Use the measured piece volumes to calculate both finite sums (exact fractions or terminating decimals). Finally integrate your formula.
+       </p>
+       <div data-rev-tool="assemble">
+       </div>
+       <input name="mask4" required="" type="hidden"/>
+       <input name="mask8" required="" type="hidden"/>
+       <div class="fields">
+        <label>
+         4-piece estimate / π
+         <input autocomplete="off" maxlength="60" name="estimate4" required="" spellcheck="false"/>
+        </label>
+        <label>
+         8-piece estimate / π
+         <input autocomplete="off" maxlength="60" name="estimate8" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Antiderivative in x (constant 0)
+         <input autocomplete="off" maxlength="60" name="primitive" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Exact V/π
+         <input autocomplete="off" maxlength="60" name="volume" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="4">
+       <h4>
+        4. Rebuild the same solid with disks
+       </h4>
+       <p>
+        Switch to the disk decomposition. Inspect horizontal cross-sections at different heights. Derive the alternative formula by solving the parabola for its nonnegative x-coordinate. Enter the squared radius, bounds and exact volume independently.
+       </p>
+       <div data-rev-tool="compare">
+       </div>
+       <div class="fields">
+        <label>
+         Disk area / π in y
+         <input autocomplete="off" maxlength="60" name="diskArea" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Lower y bound
+         <input autocomplete="off" maxlength="60" name="diskLow" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Upper y bound
+         <input autocomplete="off" maxlength="60" name="diskHigh" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Disk V/π
+         <input autocomplete="off" maxlength="60" name="diskVolume" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <button class="primary" type="submit">
+       Save completed investigation
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="survey-workshop">
+<h2>4. Measure what cannot be integrated directly</h2>
+<p>When an equation for a surface is unavailable, a volume may still be estimated from measured cross-sectional areas. For slices perpendicular to the axis, the midpoint rule uses the area at the centre of each interval multiplied by its width. Unequal widths are allowed: V ≈ Σ A(mᵢ) Δxᵢ.</p><div class="worked"><h3>Worked example: a nonuniform partition</h3><p>Take intervals [0,1] and [1,3] with measured midpoint areas 4π and 9π cm². Their widths are 1 and 2 cm. The volume estimate is 4π×1+9π×2=22π cm³, not (4π+9π)×3/2. If a calibrated reference is 23π cm³, the relative error is |22−23|/23 ×100 ≈4.35%.</p><p>Use more cuts in regions where the area changes rapidly. More slices usually help, but each measurement costs time. In this workshop the geometry is given as a scan, so the task is to estimate rather than find an exact antiderivative. The same volume could be found using shells if an appropriate radial equation were available.</p></div>
+<form class="exercise rotation-workshop" data-exercise="survey-volume" data-rotation-workshop="survey-volume">
+    <div class="exercise-head"><h3>Workshop: estimate a scanned vessel</h3><span class="exercise-state"></span></div>
+    <p class="rw-brief">A 4 cm tall solid has a curved profile. The calibrated reference volume is 16.8π cm³. Estimate its volume using measured disks, first with two intervals, then with at most eight intervals. Achieve a relative error of at most 2%.</p>
+    <div class="rw-workspace" data-rw-view></div><div class="rw-panel"><h4>1. Read the original measurements</h4><p>The two starting intervals are [0,2] and [2,4]. Multiply each midpoint area by its interval width and add. The table uses A/π so the volume answer is also divided by π.</p><div data-rw-coarse></div><label>Original estimate / π (cm³)<input type="text" name="coarse" required autocomplete="off" maxlength="60" ></label></div><div class="rw-panel"><h4>2. Choose your own measurement positions</h4><p>Click a height on the profile or select a cut position; then press Add cut or Remove cut. A new measurement is taken at the midpoint of each interval. Select a table row to inspect its disk in 3D. Keep the original cut at 2 cm; you can add up to six further cuts.</p><input type="hidden" name="partition" value="0,2,4"><div class="rw-controls" data-rw-controls></div><div class="rw-table" data-rw-table></div></div><div class="rw-panel"><h4>3. Calculate and compare</h4><p>Sum the measured areas × widths. Relative error (%) = 100 × |estimate − 16.8| / 16.8. If your error is too high, refine the partition and recalculate.</p></div>
+    <div class="fields rw-answers"><label>Refined estimate / π (cm³; 4 decimal places)<input type="text" name="estimate" required autocomplete="off" maxlength="60" ></label><label>Relative error (%; 2 decimal places)<input type="text" name="error" required autocomplete="off" maxlength="60" ></label></div>
+    <button class="primary" type="submit">Check solution</button>
+    <p class="feedback" role="status"></p>
+</form>
+</section>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Independent assessment
+      </h2>
+      <p>
+       Work without the construction workspace. Enter exact numbers or fractions. For volume, enter the coefficient of π, not π itself. Use the variable shown in each expression.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="shell-a">
+       <legend>
+        Problem 1 · Radius and height
+       </legend>
+       <p>
+        Rotate 0≤x≤2, x≤y≤4 about the y-axis. Enter r, h and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         r(x)
+         <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+        </label>
+        <label>
+         h(x)
+         <input autocomplete="off" maxlength="60" name="height" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="shell-b">
+       <legend>
+        Problem 2 · Horizontal rotation
+       </legend>
+       <p>
+        Rotate a region about the x-axis using shells. Enter the strip direction (horizontal or vertical) and integration variable (x or y).
+       </p>
+       <div class="fields">
+        <label>
+         Direction
+         <input autocomplete="off" maxlength="60" name="direction" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Variable
+         <input autocomplete="off" maxlength="60" name="variable" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="shell-c">
+       <legend>
+        Problem 3 · Compare methods
+       </legend>
+       <p>
+        Rotate 0≤x≤3, 0≤y≤9−x² about the y-axis. Enter the shell integrand without π in x, the disk area without π in y, and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         2rh
+         <input autocomplete="off" maxlength="60" name="shell" required="" spellcheck="false"/>
+        </label>
+        <label>
+         R(y)²
+         <input autocomplete="off" maxlength="60" name="disk" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="primary" href="revolution-final.html">
+      Next: Final assessment →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

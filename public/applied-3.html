@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accumulation and motion | Axion</title>
+    <link rel="stylesheet" href="assets/course.css">
+    <link rel="stylesheet" href="assets/math-field.css">
+    <link rel="stylesheet" href="assets/course-applied.css">
+    <script defer src="assets/course-limits-meta.js"></script>
+    <script defer src="assets/course-applied-meta.js"></script>
+    <script defer src="assets/expression.js"></script>
+    <script defer src="assets/math-field.js"></script>
+    <script defer src="assets/course-applied-ui.js"></script>
+    <script defer src="assets/course.js"></script>
+</head>
+<body data-page="lesson" data-lesson="applied-3">
+    <header id="course-header"></header>
+    <div class="lesson-shell">
+        <aside class="course-sidebar">
+            <a class="back-link" href="index.html">← All courses</a>
+            <details class="course-outline" open>
+                <summary>Applied calculus</summary>
+                <ol class="outline-lessons">
+                    <li><a href="applied-1.html">1. Optimisation</a></li>
+                    <li><a href="applied-2.html">2. Related rates</a></li>
+                    <li class="current"><a href="applied-3.html">3. Accumulation and motion</a>
+                                        <nav class="lesson-outline" aria-label="Lesson sections">
+                                            <a href="#accumulation">From rates to accumulated change</a>
+                                            <a href="#motion">Displacement versus total distance</a>
+                                            <a href="#averages">Average value and net change</a>
+                                            <a href="#assessment">Assessment</a>
+                                        </nav>
+                                    </li>
+                    <li><a href="applied-final.html">Final assessment</a></li>
+                </ol>
+            </details>
+            <div class="sidebar-progress">
+                <span id="sidebar-status">Loading progress…</span>
+                <progress id="lesson-progress" max="4" value="0"></progress>
+                <small id="sidebar-assessment">Assessment not completed</small>
+            </div>
+        </aside>
+        <main class="lesson-main" id="top">
+            <div class="lesson-header">
+                <div class="breadcrumb"><a href="index.html">Mathematics</a> / Applied calculus</div>
+                <p class="eyebrow">Lesson 3 of 3</p>
+                <h1>Accumulation and motion</h1>
+                <p class="lead">Recover total change from a varying rate, distinguish signed change from distance, and apply the fundamental theorem of calculus.</p>
+                <p class="connection-status" id="connection-status" role="status"></p>
+            </div>
+            <section class="lesson-section" id="accumulation">
+                <h2>1. From rates to accumulated change</h2>
+                <p>Suppose a rate r(t) describes change per unit time. Over a short interval of length Δt, the change is approximately r(t)Δt. Adding these products across a partition and letting the largest interval shrink gives the definite integral ∫ₐᵇ r(t) dt. Its units are rate units multiplied by time units.</p><p>If Q′(t) = r(t) and r is continuous, the fundamental theorem of calculus gives ∫ₐᵇ r(t) dt = Q(b) − Q(a). An initial amount Q(a) is needed to find the final amount, not just its change. Positive rate contributes positive change; negative rate contributes negative change.</p>
+                <p><strong>Antiderivative reminder.</strong> A function F is an antiderivative of r when F′ = r. For non-negative integer n, an antiderivative of tⁿ is tⁿ⁺¹/(n + 1) + C. The same constant appears in F(b) and F(a), so it cancels in the definite integral. For instance, the integral of t² from 1 to 3 is (27 − 1)/3 = 26/3.</p>
+                <div class="worked"><h3>Worked example: water inflow</h3><p>A tank initially holds 20 L. Its net inflow is r(t) = 2t + 3 L/min, for 0 ≤ t ≤ 4. The accumulated inflow is [t² + 3t]₀⁴ = 16 + 12 = 28 L. The tank holds 48 L at t = 4. The expression r(4) = 11 L/min is a rate, not the added volume.</p></div>
+                <p>For a constant rate, the area under the graph is a rectangle. For a linear rate, it is a trapezoid or signed triangles. Integration generalises this to curved rate graphs.</p>
+                <div class="applied-theory"><h3>From small increments to the integral</h3><p>Divide a time interval [a,b] into n subintervals. Over one short subinterval of length Δt, the change in amount is approximately r(tᵢ)Δt. Adding gives a Riemann sum Σr(tᵢ)Δt. For a continuous rate, the sum approaches the definite integral as the largest subinterval tends to zero. The product of rate and time has the units of an amount; a signed negative rate subtracts from the amount.</p><h3>Two forms of the fundamental theorem</h3><p>If Q(t)=Q₀+∫ₐᵗ r(u)du and r is continuous, then Q′(t)=r(t). Conversely, if F′=r, then ∫ₐᵇr(t)dt=F(b)−F(a). The first statement constructs an accumulated quantity from its rate. The second lets us compute that accumulation without taking an enormous sum. The arbitrary constant of an antiderivative cancels in F(b)−F(a).</p><div class="worked"><h3>Example: a changing balance</h3><p>Suppose a reservoir starts with 12 L and has net flow r(t)=4−t L/min over [0,6]. The rate changes sign at 4 min. An antiderivative is F(t)=4t−t²/2, so the net change is F(6)−F(0)=6 L. The reservoir contains 18 L after 6 min. It contained 20 L at t=4, so the final amount is not the maximum. The integral describes accumulated change, while the sign of the rate identifies increasing and decreasing intervals.</p></div></div>
+                <form class="exercise" data-exercise="flow">
+                    <div class="exercise-head"><h3>Recover an amount from its rate</h3><span class="exercise-state"></span></div>
+                    <p>A tank contains 10 L at t = 0. Its net inflow is r(t) = 4t + 2 L/min over [0,3]. Enter an antiderivative with zero constant (use x in place of t), the added volume and the final amount.</p>
+                    <div class="fields">
+                        <label>Antiderivative in x, C = 0<input name="primitive" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Added volume (L)<input name="change" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Final volume (L)<input name="final" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                    </div>
+                    <button type="submit" class="primary">Check answer</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="motion">
+                <h2>2. Displacement versus total distance</h2>
+                <p>For position s(t), velocity is v(t) = s′(t) and acceleration is a(t) = v′(t). Integrating velocity yields displacement, the signed change in position. Total distance instead adds all motion regardless of direction. If velocity changes sign, split the integral at each zero where direction changes.</p><div class="equation">Displacement = ∫ₐᵇ v(t) dt<br>Distance = ∫ₐᵇ |v(t)| dt</div>
+                <div class="worked"><h3>Worked example: reversing direction</h3><p>Let v(t) = 2t − 4 m/s over [0,5]. Velocity is negative until t = 2 and positive thereafter. The signed area on [0,2] is −4 m; on [2,5] it is 9 m. Displacement = −4 + 9 = 5 m, but distance = 4 + 9 = 13 m. If s(0) = 3 m then s(5) = 8 m.</p><p>Average velocity is displacement divided by duration (1 m/s here). Average speed is distance divided by duration (2.6 m/s). They are equal only when there is no cancellation in the signed motion, up to absolute value.</p></div>
+                <p>A zero velocity does not always mean a reversal. Check signs on both sides of the zero. The graph's vertical axis is velocity, not position; its signed area gives position change.</p>
+                <div class="applied-theory"><h3>Reading a velocity graph as a journey</h3><p>Velocity is the derivative of position: v(t)=s′(t). A velocity graph is not the shape of the travelled path. A horizontal segment means constant velocity, a rising line means positive acceleration, and the graph below the time axis means motion in the negative direction. A decreasing velocity can still be positive, so it does not necessarily mean that the object is moving backward.</p><svg viewBox="0 0 440 190" role="img" aria-label="Example velocity graph with positive and negative triangular areas" style="width:100%;max-height:220px"><path d="M52 20 V168 M52 100 H400" stroke="var(--axis)" fill="none" stroke-width="1.5"/><path d="M52 100 L52 140 L168 100 Z" fill="var(--bad)" opacity=".2"/><path d="M168 100 L342 40 L342 100 Z" fill="var(--good)" opacity=".2"/><path d="M52 140 L342 40" stroke="var(--accent)" stroke-width="3" fill="none"/><g fill="var(--ink)" font-size="12"><text x="30" y="144">−4</text><text x="34" y="44">6</text><text x="48" y="183">0</text><text x="164" y="116">2</text><text x="338" y="116">5</text><text x="89" y="121">−4 m</text><text x="259" y="82">+9 m</text><text x="360" y="94">t (s)</text><text x="12" y="16">v (m/s)</text></g></svg><h3>Partition before taking absolute values</h3><p>Displacement is ∫v(t)dt. Distance is ∫|v(t)|dt, not |∫v(t)dt|. To find distance by hand, solve v(t)=0, keep all sign-changing roots in the interval, and split the integral at them. For a piecewise graph, also split where the rule changes. For each interval a linear graph has trapezoidal signed area (v(a)+v(b))(b−a)/2. A triangle is the case where one endpoint has velocity zero.</p><div class="worked"><h3>Example: reconstructing two linear segments</h3><p>A cart has v(0)=2, v(2)=6 and v(5)=−6 m/s, with linear changes between these points. For 0≤t≤2, v=2+2t. For 2≤t≤5, the slope is −4 and v=6−4(t−2), so the zero occurs at t=3.5. The signed areas are 8, 4.5 and −4.5 m. Displacement is 8 m and distance is 17 m. If the cart starts at −3 m, it finishes at 5 m.</p><p>The graph specifies the entire piecewise rate. From it we can reconstruct position at any time, not only at the final instant. This is why integrating each segment is more useful than averaging the start and end velocities.</p></div></div>
+                <form class="exercise applied-workspace" data-exercise="motion-reconstruction">
+                    <div class="exercise-head"><h3>Motion reconstruction</h3><span class="exercise-state"></span></div>
+                    <p class="applied-brief">A robot starts at position 10 m on a straight track. Its initial velocity is −4 m/s. It accelerates uniformly to +4 m/s at t = 4 s, maintains that velocity until t = 6 s, then decelerates uniformly to −2 m/s at t = 9 s. Reconstruct the velocity graph, determine its direction changes and predict the final position and total travel.</p>
+                    <nav class="applied-stage-nav" aria-label="Investigation stages"></nav>
+                    <section class="applied-stage" data-stage="1">
+                        <h4>1. Construct the velocity graph</h4>
+                        <p>Plot the four key points on the coordinate grid. Click near a grid intersection, or enter exact coordinates using the keyboard controls. The graph connects your points in time order.</p>
+                        <div class="applied-lab" data-applied-lab="graph"></div>
+                        <div class="fields">
+                            <input type="hidden" name="v0" aria-label="Velocity at 0 s" required maxlength="60">
+                            <input type="hidden" name="v4" aria-label="Velocity at 4 s" required maxlength="60">
+                            <input type="hidden" name="v6" aria-label="Velocity at 6 s" required maxlength="60">
+                            <input type="hidden" name="v9" aria-label="Velocity at 9 s" required maxlength="60">
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <section class="applied-stage" data-stage="2">
+                        <h4>2. Partition and integrate</h4>
+                        <p>Mark both direction changes on the time axis. The five regions are split at these zeros and the two corners of the graph. Calculate each signed area using triangle or rectangle geometry.</p>
+                        <div class="applied-lab" data-applied-lab="partition"></div>
+                        <div class="fields">
+                            <input type="hidden" name="zero1" aria-label="First zero (s)" required maxlength="60">
+                            <input type="hidden" name="zero2" aria-label="Second zero (s)" required maxlength="60">
+                            <label>Area 1 (m)<input name="a1" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Area 2 (m)<input name="a2" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Area 3 (m)<input name="a3" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Area 4 (m)<input name="a4" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Area 5 (m)<input name="a5" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <section class="applied-stage" data-stage="3">
+                        <h4>3. Predict and verify the journey</h4>
+                        <p>Use your signed areas to calculate displacement, total distance and final position. Check the prediction before running the robot. The replay uses the graph you constructed, not a separate prewritten motion.</p>
+                        <div class="applied-lab" data-applied-lab="replay"></div>
+                        <div class="fields">
+                            <label>Displacement (m)<input name="change" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Total distance (m)<input name="distance" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Final position (m)<input name="position" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <button class="primary" type="submit">Submit investigation</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="averages">
+                <h2>3. Average value and net change</h2>
+                <p>The average value of a continuous rate r on [a,b] is its accumulated change divided by duration: r_avg = (1/(b−a))∫ₐᵇ r(t) dt. A constant rate equal to this average would produce the same net change. This is not generally the arithmetic average of the endpoint values, although that shortcut works for linear rates.</p>
+                <div class="worked"><h3>Worked example: acceleration and velocity</h3><p>For a(t) = 2t m/s² on [0,3], the change in velocity is ∫₀³ 2t dt = 9 m/s. If v(0) = 4 m/s, then v(3) = 13 m/s. The average acceleration is 9/3 = 3 m/s². To compute distance, we would first recover v(t) = 4 + t² and integrate its absolute value.</p></div>
+                <p>For a nonlinear rate r(t) = t² on [0,3], the average value is (1/3)[t³/3]₀³ = 3, while the arithmetic mean of the endpoints is 4.5. This difference shows why the full function matters.</p>
+                <div class="applied-theory"><h3>Average value as an equivalent constant</h3><p>Draw a rectangle over [a,b] with height r_avg. Its signed area is (b−a)r_avg, which must equal the signed area under the original rate. Thus the formula for average value preserves the total accumulation. For a continuous rate the integral mean value theorem ensures some c in [a,b] satisfies r(c)=r_avg; the average need not occur at the midpoint. For a nonnegative rate this also follows from bounding the integral between the minimum and maximum rates times the duration.</p><div class="worked"><h3>Example: recovering velocity from acceleration</h3><p>Let a(t)=−3 m/s² on [0,4], with initial velocity 6 m/s. Integrating gives v(t)=6−3t. The average acceleration is −3 m/s², but the object travels forward until t=2 and backward afterward. Its displacement over four seconds is ∫₀⁴(6−3t)dt=0. Its distance is 12 m, and average speed is 3 m/s. These are different questions even though they all concern the same motion.</p></div><p><strong>Method selection.</strong> If the given quantity is a rate and the unknown is a total, integrate. If the given quantity is an amount and the unknown is its instantaneous rate, differentiate. If quantities are connected through a geometric constraint, use the chain rule. Always identify what the units of the result must be.</p></div>
+                <form class="exercise" data-exercise="average">
+                    <div class="exercise-head"><h3>Find the average of a nonlinear rate</h3><span class="exercise-state"></span></div>
+                    <p>A conveyor delivers material at r(t) = t² + 1 kg/min for 0 ≤ t ≤ 3. Find the total delivered mass and average rate.</p>
+                    <div class="fields">
+                        <label>Mass (kg)<input name="mass" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Average rate (kg/min)<input name="average" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                    </div>
+                    <button type="submit" class="primary">Check answer</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="assessment">
+                <div class="assessment-heading">
+                    <h2>Lesson assessment</h2>
+                    <p>Work independently. Enter exact numbers or fractions, and use x in polynomial expressions. Submit all answers when ready.</p>
+                </div>
+                <form id="assessment-form">
+                    <fieldset data-assessment="balance">
+                        <legend>Problem 1</legend>
+                        <p>A tank initially holds 50 L. Its net rate is r(t) = 6 − 2t L/min from 0 to 4. Find the net change and final volume.</p>
+                        <div class="fields">
+                            <label>Net change (L)<input name="change" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Final volume (L)<input name="final" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="distance">
+                        <legend>Problem 2</legend>
+                        <p>Velocity is v(t) = 4 − 2t m/s on [0,4]. Find the displacement and total distance.</p>
+                        <div class="fields">
+                            <label>Displacement (m)<input name="change" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Distance (m)<input name="distance" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="acceleration">
+                        <legend>Problem 3</legend>
+                        <p>Acceleration is a(t) = 3t² m/s² on [0,2]. Initial velocity is 1 m/s. Find final velocity and average acceleration.</p>
+                        <div class="fields">
+                            <label>Final velocity (m/s)<input name="velocity" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Average acceleration (m/s²)<input name="average" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <button class="primary" type="submit">Submit assessment</button>
+                    <p class="feedback" id="assessment-result" role="status"></p>
+                </form>
+            </section>
+            <div class="lesson-end">
+                <p id="lesson-completion" aria-live="polite">Progress is saved automatically.</p>
+                <a class="secondary" href="applied-2.html">← Previous lesson</a>
+                <a class="primary" href="applied-final.html">Next: Final assessment →</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

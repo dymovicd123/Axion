@@ -1,0 +1,53 @@
+.applied-lab { margin: 20px 0; padding: 16px; border: 1px solid var(--border); background: var(--paper); border-radius: 8px; }
+.applied-lab h4 { margin: 0; font-size: 1rem; }
+.applied-controls { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.applied-controls label { display: grid; gap: 4px; flex: 1; min-width: 160px; font-size: .85rem; }
+.applied-controls input[type=range] { width: 100%; accent-color: var(--accent); }
+.applied-controls output { font-variant-numeric: tabular-nums; color: var(--accent); }
+.applied-controls button { min-height: 36px; padding: 5px 10px; }
+.applied-diagrams { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.applied-diagrams svg { width: 100%; background: var(--background); border: 1px solid var(--border); border-radius: 6px; }
+.applied-diagrams svg text { fill: var(--ink); font-size: 11px; font-family: var(--font); }
+.applied-diagrams .ap-grid { stroke: var(--grid); stroke-width: 1; }
+.applied-diagrams .ap-line { stroke: var(--axis); stroke-width: 1.4; }
+.applied-diagrams .ap-curve { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.applied-diagrams .ap-dash { stroke: var(--axis); stroke-dasharray: 4 4; stroke-width: 1; }
+.applied-diagrams .ap-point { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.applied-diagrams .ap-sheet { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.1; }
+.applied-diagrams .ap-cut { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 1; }
+.applied-diagrams .ap-fold { fill: none; stroke: var(--accent); stroke-dasharray: 4 3; }
+.applied-diagrams .ap-face { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.1; }
+.applied-diagrams .ap-face2 { fill: var(--subtle); stroke: var(--accent); stroke-width: 1.1; }
+.applied-diagrams .ap-positive { fill: var(--good); fill-opacity: .18; }
+.applied-diagrams .ap-negative { fill: var(--bad); fill-opacity: .18; }
+.applied-diagrams .ap-rate { stroke: var(--bad); stroke-width: 2.4; }
+.applied-readout { font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) { .applied-diagrams { grid-template-columns: 1fr; } }
+.applied-workspace { padding: 22px; }
+.applied-brief { line-height: 1.65; }
+.applied-stage-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
+.applied-stage-nav button { flex: 1 1 135px; text-align: left; font-size: .8rem; }
+.applied-stage-nav [aria-current="step"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.applied-stage-nav .ap-accepted::after { content: ' ✓'; color: var(--good); }
+.applied-stage { border-top: 1px solid var(--border); padding-top: 16px; }
+.applied-stage[hidden] { display: none !important; }
+.applied-stage h4 { font-size: 1.14rem; margin: 0 0 8px; }
+.applied-stage-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.applied-stage-feedback { font-size: .9rem; min-height: 1.4em; }
+.applied-stage-feedback.good { color: var(--good); }
+.applied-stage-feedback.bad { color: var(--bad); }
+.applied-workspace .exercise-actions:not(.applied-final-ready) button[type=submit] { display: none; }
+.applied-workspace .answer-title { display: none; }
+.applied-controls input:not([type=range]), .applied-controls select { max-width: 180px; width: 100%; min-height: 38px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--paper); color: var(--ink); }
+.applied-controls label { flex: 0 1 145px; min-width: 100px; }
+.applied-diagrams.ap-single { grid-template-columns: minmax(0, 1fr); }
+.applied-diagrams.ap-single svg { max-height: 335px; }
+.applied-diagrams .ap-clickable { cursor: crosshair; }
+.applied-diagrams .ap-mark { fill: var(--good); stroke: var(--paper); stroke-width: 1.5; }
+.applied-stage .fields:empty { display: none; }
+.applied-theory { margin: 20px 0; }
+.applied-theory h3 { margin: 18px 0 8px; }
+.applied-theory .equation { white-space: normal; overflow-wrap: anywhere; }
+.applied-theory .theory-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.applied-theory .theory-grid > div { background: var(--subtle); padding: 14px; border-radius: 6px; border: 1px solid var(--border); }
+@media(max-width:650px) { .applied-workspace { padding: 13px; } .applied-theory .theory-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Washers and shifted axes | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/course-revolution.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-limits-meta.js">
+  </script>
+  <script defer="" src="assets/course-applied-meta.js">
+  </script>
+  <script defer="" src="assets/course-revolution-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-revolution-model.js">
+  </script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script>
+  <script defer src="assets/revolution-mesh.js"></script>
+  <script defer src="assets/revolution-three.js"></script>
+  <script defer src="assets/workshop-math.js"></script>
+  <script defer src="assets/algebra-workshop-model.js"></script>
+  <script defer src="assets/workshop-ui.js"></script>
+  <script defer src="assets/revolution-workshop-model.js"></script>
+  <script defer src="assets/revolution-workshop-ui.js"></script>
+  <script defer="" src="assets/course-revolution-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ </head>
+ <body data-lesson="revolution-2" data-page="lesson">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Solids of revolution
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="revolution-1.html">
+        1. Disks and slicing
+       </a>
+      </li>
+      <li class="current">
+       <a href="revolution-2.html">
+        2. Washers and shifted axes
+       </a>
+       <nav class="lesson-outline">
+        <a href="#gap">
+         When the region does not reach the axis
+        </a>
+        <a href="#shift">
+         Radii are distances from the rotation axis
+        </a>
+        <a href="#washer-build">
+         Assemble a hollow solid
+        </a>
+        <a href="#reverse-design">Design a hollow component</a>
+        <a href="#spacer-workshop">Design a stepped component</a>
+<a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="revolution-3.html">
+        3. Cylindrical shells and method selection
+       </a>
+      </li>
+      <li>
+       <a href="revolution-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="6" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Solids of revolution
+     </div>
+     <p class="eyebrow">
+      Lesson 2 of 3
+     </p>
+     <h1>
+      Washers and shifted axes
+     </h1>
+     <p class="lead">
+      Construct hollow solids, measure inner and outer radii from the correct axis, and subtract cross-sectional areas.
+     </p>
+     <p class="rw-jump"><a class="secondary" href="#spacer-workshop">Applied workshop: Design a stepped spacer →</a></p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+    <section class="lesson-section" id="gap">
+     <h2>
+      1. When the region does not reach the axis
+     </h2>
+     <p>
+      Suppose a vertical segment extends from y=g(x) to y=f(x), with f(x)≥g(x)&gt;0, and rotates about the x-axis. The far endpoint sweeps a circle of radius f(x), while the near endpoint sweeps a circle of radius g(x). The points inside the segment sweep all radii between them, but no points fill the central hole.
+     </p>
+     <figure class="rev-theory-figure" data-rev-theory="washer">
+     </figure>
+     <p>
+      This cross-section is an annulus (washer). Its area is the area of the larger disk minus the area of the smaller one.
+     </p>
+     <div class="equation">
+      A = πR² − πr² = π(R²−r²)
+     </div>
+     <p>
+      Here R≥r≥0. The difference R−r is the wall thickness, not the radius of a filled disk. For example, R=5 and r=3 give an area of 16π, not 4π. A disk is the special case r=0.
+     </p>
+     <div class="worked">
+      <h3>
+       Worked example: constant radii
+      </h3>
+      <p>
+       Rotate the rectangle 0≤x≤4, 2≤y≤5 about the x-axis. Its outer radius is 5, inner radius 2 and length 4. Every cross-section has area π(25−4)=21π. The volume is 84π, exactly the difference between cylinders of volumes 100π and 16π.
+      </p>
+     </div>
+     <form class="exercise" data-exercise="washer-radius">
+      <div class="exercise-head">
+       <h3>
+        Find both radii
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Rotate 0≤x≤3, 1≤y≤x+2 about the x-axis. Enter R(x), r(x) and the area divided by π.
+      </p>
+      <div class="fields">
+       <label>
+        R(x)
+        <input autocomplete="off" maxlength="60" name="outer" required="" spellcheck="false"/>
+       </label>
+       <label>
+        r(x)
+        <input autocomplete="off" maxlength="60" name="inner" required="" spellcheck="false"/>
+       </label>
+       <label>
+        A(x)/π
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+       </label>
+      </div>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="shift">
+     <h2>
+      2. Radii are distances from the rotation axis
+     </h2>
+     <p>
+      The axis need not be a coordinate axis. For rotation about y=k, the distance from a point (x,y) to the axis is |y−k|. If the whole segment lies above y=k, the outer radius is f(x)−k and the inner radius is g(x)−k. If the whole segment lies below y=k, the order reverses: R=k−g(x) and r=k−f(x).
+     </p>
+     <p>
+      If the segment intersects the axis, the rotated cross-section is a disk with radius equal to the greater of the two endpoint distances. There is no central hole. When these cases change with x, split the integral at the transition points. Do not automatically subtract squares of the original functions.
+     </p>
+     <div class="worked">
+      <h3>
+       Worked example: a shifted axis
+      </h3>
+      <p>
+       Rotate 0≤x≤2, x≤y≤x+1 about y=−2. Both boundaries lie above the axis. R=x+3 and r=x+2.
+      </p>
+      <div class="equation">
+       V=π∫
+       <sub>
+        0
+       </sub>
+       <sup>
+        2
+       </sup>
+       [(x+3)²−(x+2)²]dx = π∫
+       <sub>
+        0
+       </sub>
+       <sup>
+        2
+       </sup>
+       (2x+5)dx = 14π
+      </div>
+      <p>
+       If the axis instead were y=5, both boundaries would lie below it. The lower boundary would be farther from the axis. R=5−x and r=4−x. The corresponding volume would be 14π as well in this particular symmetric example, but the radius functions would differ.
+      </p>
+     </div>
+     <h3>
+      Intersecting an axis
+     </h3>
+     <p>
+      A segment from y=−1 to y=3 rotated about y=0 produces a disk of radius 3: negative y-values also sweep circles, but those circles overlap the ones from positive y-values. Subtracting the squared endpoint distances would remove material that is present.
+     </p>
+     <form class="exercise" data-exercise="washer-shift">
+      <div class="exercise-head">
+       <h3>
+        Work below the axis
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Rotate 0≤x≤2, x≤y≤x+1 about y=5. Enter outer and inner radii, the area divided by π, and V/π.
+      </p>
+      <div class="fields">
+       <label>
+        R(x)
+        <input autocomplete="off" maxlength="60" name="outer" required="" spellcheck="false"/>
+       </label>
+       <label>
+        r(x)
+        <input autocomplete="off" maxlength="60" name="inner" required="" spellcheck="false"/>
+       </label>
+       <label>
+        A(x)/π
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+       </label>
+       <label>
+        V/π
+        <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+       </label>
+      </div>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="washer-build">
+     <h2>
+      3. Assemble a hollow solid
+     </h2>
+     <p>
+      For each slice, first locate the two endpoints of the region. Measure distances from the axis, identify which one is farther away, and use the difference of squared radii. The volume is the limit of the sum of thin annuli. If the integrand is linear in x, a uniform midpoint sum is exact even with just a few slices: the midpoint height equals the average height on each interval. This property does not imply that all curved shapes have exact finite approximations.
+     </p>
+     <p>
+      In the investigation, cut away part of the 3D model to inspect the hole. Build a stack of annular slices and compare the volume estimates. The 3D model displays geometry, while the integral accounts for all cross-sections.
+     </p>
+     <form class="exercise rev-workspace" data-exercise="washer-model" data-rev-kind="washer">
+      <div class="exercise-head">
+       <h3>
+        Guided integral practice
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Build a hollow component from 0 ≤ x ≤ 2, x ≤ y ≤ x + 2, rotated about y = −1. Construct the segment at x = 1. The axis is outside the region; preserve the empty central channel.
+      </p>
+      <nav aria-label="Construction stages" class="rev-stage-nav">
+      </nav>
+      <section class="rev-stage" data-stage="1">
+       <h4>
+        1. Construct the generating segment
+       </h4>
+       <p>
+        The rotation axis is fixed by the problem. Select the two ends of a strip of the shaded region at x=1. The orange segment rotates into a section in the 3D view. Identify the type of section using the menu; you can select the endpoints in either order.
+       </p>
+       <div class="fields rev-geometry">
+        <label>
+         Rotation axis
+         <select name="axis" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="x-axis">
+           x-axis (y = 0)
+          </option>
+          <option value="y-axis">
+           y-axis (x = 0)
+          </option>
+          <option value="y=-1">
+           y = −1
+          </option>
+         </select>
+        </label>
+        <label>
+         Generating strip
+         <select name="direction" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="horizontal">
+           Horizontal
+          </option>
+          <option value="vertical">
+           Vertical
+          </option>
+         </select>
+        </label>
+        <label>
+         Volume method
+         <select name="method" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="disk">
+           Disk
+          </option>
+          <option value="washer">
+           Washer
+          </option>
+          <option value="shell">
+           Cylindrical shell
+          </option>
+         </select>
+        </label>
+       </div>
+       <div data-rev-tool="construct">
+       </div>
+       <input name="first" required="" type="hidden"/>
+       <input name="second" required="" type="hidden"/>
+       <div class="fields">
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="2">
+       <h4>
+        2. Inspect the solid and derive the integral
+       </h4>
+       <p>
+        Rotate the model with the mouse; use the cutaway to inspect the representative piece. Express all functions using x. Enter the entire volume integrand except π. Do not substitute the sample coordinate into the symbolic functions.
+       </p>
+       <div data-rev-tool="inspect">
+       </div>
+       <div class="fields">
+        <label>
+         Outer radius in x
+         <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Inner radius in x
+         <input autocomplete="off" maxlength="60" name="secondFunction" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Outer radius at x=1
+         <input autocomplete="off" maxlength="60" name="sampleR" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Inner radius at x=1
+         <input autocomplete="off" maxlength="60" name="sampleOther" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Lower integration limit
+         <input autocomplete="off" maxlength="60" name="lower" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Upper integration limit
+         <input autocomplete="off" maxlength="60" name="upper" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Volume integrand / π in x
+         <input autocomplete="off" maxlength="60" name="integrand" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="3">
+       <h4>
+        3. Assemble and compare approximations
+       </h4>
+       <p>
+        Construct all four midpoint pieces on the plane, then refine the partition to eight pieces. You can inspect a piece in 3D, remove it, and rebuild. Use the measured piece volumes to calculate both finite sums (exact fractions or terminating decimals). Finally integrate your formula.
+       </p>
+       <div data-rev-tool="assemble">
+       </div>
+       <input name="mask4" required="" type="hidden"/>
+       <input name="mask8" required="" type="hidden"/>
+       <div class="fields">
+        <label>
+         4-piece estimate / π
+         <input autocomplete="off" maxlength="60" name="estimate4" required="" spellcheck="false"/>
+        </label>
+        <label>
+         8-piece estimate / π
+         <input autocomplete="off" maxlength="60" name="estimate8" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Antiderivative in x (constant 0)
+         <input autocomplete="off" maxlength="60" name="primitive" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Exact V/π
+         <input autocomplete="off" maxlength="60" name="volume" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <button class="primary" type="submit">
+       Save completed investigation
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="reverse-design">
+        <h2>4. Reverse design: specifying a volume</h2>
+        <p>In an ordinary volume problem, the boundaries are given and the volume is unknown. In design problems, a required volume can instead be used as a constraint on the boundaries. Different functions can produce the same volume. A physically acceptable solution must satisfy both the volume requirement and geometric restrictions such as wall thickness.</p>
+        <p>Suppose a hollow component extends from x = 0 to x = L. Let the outer radii at the ends be a and b, with a constant bore radius c. The unique linear function joining the two radii is R(x) = a + (b−a)x/L. The inner radius is r(x)=c. Integrating the annular area gives:</p>
+        <div class="equation">V/π = ∫₀ᴸ [ (a + (b−a)x/L)² − c² ] dx = L(a² + ab + b²)/3 − Lc².</div>
+        <p>This formula allows you to choose two radii and solve for the third, or compare several designs with the same required volume. A nonzero difference between a and b produces a tapered component. Because R is linear, the minimum wall thickness occurs at one of the two ends; checking both ends is sufficient to verify a thickness requirement along the entire part.</p>
+        <div class="worked"><h3>Worked example: same volume, different designs</h3><p>For L=2, a=2, b=3, c=1, the volume divided by π is 2(4+6+9)/3−2=32/3. Reversing the endpoints produces a taper in the opposite direction without changing the volume. To change the bore while preserving volume, you must adjust the outer radii as well. A volume alone cannot determine a unique solid.</p></div>
+        <form class="exercise rev-design" data-exercise="hollow-design">
+            <div class="exercise-head"><h3>Design brief: a tapered hollow component</h3><span class="exercise-state"></span></div>
+            <p>Design a component of length 3 cm and volume exactly 25π cm³, rotating about the x-axis. The outer radius is linear. Choose the two outer radii and a constant inner radius. The bore must have radius between 1 and 2 cm, outer radii must not exceed 5 cm, minimum wall thickness must be at least 0.5 cm everywhere, and the outer radii must differ by at least 1 cm.</p>
+            <p>Select a construction tool and click the drawing, or enter exact radii in the fields. The preview estimates the volume using a 32-piece midpoint partition; it is not a proof of the exact volume.</p>
+            <div data-rev-design></div>
+            <div class="fields">
+                <label>Outer radius at x = 0<input name="start" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                <label>Outer radius at x = 3<input name="end" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                <label>Constant bore radius<input name="inner" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <p>Derive the functions for your own design. Submit the exact integral result; geometrically invalid designs are rejected even when their computed volume is correct.</p>
+            <div class="fields">
+                <label>R(x)<input name="outer" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                <label>R(x)² − r(x)²<input name="integrand" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                <label>Exact V/π<input name="volume" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <button class="primary" type="submit">Validate my design</button><p class="feedback" role="status"></p>
+        </form>
+    </section>
+    <section class="lesson-section" id="spacer-workshop">
+<h2>5. Design a stepped component</h2>
+<p>Real rotating parts often have different radii along their length. If a component consists of cylindrical bands, split the integral at each change of radius. With a through-hole of radius r, a band of length L and outer radius R uses material volume πL(R²−r²). The hole is not filled with material.</p><div class="worked"><h3>Worked example: two bands, one bore</h3><p>A 1 cm long band of outer radius 2 cm and a 2 cm long band of outer radius 3 cm share a bore of radius 1 cm. The first uses π(4−1)=3π cm³, the second 2π(9−1)=16π cm³. Total material is 19π cm³. A cross-section at the shoulder changes suddenly; integrating each band separately avoids treating the part as a taper.</p><p>Increasing R increases material quadratically, while increasing length increases it linearly. Design can be adjusted without changing the bore.</p></div>
+<form class="exercise rotation-workshop" data-exercise="design-spacer" data-rotation-workshop="design-spacer">
+    <div class="exercise-head"><h3>Workshop: design a stepped spacer</h3><span class="exercise-state"></span></div>
+    <p class="rw-brief">Design a 4 cm long hollow spacer with a 1 cm bore radius. The end bands are each 1 cm long; the middle band is 2 cm long. The outside radius must be 1.5–3.5 cm everywhere. The middle radius must exceed both end radii by at least 0.5 cm. Material volume must be between 21π and 23π cm³. Many designs are possible.</p>
+    <div class="rw-workspace" data-rw-view></div><div class="rw-panel"><h4>1. Set the three outside radii</h4><p>Choose the dimensions above the model. Click a band on the profile to inspect its section. The bore is fixed; your profile and 3D part update together. Use Cutaway to inspect the hole.</p><div class="fields rw-design-fields"><label>Left band radius (cm)<input type="number" name="left" value="2" required autocomplete="off" maxlength="60" min="1.5" max="3.5" step="0.1"></label><label>Middle band radius (cm)<input type="number" name="middle" value="2" required autocomplete="off" maxlength="60" min="1.5" max="3.5" step="0.1"></label><label>Right band radius (cm)<input type="number" name="right" value="2" required autocomplete="off" maxlength="60" min="1.5" max="3.5" step="0.1"></label></div><div data-rw-constraints aria-live="polite"></div><div class="rw-controls" data-rw-controls></div><div data-rw-table></div></div><div class="rw-panel"><h4>2. Calculate material use</h4><p>For each band calculate L(R²−1). Add the three results. The material budget is checked against the actual dimensions, not just the total you enter. Use Save comparison to keep a second design before changing radii.</p></div>
+    <div class="fields rw-answers"><label>Left band volume / π (cm³)<input type="text" name="part1" required autocomplete="off" maxlength="60" ></label><label>Middle band volume / π (cm³)<input type="text" name="part2" required autocomplete="off" maxlength="60" ></label><label>Right band volume / π (cm³)<input type="text" name="part3" required autocomplete="off" maxlength="60" ></label><label>Total volume / π (cm³)<input type="text" name="total" required autocomplete="off" maxlength="60" ></label></div>
+    <button class="primary" type="submit">Check solution</button>
+    <p class="feedback" role="status"></p>
+</form>
+</section>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Independent assessment
+      </h2>
+      <p>
+       Work without the construction workspace. Enter exact numbers or fractions. For volume, enter the coefficient of π, not π itself. Use the variable shown in each expression.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="washer-a">
+       <legend>
+        Problem 1 · Annular area
+       </legend>
+       <p>
+        A washer has outer radius 6 and inner radius 2. Find its area divided by π.
+       </p>
+       <div class="fields">
+        <label>
+         A/π
+         <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="washer-b">
+       <legend>
+        Problem 2 · Shift the radii
+       </legend>
+       <p>
+        Rotate 0≤x≤1, 2≤y≤x+3 around y=1. Enter R, r and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         R(x)
+         <input autocomplete="off" maxlength="60" name="outer" required="" spellcheck="false"/>
+        </label>
+        <label>
+         r(x)
+         <input autocomplete="off" maxlength="60" name="inner" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="washer-c">
+       <legend>
+        Problem 3 · Axis crosses a region
+       </legend>
+       <p>
+        Rotate a rectangle −2≤y≤3, 0≤x≤4 about the x-axis. Find inner radius, outer radius and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         r
+         <input autocomplete="off" maxlength="60" name="inner" required="" spellcheck="false"/>
+        </label>
+        <label>
+         R
+         <input autocomplete="off" maxlength="60" name="outer" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="primary" href="revolution-3.html">
+      Next: Cylindrical shells and method selection →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

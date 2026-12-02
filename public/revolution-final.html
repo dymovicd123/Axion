@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Final assessment | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/course-revolution.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-limits-meta.js">
+  </script>
+  <script defer="" src="assets/course-applied-meta.js">
+  </script>
+  <script defer="" src="assets/course-revolution-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-revolution-model.js">
+  </script>
+  <script defer="" src="assets/course-revolution-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ </head>
+ <body data-lesson="revolution-final" data-page="lesson">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Solids of revolution
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="revolution-1.html">
+        Disks and slicing
+       </a>
+      </li>
+      <li>
+       <a href="revolution-2.html">
+        Washers and shifted axes
+       </a>
+      </li>
+      <li>
+       <a href="revolution-3.html">
+        Cylindrical shells and method selection
+       </a>
+      </li>
+      <li class="current">
+       Final assessment
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Solids of revolution
+     </div>
+     <h1>
+      Final assessment
+     </h1>
+     <p class="lead">
+      Set up and evaluate volume integrals without the laboratory.
+     </p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Independent assessment
+      </h2>
+      <p>
+       Work without the construction workspace. Enter exact numbers or fractions. For volume, enter the coefficient of π, not π itself. Use the variable shown in each expression.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="final-disk">
+       <legend>
+        Problem 1 · Disk geometry
+       </legend>
+       <p>
+        Rotate 0≤y≤2, 0≤x≤2y about the y-axis. Enter the radius function in y and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         R(y)
+         <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="final-disk2">
+       <legend>
+        Problem 2 · Disk computation
+       </legend>
+       <p>
+        Rotate 0≤x≤1, 0≤y≤x²+1 about the x-axis. Enter R² and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         R(x)²
+         <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="final-washer">
+       <legend>
+        Problem 3 · Hollow volume
+       </legend>
+       <p>
+        Rotate 0≤x≤3, 2≤y≤4 around the x-axis. Give V/π.
+       </p>
+       <div class="fields">
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="final-shift">
+       <legend>
+        Problem 4 · Axis above the region
+       </legend>
+       <p>
+        Rotate 0≤x≤2, 0≤y≤x around y=3. Enter outer radius, inner radius, and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         R(x)
+         <input autocomplete="off" maxlength="60" name="outer" required="" spellcheck="false"/>
+        </label>
+        <label>
+         r(x)
+         <input autocomplete="off" maxlength="60" name="inner" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="final-shell">
+       <legend>
+        Problem 5 · Shell integration
+       </legend>
+       <p>
+        Rotate 0≤x≤2, 0≤y≤2x about y-axis. Enter shell integrand divided by π and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         2rh
+         <input autocomplete="off" maxlength="60" name="integrand" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="final-compare">
+       <legend>
+        Problem 6 · Independent methods
+       </legend>
+       <p>
+        Rotate 0≤x≤4, 0≤y≤4−x around y-axis. Enter the shell integrand without π in x, the disk area without π in y and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         2rh
+         <input autocomplete="off" maxlength="60" name="shell" required="" spellcheck="false"/>
+        </label>
+        <label>
+         R(y)²
+         <input autocomplete="off" maxlength="60" name="disk" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p id="lesson-completion">
+     </p>
+     <a class="primary" href="course-progress.html">
+      View progress →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

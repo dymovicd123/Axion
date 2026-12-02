@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Related rates | Axion</title>
+    <link rel="stylesheet" href="assets/course.css">
+    <link rel="stylesheet" href="assets/math-field.css">
+    <link rel="stylesheet" href="assets/course-applied.css">
+    <script defer src="assets/course-limits-meta.js"></script>
+    <script defer src="assets/course-applied-meta.js"></script>
+    <script defer src="assets/expression.js"></script>
+    <script defer src="assets/math-field.js"></script>
+    <script defer src="assets/course-applied-ui.js"></script>
+    <script defer src="assets/course.js"></script>
+</head>
+<body data-page="lesson" data-lesson="applied-2">
+    <header id="course-header"></header>
+    <div class="lesson-shell">
+        <aside class="course-sidebar">
+            <a class="back-link" href="index.html">← All courses</a>
+            <details class="course-outline" open>
+                <summary>Applied calculus</summary>
+                <ol class="outline-lessons">
+                    <li><a href="applied-1.html">1. Optimisation</a></li>
+                    <li class="current"><a href="applied-2.html">2. Related rates</a>
+                                        <nav class="lesson-outline" aria-label="Lesson sections">
+                                            <a href="#rates">Rates, units and the chain rule</a>
+                                            <a href="#ladder">Linked distances and implicit differentiation</a>
+                                            <a href="#tank">Volumes and cross-sectional area</a>
+                                            <a href="#assessment">Assessment</a>
+                                        </nav>
+                                    </li>
+                    <li><a href="applied-3.html">3. Accumulation and motion</a></li>
+                    <li><a href="applied-final.html">Final assessment</a></li>
+                </ol>
+            </details>
+            <div class="sidebar-progress">
+                <span id="sidebar-status">Loading progress…</span>
+                <progress id="lesson-progress" max="4" value="0"></progress>
+                <small id="sidebar-assessment">Assessment not completed</small>
+            </div>
+        </aside>
+        <main class="lesson-main" id="top">
+            <div class="lesson-header">
+                <div class="breadcrumb"><a href="index.html">Mathematics</a> / Applied calculus</div>
+                <p class="eyebrow">Lesson 2 of 3</p>
+                <h1>Related rates</h1>
+                <p class="lead">Connect quantities that change together and use implicit differentiation to calculate their instantaneous rates.</p>
+                <p class="connection-status" id="connection-status" role="status"></p>
+            </div>
+            <section class="lesson-section" id="rates">
+                <h2>1. Rates, units and the chain rule</h2>
+                <p>A rate describes how fast a quantity changes with time. If r(t) is measured in metres and t in seconds, dr/dt is measured in m/s. The derivative of an area has units m²/s; a volume derivative has units m³/s. A negative derivative means the quantity is decreasing, not that the quantity itself is negative.</p>
+                <p>Related rates problems involve quantities linked by an equation. Differentiate the entire equation with respect to time using the chain rule. A variable such as r depends on t even if the equation does not explicitly contain t. Thus d(r²)/dt = 2r · dr/dt.</p>
+                <div class="worked"><h3>Worked example: expanding circle</h3><div class="equation">A = πr²<br>dA/dt = 2πr · dr/dt</div><p>At the instant r = 3 m and dr/dt = 0.5 m/s, dA/dt = 3π m²/s. Notice that the same radial speed produces a larger area rate at a larger radius: the new ring has a longer circumference. Substitute the instant's measurements only after differentiating; replacing r by 3 at the start would incorrectly make it constant.</p></div>
+                <p>When a problem asks for a rate in terms of π, give its coefficient if requested. For example 3π corresponds to coefficient 3.</p>
+                <div class="applied-theory"><h3>Time is the independent variable</h3><p>In related-rates problems, a geometric variable such as r is itself a function r(t). If A=F(r), then A(t)=F(r(t)). The chain rule states dA/dt=F′(r(t))r′(t). This is not the same as dA/dr, which describes sensitivity to radius rather than change per second. Units confirm the distinction: (m²/m)·(m/s)=m²/s.</p><h3>Derive the circle rule geometrically</h3><p>During a short time Δt, the radius changes by Δr. The extra area is π(r+Δr)²−πr²=2πrΔr+π(Δr)². Divide by Δt. As Δt→0, Δr→0 and the second term tends to zero if r′ is finite. The limiting rate is the circumference times radial velocity. The same reasoning explains why the rate depends on the current size.</p><div class="worked"><h3>Example: a shrinking bubble</h3><p>If a spherical bubble has radius 4 cm and shrinks at 0.2 cm/s, its volume V=(4/3)πr³ has derivative dV/dt=4πr²r′=−12.8π cm³/s. A negative rate means loss of volume, not a negative volume. The instantaneous rate will change as the radius changes even if r′ stays constant.</p></div></div>
+                <form class="exercise" data-exercise="circle">
+                    <div class="exercise-head"><h3>Expanding circular surface</h3><span class="exercise-state"></span></div>
+                    <p>A circular oil slick has radius 5 m and radius increases at 0.4 m/s. Find the coefficient k in dA/dt = kπ m²/s. Also find k at radius 10 m if radial speed stays the same.</p>
+                    <div class="fields">
+                        <label>k at r = 5<input name="first" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>k at r = 10<input name="second" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                    </div>
+                    <button type="submit" class="primary">Check answer</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="ladder">
+                <h2>2. Linked distances and implicit differentiation</h2>
+                <p>A rigid ladder of length L rests against a vertical wall. Its foot is x metres from the wall and its top is y metres above the ground. The right triangle gives x² + y² = L². If the ladder remains rigid, L is constant but x and y change over time.</p><div class="equation">2x · dx/dt + 2y · dy/dt = 0<br>dy/dt = −(x/y) · dx/dt</div>
+                <div class="worked"><h3>Worked example: 13 m ladder</h3><p>When the foot is 5 m away, y = √(169 − 25) = 12 m. If the foot moves outward at 0.6 m/s, dy/dt = −(5/12) · 0.6 = −0.25 m/s. The minus sign indicates downward movement. The top's speed is 0.25 m/s, while its signed vertical velocity is −0.25 m/s.</p></div>
+                <p>The ratio x/y changes as the ladder moves. Near the wall the top moves slowly; close to the ground the idealised rate grows rapidly if the foot maintains constant speed. At y = 0 the formula is singular. The model does not describe real contact forces or falling motion.</p>
+                <div class="applied-theory"><h3>Differentiate the relationship, not the measurements</h3><p>A rigid ladder of length L satisfies x(t)²+y(t)²=L² at every valid instant. Differentiating gives 2x x′+2y y′=0. Therefore y′=−(x/y)x′ whenever y&gt;0. If the foot moves outward (x′&gt;0), the top moves down (y′&lt;0). The ratio x/y makes the vertical motion increasingly fast as the ladder approaches horizontal. The ideal model becomes singular at y=0; that endpoint cannot be used in the divided rate equation.</p><svg viewBox="0 0 440 185" role="img" aria-label="Ladder constraint with signed rate arrows" style="width:100%;max-height:220px"><path d="M80 20 V148 H385" fill="none" stroke="var(--axis)" stroke-width="4"/><path d="M80 35 L285 148" stroke="var(--accent)" stroke-width="5"/><path d="M80 35 V148 H285 Z" fill="var(--accent-soft)" opacity=".6"/><path d="M64 45 V100 l-5 -9 m5 9 l5 -9 M285 135 H350 l-9 -5 m9 5 l-9 5" fill="none" stroke="var(--bad)" stroke-width="2"/><g fill="var(--ink)" font-size="13"><text x="95" y="94">y(t)</text><text x="165" y="168">x(t)</text><text x="176" y="82">L fixed</text><text x="5" y="78">y′ &lt; 0</text><text x="294" y="122">x′ &gt; 0</text></g></svg><h3>Average versus instantaneous rate</h3><p>An instrument normally measures positions at separated times. The quotient (y(t₂)−y(t₁))/(t₂−t₁) is a secant slope. Only when the interval shrinks to zero does it approach the instantaneous derivative. If x(t)=3+t and L=5, the heights at t=0 and 1 are 4 and 3, so the average vertical velocity is −1 m/s. At the end, y′=−4/3 m/s. The two rates differ because vertical motion is nonlinear.</p><p>In an experiment we can infer an unknown constant horizontal speed from two readings and use x(t)=x₀+ut. That equation predicts future events. Comparing the predicted height against a separate observation is a model check. A single successful observation is not a universal proof, but the rigid-ladder constraint explains why the prediction works.</p></div>
+                <form class="exercise applied-workspace" data-exercise="ladder-investigation">
+                    <div class="exercise-head"><h3>Ladder motion investigation</h3><span class="exercise-state"></span></div>
+                    <p class="applied-brief">A 10 m ladder rests against a vertical wall. At t = 0 its foot is 2 m from the wall. A motor pulls the foot outward at an unknown constant speed. Use the instrument to measure the motion, infer the speed, then predict when the top reaches 6 m. The simulation stops before the ladder becomes horizontal.</p>
+                    <nav class="applied-stage-nav" aria-label="Investigation stages"></nav>
+                    <section class="applied-stage" data-stage="1">
+                        <h4>1. Collect calibration data</h4>
+                        <p>Capture the horizontal position at t = 0 and t = 1 s. Calculate the motor speed from the readings; do not assume the vertical speed is constant.</p>
+                        <div class="applied-lab" data-applied-lab="calibrate"></div>
+                        <div class="fields">
+                            <input type="hidden" name="sample0" aria-label="Reading at 0 s (m)" required maxlength="60">
+                            <input type="hidden" name="sample1" aria-label="Reading at 1 s (m)" required maxlength="60">
+                            <label>Horizontal speed (m/s)<input name="speed" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <section class="applied-stage" data-stage="2">
+                        <h4>2. Predict the motion</h4>
+                        <p>Use x² + y² = 100 and differentiate with respect to time. Find the height and signed vertical velocity when x = 6 m, then calculate the time at which y = 6 m. Predict the vertical velocity at that event.</p>
+                        <div class="fields">
+                            <label>Height at x = 6 (m)<input name="height" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Vertical velocity at x = 6 (m/s)<input name="rate" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Predicted event time (s)<input name="event" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Vertical velocity at y = 6 (m/s)<input name="later" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <section class="applied-stage" data-stage="3">
+                        <h4>3. Run a prediction test</h4>
+                        <p>Run the instrument at your predicted time and capture its height. Compare the average vertical velocity between t = 2 and t = 3 with the instantaneous velocity at the end. Determine the average from the heights, not from the motor speed.</p>
+                        <div class="applied-lab" data-applied-lab="verify"></div>
+                        <div class="fields">
+                            <input type="hidden" name="observed" aria-label="Captured height (m)" required maxlength="60">
+                            <label>Average vertical velocity, 2–3 s (m/s)<input name="average" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Magnitude of difference from final instantaneous velocity (m/s)<input name="difference" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <button class="primary" type="submit">Submit investigation</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="tank">
+                <h2>3. Volumes and cross-sectional area</h2>
+                <p>For a tank whose cross-sectional area at height h is S(h), a small increase Δh adds approximately S(h)Δh of volume. Taking the limit gives dV/dh = S(h), so dV/dt = S(h) · dh/dt. If the net inflow is Q, then dh/dt = Q/S(h), provided S(h) is nonzero.</p>
+                <p>In a cylinder of radius R, S(h) = πR² and V = πR²h. A cone with tip down has a radius that grows with h. For a cone of full height H and radius R, similar triangles give r/h = R/H. Hence V = πr²h/3 = πR²h³/(3H²). Differentiating gives S(h) = πR²h²/H². You cannot treat r as a constant in this cone.</p>
+                <div class="worked"><h3>Worked example: conical tank</h3><p>Let H = 6 m and R = 3 m. Then r = h/2, V = πh³/12 and dV/dt = (πh²/4) · dh/dt. If water enters at π m³/min when h = 2 m, dh/dt = 1 m/min. At h = 4 m with the same inflow, dh/dt = 1/4 m/min. The wider surface causes the water level to rise more slowly.</p></div>
+                <p>Use net flow: inflow minus outflow. If outflow exceeds inflow, the signed rate of volume and the signed rate of water level are negative.</p>
+                <div class="applied-theory"><h3>Why cross-sectional area controls the rate</h3><p>A narrow layer of liquid with thickness Δh has volume approximately S(h)Δh. If the cross-section varies continuously with height, then V(h)=∫₀ʰ S(z)dz and the fundamental theorem gives V′(h)=S(h). This is a general geometric relationship: cylinders, cones and irregular containers differ only in their cross-sectional area function.</p><div class="theory-grid"><div><strong>Cylinder</strong><p>S(h)=πR² is constant. With constant inflow the height grows linearly in time.</p></div><div><strong>Cone</strong><p>S(h) increases quadratically. With constant inflow the height grows more slowly as the tank fills; equal volumes do not mean equal height increments.</p></div></div><div class="worked"><h3>Example: two flows at once</h3><p>A cylindrical reservoir has radius 2 m, receives 5 m³/min and loses 2 m³/min. Net flow is 3 m³/min, so dh/dt=3/(4π) m/min. If the inlet is closed, net flow becomes −2 and dh/dt=−1/(2π). The radius is fixed in both cases. Do not apply the positive inlet rate as if the outlet did not exist.</p></div></div>
+                <form class="exercise" data-exercise="tank">
+                    <div class="exercise-head"><h3>Compare two water levels</h3><span class="exercise-state"></span></div>
+                    <p>A cone has full height 8 m and radius 4 m. Water enters at 2π m³/min with no outflow. Find dh/dt at h = 2 m and h = 4 m.</p>
+                    <div class="fields">
+                        <label>Rate at h = 2 (m/min)<input name="low" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Rate at h = 4 (m/min)<input name="high" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                    </div>
+                    <button type="submit" class="primary">Check answer</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="assessment">
+                <div class="assessment-heading">
+                    <h2>Lesson assessment</h2>
+                    <p>Work independently. Enter exact numbers or fractions, and use x in polynomial expressions. Submit all answers when ready.</p>
+                </div>
+                <form id="assessment-form">
+                    <fieldset data-assessment="sphere">
+                        <legend>Problem 1</legend>
+                        <p>A sphere has V = 4πr³/3. At r = 2 cm and dr/dt = 3 cm/s, find k such that dV/dt = kπ cm³/s.</p>
+                        <div class="fields">
+                            <label>Coefficient k<input name="k" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="ladder2">
+                        <legend>Problem 2</legend>
+                        <p>A 5 m ladder has its foot 3 m from the wall, moving toward the wall at 0.8 m/s. Find its height and signed vertical velocity.</p>
+                        <div class="fields">
+                            <label>Height (m)<input name="height" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>dy/dt (m/s)<input name="rate" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="cylinder">
+                        <legend>Problem 3</legend>
+                        <p>A cylindrical tank has radius 2 m. Water leaves at π m³/min and no water enters. Find the signed rate of water height.</p>
+                        <div class="fields">
+                            <label>dh/dt (m/min)<input name="rate" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <button class="primary" type="submit">Submit assessment</button>
+                    <p class="feedback" id="assessment-result" role="status"></p>
+                </form>
+            </section>
+            <div class="lesson-end">
+                <p id="lesson-completion" aria-live="polite">Progress is saved automatically.</p>
+                <a class="secondary" href="applied-1.html">← Previous lesson</a>
+                <a class="primary" href="applied-3.html">Next: Accumulation and motion →</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

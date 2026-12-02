@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Final assessment | Axion</title>
+    <link rel="stylesheet" href="assets/course.css">
+    <link rel="stylesheet" href="assets/math-field.css">
+    <link rel="stylesheet" href="assets/course-applied.css">
+    <script defer src="assets/course-limits-meta.js"></script>
+    <script defer src="assets/course-applied-meta.js"></script>
+    <script defer src="assets/expression.js"></script>
+    <script defer src="assets/math-field.js"></script>
+    <script defer src="assets/course-applied-ui.js"></script>
+    <script defer src="assets/course.js"></script>
+</head>
+<body data-page="lesson" data-lesson="applied-final">
+    <header id="course-header"></header>
+    <div class="lesson-shell">
+        <aside class="course-sidebar">
+            <a class="back-link" href="index.html">← All courses</a>
+            <details class="course-outline" open>
+                <summary>Applied calculus</summary>
+                <ol class="outline-lessons">
+                    <li><a href="applied-1.html">1. Optimisation</a></li>
+                    <li><a href="applied-2.html">2. Related rates</a></li>
+                    <li><a href="applied-3.html">3. Accumulation and motion</a></li>
+                    <li class="current"><a href="applied-final.html">Final assessment</a>
+                                        <nav class="lesson-outline" aria-label="Lesson sections">
+                                            <a href="#assessment">Assessment</a>
+                                        </nav>
+                                    </li>
+                </ol>
+            </details>
+            <div class="sidebar-progress">
+                <span id="sidebar-status">Loading progress…</span>
+                <progress id="lesson-progress" max="1" value="0"></progress>
+                <small id="sidebar-assessment">Assessment not completed</small>
+            </div>
+        </aside>
+        <main class="lesson-main" id="top">
+            <div class="lesson-header">
+                <div class="breadcrumb"><a href="index.html">Mathematics</a> / Applied calculus</div>
+                <p class="eyebrow">Course assessment</p>
+                <h1>Final assessment</h1>
+                <p class="lead">Solve six new problems independently, using optimisation, related rates and accumulation.</p>
+                <p class="connection-status" id="connection-status" role="status"></p>
+            </div>
+
+            <section class="lesson-section" id="assessment">
+                <div class="assessment-heading">
+                    <h2>Final assessment</h2>
+                    <p>Work independently. Enter exact numbers or fractions, and use x in polynomial expressions. Submit all answers when ready.</p>
+                </div>
+                <form id="assessment-form">
+                    <fieldset data-assessment="fence4">
+                        <legend>Problem 1</legend>
+                        <p>A rectangular garden uses 72 m of fencing on three sides, with a wall on the fourth. Find the width perpendicular to the wall, length and maximum area.</p>
+                        <div class="fields">
+                            <label>Width (m)<input name="width" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Length (m)<input name="length" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Area (m²)<input name="area" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="cost4">
+                        <legend>Problem 2</legend>
+                        <p>On [2,7], find the absolute minimum of f(x) = x² − 18x + 90. Give the input and minimum value.</p>
+                        <div class="fields">
+                            <label>Input<input name="x" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Minimum<input name="value" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="rate4">
+                        <legend>Problem 3</legend>
+                        <p>A square has side length 6 cm increasing at 0.5 cm/s. Find the instantaneous rate of its area.</p>
+                        <div class="fields">
+                            <label>Area rate (cm²/s)<input name="rate" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="cone4">
+                        <legend>Problem 4</legend>
+                        <p>A conical tank has H = 10 m and R = 5 m. At h = 4 m the net inflow is 3π m³/min. Find dh/dt.</p>
+                        <div class="fields">
+                            <label>Height rate (m/min)<input name="rate" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="motion4">
+                        <legend>Problem 5</legend>
+                        <p>A particle starts at 2 m and has v(t) = 2t − 6 m/s on [0,5]. Find the reversal time, displacement, total distance and final position.</p>
+                        <div class="fields">
+                            <label>Reversal (s)<input name="turn" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Displacement (m)<input name="change" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Distance (m)<input name="distance" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Final position (m)<input name="position" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="rateavg">
+                        <legend>Problem 6</legend>
+                        <p>A production rate is r(t) = 2t² + 3 items/hour on [0,3]. Find total production and average rate under this continuous model.</p>
+                        <div class="fields">
+                            <label>Total items<input name="total" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Average items/hour<input name="average" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <button class="primary" type="submit">Submit assessment</button>
+                    <p class="feedback" id="assessment-result" role="status"></p>
+                </form>
+            </section>
+            <div class="lesson-end">
+                <p id="lesson-completion" aria-live="polite">Progress is saved automatically.</p>
+                <a class="secondary" href="applied-3.html">← Previous lesson</a>
+                <a class="primary" href="course-progress.html">View progress →</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

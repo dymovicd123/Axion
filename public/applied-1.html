@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Optimisation | Axion</title>
+    <link rel="stylesheet" href="assets/course.css">
+    <link rel="stylesheet" href="assets/math-field.css">
+    <link rel="stylesheet" href="assets/course-applied.css">
+    <script defer src="assets/course-limits-meta.js"></script>
+    <script defer src="assets/course-applied-meta.js"></script>
+    <script defer src="assets/expression.js"></script>
+    <script defer src="assets/math-field.js"></script>
+    <script defer src="assets/course-applied-ui.js"></script>
+    <script defer src="assets/course.js"></script>
+</head>
+<body data-page="lesson" data-lesson="applied-1">
+    <header id="course-header"></header>
+    <div class="lesson-shell">
+        <aside class="course-sidebar">
+            <a class="back-link" href="index.html">← All courses</a>
+            <details class="course-outline" open>
+                <summary>Applied calculus</summary>
+                <ol class="outline-lessons">
+                    <li class="current"><a href="applied-1.html">1. Optimisation</a>
+                                        <nav class="lesson-outline" aria-label="Lesson sections">
+                                            <a href="#models">From a situation to an objective</a>
+                                            <a href="#candidates">Why a stationary point is not enough</a>
+                                            <a href="#box">Design an open box</a>
+                                            <a href="#assessment">Assessment</a>
+                                        </nav>
+                                    </li>
+                    <li><a href="applied-2.html">2. Related rates</a></li>
+                    <li><a href="applied-3.html">3. Accumulation and motion</a></li>
+                    <li><a href="applied-final.html">Final assessment</a></li>
+                </ol>
+            </details>
+            <div class="sidebar-progress">
+                <span id="sidebar-status">Loading progress…</span>
+                <progress id="lesson-progress" max="4" value="0"></progress>
+                <small id="sidebar-assessment">Assessment not completed</small>
+            </div>
+        </aside>
+        <main class="lesson-main" id="top">
+            <div class="lesson-header">
+                <div class="breadcrumb"><a href="index.html">Mathematics</a> / Applied calculus</div>
+                <p class="eyebrow">Lesson 1 of 3</p>
+                <h1>Optimisation</h1>
+                <p class="lead">Translate a design problem into a function, identify its feasible domain and use derivatives to justify the best design.</p>
+                <p class="connection-status" id="connection-status" role="status"></p>
+            </div>
+            <section class="lesson-section" id="models">
+                <h2>1. From a situation to an objective</h2>
+                <p>Optimisation means finding the greatest or smallest possible value of a quantity under given restrictions. The quantity to optimise is the <strong>objective</strong>; the restrictions on dimensions, money or time are the <strong>constraints</strong>. Choose a variable with units, express the other quantities using the constraints, and state which values are physically possible before differentiating.</p>
+                <p><strong>Derivative reminder.</strong> The derivative f′(x) is the limit of the difference quotient [f(x + h) − f(x)]/h as h approaches zero. It describes the slope of the tangent and the instantaneous rate of change. For a polynomial, differentiate each term: the derivative of axⁿ is naxⁿ⁻¹ for positive integer n, and the derivative of a constant is zero. For example, if f(x) = 4x³ − 2x² + 7, then f′(x) = 12x² − 4x.</p>
+                <p>A rectangular garden borders a wall, so only three sides need fencing. With 40 m of fencing, let x be the width perpendicular to the wall and y the length parallel to it. The constraint is 2x + y = 40, hence y = 40 − 2x. The area is A(x) = x(40 − 2x). Positive dimensions require 0 &lt; x &lt; 20; the closed interval [0, 20] includes degenerate designs for comparison.</p>
+                <div class="worked"><h3>Worked example: maximum garden area</h3><div class="equation">A(x) = 40x − 2x²<br>A′(x) = 40 − 4x</div><p>The derivative measures the approximate change in area per extra metre of width, after the length adjusts to preserve the fence constraint. Solving A′(x) = 0 gives x = 10. A′ is positive before 10 and negative after it, so area increases then decreases. The length is 20 m and the maximum area is 200 m². Both boundary designs have zero area.</p></div>
+                <p>Do not differentiate with respect to two supposedly independent dimensions: the fencing constraint links them. An answer such as x = 10 is incomplete unless we also state the requested quantity and its units.</p>
+                <div class="applied-theory">
+                    <h3>How to build a model before doing algebra</h3>
+                    <p>Separate the quantity being maximised from the quantities that must stay fixed. In the garden example, the wall contributes a boundary but consumes no fencing. The equation 2x + y = 40 is a constraint, not the function we want to maximise. The objective is area A = xy. Substituting the constraint removes one variable; changing x now changes y automatically. In a more complicated problem there may be several constraints, and their intersection determines the feasible domain.</p>
+                    <svg viewBox="0 0 440 174" role="img" aria-label="Three-sided rectangular garden with a wall and two equal widths" style="width:100%;max-height:210px"><rect x="100" y="37" width="240" height="100" fill="var(--accent-soft)"/><path d="M70 37 H370" stroke="var(--muted)" stroke-width="8"/><path d="M100 37 V137 H340 V37" fill="none" stroke="var(--accent)" stroke-width="4"/><g fill="var(--ink)" font-size="13" text-anchor="middle"><text x="220" y="22">Existing wall (no fencing)</text><text x="85" y="95">x</text><text x="355" y="95">x</text><text x="220" y="155">y = 40 − 2x</text><text x="220" y="95">A = xy</text></g></svg>
+                    <h3>Why the derivative identifies a candidate</h3>
+                    <p>Suppose a differentiable function has an interior maximum at c. For a small positive h, f(c+h)−f(c) ≤ 0; for a small negative h, the numerator is still nonpositive but division by h reverses its sign. If both difference quotients approach the same limit, that limit must be zero. This is why an interior differentiable maximum has f′(c)=0. It does not apply at an endpoint, or at a sharp corner where no derivative exists.</p>
+                    <div class="theory-grid"><div><strong>Objective units</strong><p>Area is measured in m². A′ has units m² per m, not m². When A′=0, a small change in width has no first-order effect.</p></div><div><strong>Constraint units</strong><p>Never add unlike units. A length constraint must contain lengths, not area or volume. The physical meaning is a useful check on the algebra.</p></div></div>
+                    <p><strong>Self-check.</strong> Why does making x as large as possible not maximise the garden area?</p><details><summary>Explanation</summary><p>Increasing x consumes fencing on two sides, so y becomes shorter. Near x=20, y approaches zero and the area collapses even though x is large.</p></details>
+                </div>
+                <form class="exercise" data-exercise="fence">
+                    <div class="exercise-head"><h3>Plan a three-sided enclosure</h3><span class="exercise-state"></span></div>
+                    <p>A wall forms one side. You have 60 m of fencing for the other three sides. Let x be the width perpendicular to the wall. Enter the area function in x, its derivative, the largest possible width on the closed comparison interval, the optimal width and maximum area.</p>
+                    <div class="fields">
+                        <label>A(x)<input name="model" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>A′(x)<input name="derivative" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Upper boundary (m)<input name="bound" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Optimal width (m)<input name="x" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Maximum area (m²)<input name="area" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                    </div>
+                    <button type="submit" class="primary">Check answer</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="candidates">
+                <h2>2. Why a stationary point is not enough</h2>
+                <p>For a continuous function on a closed interval, absolute extrema exist. To find them, list both endpoints and all interior critical points, where the derivative is zero or undefined. Evaluate the original function at every candidate. A zero derivative is necessary for a differentiable interior extremum, but it does not guarantee one: f(x) = x³ has f′(0) = 0 and still increases through zero.</p>
+                <p>The first derivative test uses a sign change: + to − indicates a local maximum; − to + indicates a local minimum. If f′(c) = 0 and f″(c) is positive, c is a local minimum; if negative, it is a local maximum. If f″(c) = 0 the test is inconclusive. Local extrema are not necessarily absolute extrema.</p>
+                <div class="worked"><h3>Worked example: production cost with capacity</h3><p>A simplified daily cost model is C(x) = x² − 12x + 80, with 0 ≤ x ≤ 5, where x is measured in batches. C′(x) = 2x − 12, so the unconstrained stationary point is x = 6. That point is not feasible. On the allowed interval the cost decreases, so the lowest cost is C(5) = 45, not C(6) = 44. The restriction changes the answer.</p></div>
+                <p>If production is restricted to whole batches, compare feasible integers near the continuous optimum as well. Calculus gives a useful candidate, not permission to ignore discrete constraints.</p>
+                <div class="applied-theory">
+                    <h3>The candidate table is a proof, not a shortcut</h3>
+                    <p>The extreme value theorem guarantees a maximum and minimum when the objective is continuous on a closed, bounded interval. Fermat's theorem then restricts possible differentiable interior extrema to stationary points. Together these results justify a finite candidate list when the derivative has finitely many zeros. If an interval is open, a limit at an excluded endpoint may be a supremum rather than an attained maximum.</p>
+                    <div class="worked"><h3>Example: a non-differentiable minimum</h3><p>Let f(x)=|x−2|+1 for 0≤x≤5. The derivative is −1 for x&lt;2 and +1 for x&gt;2, and it is undefined at 2. There is no stationary point. Compare all candidates:</p><table class="lesson-table"><thead><tr><th>x</th><th>Reason</th><th>f(x)</th></tr></thead><tbody><tr><td>0</td><td>Left endpoint</td><td>3</td></tr><tr><td>2</td><td>Corner, derivative undefined</td><td>1</td></tr><tr><td>5</td><td>Right endpoint</td><td>4</td></tr></tbody></table><p>The absolute minimum is 1 and the maximum is 4. Solving f′=0 alone would miss the minimum.</p></div>
+                    <h3>Reading the sign of a derivative</h3><p>For g(x)=(x−1)²(x+2), g′(x)=3(x−1)(x+1). The derivative is positive for x&lt;−1, negative between −1 and 1, and positive again for x&gt;1. Thus −1 is a local maximum and 1 a local minimum. To determine an absolute maximum on a specific closed interval, evaluate its endpoints as well. A sign chart explains behaviour over whole intervals, rather than merely reporting a point where the derivative vanishes.</p>
+                </div>
+                <form class="exercise" data-exercise="capacity">
+                    <div class="exercise-head"><h3>Respect the capacity limit</h3><span class="exercise-state"></span></div>
+                    <p>A machine has cost C(x) = x² − 16x + 100 and can operate at any real setting 0 ≤ x ≤ 6. Find the unconstrained stationary point, the feasible minimiser and its cost.</p>
+                    <div class="fields">
+                        <label>Stationary point<input name="stationary" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Feasible minimiser<input name="x" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        <label>Minimum cost<input name="cost" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                    </div>
+                    <button type="submit" class="primary">Check answer</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="box">
+                <h2>3. Design an open box</h2>
+                <p>Cut equal squares of side x from the corners of a sheet and fold up the four flaps. A sheet of length L and width W produces a box of height x, base length L − 2x and base width W − 2x. The volume is V(x) = x(L − 2x)(W − 2x), with 0 &lt; x &lt; min(L,W)/2. At the endpoints the volume tends to zero.</p>
+                <div class="worked"><h3>Worked example: an 18 cm square sheet</h3><div class="equation">V(x) = x(18 − 2x)² = 324x − 72x² + 4x³<br>V′(x) = 324 − 144x + 12x² = 12(x − 3)(x − 9)</div><p>On the closed interval [0,9], the only interior critical point is x = 3. The derivative is positive before 3 and negative after 3. The two boundary volumes are zero, while V(3) = 3 · 12² = 432 cm³. Thus the greatest volume is 432 cm³. The root x = 9 corresponds to a collapsed box.</p></div>
+                <p>The investigation below is a design commission. You will justify an unconstrained optimum and then revise the design for a second client with a stricter physical constraint.</p>
+                <div class="applied-theory">
+                    <h3>Deriving a product instead of guessing it</h3><p>For a rectangle L by W, the folded dimensions are x, L−2x and W−2x. Because the corner cuts must not overlap, x must be less than half the shorter side. Expanding gives V(x)=LW·x−2(L+W)x²+4x³. This leads to V′(x)=LW−4(L+W)x+12x². Both roots of this quadratic are mathematical candidates, but the feasible interval may exclude one of them. A model that allows a negative base width has no physical meaning.</p>
+                    <h3>What happens when a client adds a restriction?</h3><p>A design restriction changes the domain, not necessarily the objective. If a customer requires a base width at least b, then W−2x≥b gives x≤(W−b)/2. Intersect this with the original domain, then repeat the candidate test on the reduced interval. When the unconstrained maximum lies outside that interval, it may be necessary to accept less volume.</p>
+                    <div class="worked"><h3>Example: capacity versus clearance</h3><p>Revisit the 18 cm sheet, but require a base side at least 14 cm. Then 18−2x≥14 means x≤2. The original optimum x=3 is now excluded. Since V′(x)=12(x−3)(x−9)&gt;0 on 0≤x&lt;2, the best allowed cut is the endpoint x=2. The volume becomes 2·14²=392 cm³, a loss of 40 cm³ from the unrestricted maximum. The stricter requirement, not a change in the derivative, caused the loss.</p></div>
+                    <p>Real boxes require a correction for material thickness, overlap, and manufacturing tolerances. The mathematical model deliberately ignores these effects; its predictions are exact only under the stated ideal assumptions.</p>
+                </div>
+                <form class="exercise applied-workspace" data-exercise="box-design">
+                    <div class="exercise-head"><h3>Packaging design studio</h3><span class="exercise-state"></span></div>
+                    <p class="applied-brief">A workshop has a 32 × 20 cm rectangular sheet. Cut four equal squares of side x and fold an open box. Client A wants maximum volume. Client B needs an inside base width of at least 14 cm and wants the greatest volume under that restriction. Ignore material thickness. Produce and justify both designs.</p>
+                    <nav class="applied-stage-nav" aria-label="Investigation stages"></nav>
+                    <section class="applied-stage" data-stage="1">
+                        <h4>1. Build the mathematical model</h4>
+                        <p>Define x as the cut size. Enter the two base dimensions as expressions in x, then the volume and its derivative. Include degenerate boxes only when comparing endpoints.</p>
+                        <div class="fields">
+                            <label>Base length (cm)<input name="length" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Base width (cm)<input name="width" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Volume V(x)<input name="model" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Derivative V′(x)<input name="derivative" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Upper endpoint (cm)<input name="bound" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <section class="applied-stage" data-stage="2">
+                        <h4>2. Find the candidates</h4>
+                        <p>Solve V′(x) = 0. Record both roots, including the inadmissible one. Then evaluate the feasible critical point and both endpoints. This is the mathematical proof of your optimum.</p>
+                        <div class="fields">
+                            <label>Smaller root<input name="root1" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Larger root<input name="root2" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>V(0) (cm³)<input name="left" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>V(upper endpoint) (cm³)<input name="right" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>V(feasible critical point) (cm³)<input name="volume" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <section class="applied-stage" data-stage="3">
+                        <h4>3. Construct and compare designs</h4>
+                        <p>Draw a cut on the net or enter its exact size. Save a design for each client. Use the width constraint to determine the new feasible upper endpoint. You must actually construct both designs before submitting.</p>
+                        <div class="applied-lab" data-applied-lab="box"></div>
+                        <div class="fields">
+                            <input type="hidden" name="designA" aria-label="Client A cut (cm)" required maxlength="60">
+                            <input type="hidden" name="designB" aria-label="Client B cut (cm)" required maxlength="60">
+                            <label>Client B upper endpoint (cm)<input name="boundB" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Client B maximum volume (cm³)<input name="volumeB" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Volume sacrificed (cm³)<input name="loss" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <div class="applied-stage-actions"><button class="primary applied-check-stage" type="button">Check stage</button></div>
+                        <p class="applied-stage-feedback" role="status"></p>
+                    </section>
+                    <button class="primary" type="submit">Submit investigation</button>
+                    <p class="feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="lesson-section" id="assessment">
+                <div class="assessment-heading">
+                    <h2>Lesson assessment</h2>
+                    <p>Work independently. Enter exact numbers or fractions, and use x in polynomial expressions. Submit all answers when ready.</p>
+                </div>
+                <form id="assessment-form">
+                    <fieldset data-assessment="rectangle">
+                        <legend>Problem 1</legend>
+                        <p>A rectangle has perimeter 48 m. Let x be its width. Find its area function, derivative, optimal width and maximum area.</p>
+                        <div class="fields">
+                            <label>A(x)<input name="model" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>A′(x)<input name="derivative" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Width (m)<input name="x" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Area (m²)<input name="area" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="boundary">
+                        <legend>Problem 2</legend>
+                        <p>Find the absolute maximum of f(x) = x² − 6x + 10 on [0,5]. Give the input and maximum value.</p>
+                        <div class="fields">
+                            <label>Input<input name="x" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Maximum value<input name="value" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <fieldset data-assessment="sheet">
+                        <legend>Problem 3</legend>
+                        <p>A 30 cm square sheet is used to make an open box. Enter the volume function, derivative, optimal cut and maximum volume.</p>
+                        <div class="fields">
+                            <label>V(x)<input name="model" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>V′(x)<input name="derivative" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Cut (cm)<input name="x" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                            <label>Volume (cm³)<input name="volume" required maxlength="60" autocomplete="off" spellcheck="false"></label>
+                        </div>
+                        <p class="feedback" role="status"></p>
+                    </fieldset>
+                    <button class="primary" type="submit">Submit assessment</button>
+                    <p class="feedback" id="assessment-result" role="status"></p>
+                </form>
+            </section>
+            <div class="lesson-end">
+                <p id="lesson-completion" aria-live="polite">Progress is saved automatically.</p>
+                
+                <a class="primary" href="applied-2.html">Next: Related rates →</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

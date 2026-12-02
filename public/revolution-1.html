@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Disks and slicing | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/course-revolution.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-limits-meta.js">
+  </script>
+  <script defer="" src="assets/course-applied-meta.js">
+  </script>
+  <script defer="" src="assets/course-revolution-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-revolution-model.js">
+  </script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script>
+  <script defer src="assets/revolution-mesh.js"></script>
+  <script defer src="assets/revolution-three.js"></script>
+  <script defer src="assets/workshop-math.js"></script>
+  <script defer src="assets/algebra-workshop-model.js"></script>
+  <script defer src="assets/workshop-ui.js"></script>
+  <script defer src="assets/revolution-workshop-model.js"></script>
+  <script defer src="assets/revolution-workshop-ui.js"></script>
+  <script defer="" src="assets/course-revolution-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ </head>
+ <body data-lesson="revolution-1" data-page="lesson">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Solids of revolution
+     </summary>
+     <ol class="outline-lessons">
+      <li class="current">
+       <a href="revolution-1.html">
+        1. Disks and slicing
+       </a>
+       <nav class="lesson-outline">
+        <a href="#region">
+         From a plane region to a solid
+        </a>
+        <a href="#integral">
+         Deriving the disk method
+        </a>
+        <a href="#build">
+         Construct and verify a disk solid
+        </a>
+        <a href="#reconstruction-workshop">From measurements to a volume</a>
+<a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="revolution-2.html">
+        2. Washers and shifted axes
+       </a>
+      </li>
+      <li>
+       <a href="revolution-3.html">
+        3. Cylindrical shells and method selection
+       </a>
+      </li>
+      <li>
+       <a href="revolution-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="5" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Solids of revolution
+     </div>
+     <p class="eyebrow">
+      Lesson 1 of 3
+     </p>
+     <h1>
+      Disks and slicing
+     </h1>
+     <p class="lead">
+      Build a solid by rotating a plane region, derive the volume of a disk, and connect a finite stack of slices to a definite integral.
+     </p>
+     <p class="rw-jump"><a class="secondary" href="#reconstruction-workshop">Applied workshop: Reconstruct a scanned object →</a></p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+    <section class="lesson-section" id="region">
+     <h2>
+      1. From a plane region to a solid
+     </h2>
+     <p>
+      A solid of revolution is obtained by rotating a
+      <em>
+       region
+      </em>
+      in a plane through a complete turn about a line in that plane. Rotating just a curve usually creates a surface, not a filled solid. The region must include every point between its specified boundaries.
+     </p>
+     <p>
+      For example, the region 0 ≤ y ≤ 2, 0 ≤ x ≤ 2y + 2 rotates about the y-axis. At height y = 1 the region extends from x = 0 to x = 4. A complete turn makes a filled circle of radius 4 at that height. At y = 0 the radius is 2; at y = 2 it is 6. The resulting shape is a truncated cone, not a cone with its tip at the origin. The interactive diagram below shows a different truncated cone.
+     </p>
+     <figure class="rev-theory-figure" data-rev-theory="disk">
+     </figure>
+     <h3>
+      Which direction should we slice?
+     </h3>
+     <p>
+      A disk is a cross-section perpendicular to the axis of rotation. For a horizontal axis, these slices have vertical generating segments and are indexed by x. For a vertical axis, they have horizontal generating segments and are indexed by y. The integration limits describe how far the slices move
+      <em>
+       along
+      </em>
+      the axis; they do not describe the radius.
+     </p>
+     <div class="worked">
+      <h3>
+       Worked example: identify the geometry
+      </h3>
+      <p>
+       Rotate 0 ≤ y ≤ 2, 0 ≤ x ≤ 3 − y about the y-axis. Horizontal slices run from x=0 to x=3−y, so the radius is R(y)=3−y, not y. At the bottom the radius is 3; at the top it is 1. The thickness is Δy. The bounds are y=0 and y=2.
+      </p>
+     </div>
+     <p>
+      <strong>
+       Common error:
+      </strong>
+      using the height as the radius. A radius is the perpendicular distance to the rotation axis; it is not necessarily a coordinate measured from the origin.
+     </p>
+     <form class="exercise" data-exercise="disk-radius">
+      <div class="exercise-head">
+       <h3>
+        Identify a radius
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       A region satisfies 1 ≤ y ≤ 4 and 0 ≤ x ≤ 5−y. Rotate about the y-axis. Enter the radius function in y and its value at y=3.
+      </p>
+      <div class="fields">
+       <label>
+        R(y)
+        <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+       </label>
+       <label>
+        Radius at y=3
+        <input autocomplete="off" maxlength="60" name="sample" required="" spellcheck="false"/>
+       </label>
+      </div>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="integral">
+     <h2>
+      2. Deriving the disk method
+     </h2>
+     <p>
+      Divide the interval [a,b] along the rotation axis into n equal parts of width Δt=(b−a)/n. Choose a point tᵢ in each part. The thin slice is approximated by a cylinder of radius R(tᵢ) and height Δt. Its volume is approximately πR(tᵢ)²Δt.
+     </p>
+     <div class="equation">
+      V ≈ Σ πR(tᵢ)² Δt
+     </div>
+     <p>
+      For a continuous nonnegative radius, as n increases without bound and the slice width tends to zero, the Riemann sum converges to the definite integral. The resulting formula is exact:
+     </p>
+     <div class="equation">
+      V = π∫
+      <sub>
+       a
+      </sub>
+      <sup>
+       b
+      </sup>
+      R(t)² dt
+     </div>
+     <p>
+      The integrand πR² has units of area; multiplying by dt, a length, produces volume. This is why integrating R(t) itself cannot calculate volume.
+     </p>
+     <div class="worked">
+      <h3>
+       Worked example: a solid with curved sides
+      </h3>
+      <p>
+       Rotate the region below y=x² and above y=0 for 0≤x≤2 around the x-axis. Each vertical segment produces a disk with radius x².
+      </p>
+      <div class="equation">
+       V = π∫
+       <sub>
+        0
+       </sub>
+       <sup>
+        2
+       </sup>
+       (x²)² dx = π[x⁵/5]
+       <sub>
+        0
+       </sub>
+       <sup>
+        2
+       </sup>
+       = 32π/5
+      </div>
+      <p>
+       Squaring the radius gives x⁴, not x². A check: the largest disk has radius 4, so the volume must be smaller than a cylinder of height 2 and radius 4, whose volume is 32π.
+      </p>
+     </div>
+     <h3>
+      Midpoint sums versus the exact result
+     </h3>
+     <p>
+      For R(t)=t on [0,2], two slices have width 1 and midpoints 0.5 and 1.5. Their combined volume is π(0.25+2.25)=2.5π. The exact integral is 8π/3. The midpoint method underestimates this convex cross-sectional area function. More slices reduce the error here; a single numerical approximation is not a proof of the exact answer.
+     </p>
+     <form class="exercise" data-exercise="disk-integral">
+      <div class="exercise-head">
+       <h3>
+        Integrate the disk area
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Rotate 0≤x≤3, 0≤y≤2x about the x-axis. Enter R(x)², an antiderivative of R(x)² with zero constant, and V/π.
+      </p>
+      <div class="fields">
+       <label>
+        R(x)²
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+       </label>
+       <label>
+        Antiderivative
+        <input autocomplete="off" maxlength="60" name="primitive" required="" spellcheck="false"/>
+       </label>
+       <label>
+        V/π
+        <input autocomplete="off" maxlength="60" name="volume" required="" spellcheck="false"/>
+       </label>
+      </div>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="build">
+     <h2>
+      3. Construct and verify a disk solid
+     </h2>
+     <p>
+      Start from the planar boundaries. Locate the given rotation axis and construct a perpendicular generating segment. Then express its length as a function of the slice coordinate. The three-dimensional preview shows the effect of rotating the segment and the whole region. In the investigation you will assemble a finite stack and refine it; the exact answer must come from the integral, not from the picture.
+     </p>
+     <p>
+      A filled disk is appropriate only when the segment reaches the rotation axis. If there is a gap between the region and the axis, a disk would incorrectly include empty space. That case needs washers.
+     </p>
+     <form class="exercise rev-workspace" data-exercise="disk-build" data-rev-kind="disk">
+      <div class="exercise-head">
+       <h3>
+        Guided integral practice
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p>
+       Build a solid from the region 0 ≤ y ≤ 3, 0 ≤ x ≤ y + 1, rotated about the y-axis. Lengths are in centimetres. Construct the representative segment at y = 2, derive the integral, assemble the volume from finite slices and compare it with the exact result.
+      </p>
+      <nav aria-label="Construction stages" class="rev-stage-nav">
+      </nav>
+      <section class="rev-stage" data-stage="1">
+       <h4>
+        1. Construct the generating segment
+       </h4>
+       <p>
+        The rotation axis is fixed by the problem. Select the two ends of a strip of the shaded region at y=2. The orange segment rotates into a section in the 3D view. Identify the type of section using the menu; you can select the endpoints in either order.
+       </p>
+       <div class="fields rev-geometry">
+        <label>
+         Rotation axis
+         <select name="axis" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="x-axis">
+           x-axis (y = 0)
+          </option>
+          <option value="y-axis">
+           y-axis (x = 0)
+          </option>
+          <option value="y=-1">
+           y = −1
+          </option>
+         </select>
+        </label>
+        <label>
+         Generating strip
+         <select name="direction" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="horizontal">
+           Horizontal
+          </option>
+          <option value="vertical">
+           Vertical
+          </option>
+         </select>
+        </label>
+        <label>
+         Volume method
+         <select name="method" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="disk">
+           Disk
+          </option>
+          <option value="washer">
+           Washer
+          </option>
+          <option value="shell">
+           Cylindrical shell
+          </option>
+         </select>
+        </label>
+       </div>
+       <div data-rev-tool="construct">
+       </div>
+       <input name="first" required="" type="hidden"/>
+       <input name="second" required="" type="hidden"/>
+       <div class="fields">
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="2">
+       <h4>
+        2. Inspect the solid and derive the integral
+       </h4>
+       <p>
+        Rotate the model with the mouse; use the cutaway to inspect the representative piece. Express all functions using y. Enter the entire volume integrand except π. Do not substitute the sample coordinate into the symbolic functions.
+       </p>
+       <div data-rev-tool="inspect">
+       </div>
+       <div class="fields">
+        <label>
+         Radius in y
+         <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Radius at y=2
+         <input autocomplete="off" maxlength="60" name="sampleR" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Lower integration limit
+         <input autocomplete="off" maxlength="60" name="lower" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Upper integration limit
+         <input autocomplete="off" maxlength="60" name="upper" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Volume integrand / π in y
+         <input autocomplete="off" maxlength="60" name="integrand" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <section class="rev-stage" data-stage="3">
+       <h4>
+        3. Assemble and compare approximations
+       </h4>
+       <p>
+        Construct all four midpoint pieces on the plane, then refine the partition to eight pieces. You can inspect a piece in 3D, remove it, and rebuild. Use the measured piece volumes to calculate both finite sums (exact fractions or terminating decimals). Finally integrate your formula.
+       </p>
+       <div data-rev-tool="assemble">
+       </div>
+       <input name="mask4" required="" type="hidden"/>
+       <input name="mask8" required="" type="hidden"/>
+       <div class="fields">
+        <label>
+         4-piece estimate / π
+         <input autocomplete="off" maxlength="60" name="estimate4" required="" spellcheck="false"/>
+        </label>
+        <label>
+         8-piece estimate / π
+         <input autocomplete="off" maxlength="60" name="estimate8" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Antiderivative in y (constant 0)
+         <input autocomplete="off" maxlength="60" name="primitive" required="" spellcheck="false"/>
+        </label>
+        <label>
+         Exact V/π
+         <input autocomplete="off" maxlength="60" name="volume" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <div class="rev-stage-actions">
+        <button class="primary rev-check" type="button">
+         Check stage
+        </button>
+       </div>
+       <p class="rev-stage-feedback" role="status">
+       </p>
+      </section>
+      <button class="primary" type="submit">
+       Save completed investigation
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="reconstruction-workshop">
+<h2>4. From measurements to a volume</h2>
+<p>A scanner can measure cross-sections of an object without providing its generating equation. If the outer surface is a straight taper, the radius changes linearly with axial position: R(y)=a+by. Two distinct measurements determine the line. A third measurement tests whether the linear assumption is reasonable.</p>
+<div class="worked"><h3>Worked example: estimate a tapered container</h3><p>Suppose a 3 cm tall solid has radii 2 cm at y=0 and 5 cm at y=3. The slope is (5−2)/3=1, so R(y)=2+y. A horizontal cross-section is a disk of area π(2+y)². The volume is ∫₀³ π(2+y)² dy = π[4y+2y²+y³/3]₀³ = 39π cm³. The radius is measured in cm; the area is in cm²; integrating over height gives cm³.</p><p>The slope describes how fast the radius changes, not the volume. Squaring the radius before integration is essential.</p></div>
+<form class="exercise rotation-workshop" data-exercise="reconstruct-solid" data-rotation-workshop="reconstruct-solid">
+    <div class="exercise-head"><h3>Workshop: reconstruct a scanned object</h3><span class="exercise-state"></span></div>
+    <p class="rw-brief">A solid is 4 cm tall and has a straight taper. Find its radius function and volume without being given the equation. Record at least two cross-sections, reconstruct your own model, then compare it with the scan.</p>
+    <div class="rw-workspace" data-rw-view></div>
+<div class="rw-panel"><h4>1. Collect measurements</h4><p>Click a height on the profile or choose it in the menu, then press Measure &amp; record. Each measurement is the distance from the rotation axis to the outer surface. You may measure at any listed height.</p><div class="rw-controls" data-rw-controls></div><div class="rw-table" data-rw-table></div><input type="hidden" name="stations" value=""></div>
+<div class="rw-panel"><h4>2. Reconstruct and calculate</h4><p>Use two rows to find b = (R₂ − R₁)/(y₂ − y₁), then a = R₁ − by₁. Enter R(y), square it to obtain A(y)/π, and integrate from 0 to 4. The preview checks the shape visually, not the mathematics.</p></div>
+    <div class="fields rw-answers"><label>Radius R(y), e.g. 2+y<input type="text" name="radius" required autocomplete="off" maxlength="60" ></label><label>Disk area divided by π, A(y)/π<input type="text" name="area" required autocomplete="off" maxlength="60" ></label><label>Volume divided by π (cm³)<input type="text" name="volume" required autocomplete="off" maxlength="60" ></label></div>
+    <button class="primary" type="submit">Check solution</button>
+    <p class="feedback" role="status"></p>
+</form>
+</section>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Independent assessment
+      </h2>
+      <p>
+       Work without the construction workspace. Enter exact numbers or fractions. For volume, enter the coefficient of π, not π itself. Use the variable shown in each expression.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="disk-a">
+       <legend>
+        Problem 1 · Disk radius
+       </legend>
+       <p>
+        Rotate 0≤x≤2, 0≤y≤3−x around the x-axis. Enter R(x) and R(2).
+       </p>
+       <div class="fields">
+        <label>
+         R(x)
+         <input autocomplete="off" maxlength="60" name="radius" required="" spellcheck="false"/>
+        </label>
+        <label>
+         R(2)
+         <input autocomplete="off" maxlength="60" name="r" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="disk-b">
+       <legend>
+        Problem 2 · Disk integral
+       </legend>
+       <p>
+        For the same solid, enter R² and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         R(x)²
+         <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="disk-c">
+       <legend>
+        Problem 3 · A vertical axis
+       </legend>
+       <p>
+        Rotate 0≤y≤4, 0≤x≤2 about the y-axis. Give the slice thickness variable (x or y) and V/π.
+       </p>
+       <div class="fields">
+        <label>
+         Variable
+         <input autocomplete="off" maxlength="60" name="variable" required="" spellcheck="false"/>
+        </label>
+        <label>
+         V/π
+         <input autocomplete="off" maxlength="60" name="v" required="" spellcheck="false"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="primary" href="revolution-2.html">
+      Next: Washers and shifted axes →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>
