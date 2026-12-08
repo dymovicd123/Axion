@@ -71,6 +71,8 @@ app.use('/api', (req, res, next) => {
     req.store = createStore(dataFile, req.user.profileId);
     next();
 });
+app.get('/api/workshops/results', route(async (req, res) => res.json(await req.store.workshopResults())));
+app.post('/api/workshops/check', route(async (req, res) => res.json(await req.store.workshopSubmit(req.body))));
 app.get('/api/stereo/results', route(async (req, res) => res.json(await req.store.stereoResults())));
 app.post('/api/stereo/results', route(async (req, res) => res.json(await req.store.stereoSubmit(req.body || {}))));
 app.get('/api/course/:lessonId', route(async (req, res) => res.json(await req.store.courseStatus(req.params.lessonId))));

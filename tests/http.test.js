@@ -142,7 +142,7 @@ test(
             assert.equal(notebookList.length, 0);
             const notebookUrl = url + '/api/course/limits-3';
             const items = await (await request(notebookUrl + '/notebooks')).json();
-            assert.equal(items.length, 3);
+            assert.equal(items.length, 6);
             const notebook = await request(notebookUrl + '/notebook', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

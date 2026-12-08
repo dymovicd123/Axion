@@ -118,17 +118,23 @@
         }
     ];
     const limitsLessons = window.LimitsLessons || [];
+    const appliedLessons = window.AppliedLessons || [];
+    const revolutionLessons = window.RevolutionLessons || [];
     const groups = [
         { title: 'Quadratic functions and equations', items: quadraticLessons },
-        { title: 'Limits and continuity', items: limitsLessons }
+        { title: 'Limits and continuity', items: limitsLessons },
+        { title: 'Applied calculus', items: appliedLessons },
+        { title: 'Solids of revolution', items: revolutionLessons }
     ].filter(group => group.items.length);
-    const lessons = [...quadraticLessons, ...limitsLessons];
+    const lessons = [...quadraticLessons, ...limitsLessons, ...appliedLessons, ...revolutionLessons];
     const current = lessons.find(item => item.id === lessonId) || lessons[0];
     const requestedMode = new URLSearchParams(location.search).get('mode');
     const mode = ['practice', 'labs'].includes(requestedMode) && !lessonId.endsWith('-final') ? requestedMode : 'study';
     const labExercises = {
         'quadratic-1': ['construct'], 'quadratic-5': ['trajectory'],
-        'limits-1': ['probe', 'precision'], 'limits-2': ['construct'], 'limits-4': ['design']
+        'limits-1': ['probe', 'precision'], 'limits-2': ['construct'], 'limits-4': ['design'],
+        'applied-1': ['box-design'], 'applied-2': ['ladder-investigation'], 'applied-3': ['motion-reconstruction'],
+        'revolution-1': ['reconstruct-solid'], 'revolution-2': ['design-spacer'], 'revolution-3': ['survey-volume']
     };
     const group = groups.find(g => g.items.some(l => l.id === lessonId));
     function moduleUrl(item, kind) {
@@ -194,7 +200,7 @@
         }));
         for (const form of $$('[data-exercise]')) {
             const isLab = (labExercises[lessonId] || []).includes(form.dataset.exercise);
-            if (isLab === (mode === 'labs'))
+            if (isLab === (mode === 'labs') || (mode === 'practice' && form.classList.contains('rotation-workshop')))
                 form.classList.add('module-visible');
         }
         const end = make('div', undefined, 'module-end');
@@ -330,7 +336,7 @@
     }
     function applyHome() {
         for (const group of groups) {
-            const key = group.items[0].id.startsWith('limits') ? 'limits' : 'quadratic';
+            const key = group.items[0].id.split('-')[0];
             const ordinary = group.items.slice(0, -1);
             const completed = ordinary.filter(item => allStatuses[item.id].completed).length;
             const next = group.items.find(item => !allStatuses[item.id].completed);

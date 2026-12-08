@@ -1,8 +1,11 @@
+const { gradeWorkshop } = require('./revolution-workshop-grade');
 const Algebra = require('./course-algebra');
 const Intervals = require('./course-intervals');
 const Model = require('./public/assets/course-model');
 const { inequalities, applications, final } = require('./course-final');
 const limits = require('./course-limits.json');
+const applied = require('./course-applied');
+const revolution = require('./course-revolution');
 const { completing, equations } = require('./course-quadratics');
 const lesson = {
     id: 'quadratic-1',
@@ -61,7 +64,7 @@ function numeric(value) {
         return Number(fraction[1]) / Number(fraction[2]);
     return Algebra.constant(s);
 }
-const lessons = Object.fromEntries([lesson, completing, equations, inequalities, applications, final, ...limits].map(item => [item.id, item]));
+const lessons = Object.fromEntries([lesson, completing, equations, inequalities, applications, final, ...limits, ...applied, ...revolution].map(item => [item.id, item]));
 function getLesson(id = lesson.id) {
     if (!Object.hasOwn(lessons, id))
         throw Error('Unknown lesson.');
@@ -70,6 +73,22 @@ function getLesson(id = lesson.id) {
 function grade(question, submitted) {
     if (!submitted || typeof submitted !== 'object' || Array.isArray(submitted))
         throw Error('Enter an answer.');
+    if (question.rotationWorkshop) return gradeWorkshop(question.rotationWorkshop, submitted, numeric);
+    if (question.designModel) {
+        const a = numeric(submitted.start), b = numeric(submitted.end), c = numeric(submitted.inner);
+        const geometry = [a, b, c].every(Number.isFinite) && Math.max(a, b) <= 5 + 1e-8 && c >= 1 - 1e-8 && c <= 2 + 1e-8 && Math.min(a, b) >= c + .5 - 1e-8 && Math.abs(a - b) >= 1 - 1e-8;
+        if (!geometry) return { correct: false, fields: { start: false, end: false, inner: false }, feedback: question.feedback, diagnostic: 'Check the bore range, maximum radius, minimum wall thickness and taper.' };
+        const slope = (b - a) / 3;
+        const calculated = a * a + a * b + b * b - 3 * c * c;
+        const fields = {
+            start: true, end: true, inner: true,
+            outer: Algebra.equivalent(submitted.outer, [a, slope]),
+            integrand: Algebra.equivalent(submitted.integrand, [a*a-c*c, 2*a*slope, slope*slope]),
+            volume: Algebra.close(numeric(submitted.volume), calculated) && Algebra.close(calculated, 25)
+        };
+        const correct = Object.values(fields).every(Boolean);
+        return { correct, fields, feedback: question.feedback, hint: question.hint, diagnostic: correct ? null : !Algebra.close(calculated, 25) ? 'The proposed component meets the geometric constraints but its volume is not 25π. Revise the radii.' : 'Check the functions and the exact integral for your chosen radii.' };
+    }
     if (question.limitModel) {
         const values = Object.fromEntries(question.keys.map(key => [key, numeric(submitted[key])]));
         if (Object.values(values).some(v => !Number.isFinite(v) || Math.abs(v) > 10000)) {
@@ -149,7 +168,8 @@ function grade(question, submitted) {
         if (typeof value === 'string' && (!value.trim() || value.length > 60))
             throw Error('Complete all answer fields.');
         if (expected?.type === 'polynomial') {
-            fields[key] = Algebra.equivalent(value, expected.coefficients, expected.factored, expected.expanded);
+            const expression = expected.variable === 'y' ? (typeof value === 'string' && !/x/i.test(value) ? value.replace(/y/g, 'x') : typeof value === 'number' ? value : '') : value;
+            fields[key] = Algebra.equivalent(expression, expected.coefficients, expected.factored, expected.expanded);
         }
         else if (expected?.type === 'interval') {
             fields[key] = Intervals.equivalent(value, expected.value);
@@ -176,6 +196,19 @@ function checkPractice(id, answer, lessonId) {
     return grade(lesson.practice[id], answer);
 }
 function checkPracticeStep(id, key, value, lessonId) {
+    if (typeof lessonId === 'string' && /^(?:applied|revolution)-[123]$/.test(lessonId)) {
+        const lesson = getLesson(lessonId);
+        if (!Object.hasOwn(lesson.practice, id)) throw Error('Unknown exercise.');
+        const question = lesson.practice[id];
+        const index = typeof key === 'string' && /^stage-[1-4]$/.test(key) ? Number(key.slice(-1)) - 1 : -1;
+        const stage = question.stages?.[index];
+        if (!stage) throw Error('Unknown investigation stage.');
+        const keys = stage.keys;
+        const answer = keys.map(k => question.answer[question.keys.indexOf(k)]);
+        const result = grade({ keys, answer }, value);
+        return { correct: result.correct, fields: result.fields,
+            message: result.correct ? 'Stage accepted. Continue your investigation.' : stage.hint };
+    }
     if (lessonId !== 'limits-3' || id !== 'steps')
         throw Error('Unknown step exercise.');
     const question = getLesson(lessonId).practice[id];

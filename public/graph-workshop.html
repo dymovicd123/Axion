@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Graph Workshop | Axion</title>
+    <link rel="stylesheet" href="assets/course.css">
+    <link rel="stylesheet" href="assets/math-field.css">
+    <link rel="stylesheet" href="assets/workshop.css">
+    <script defer src="assets/expression.js"></script>
+    <script defer src="assets/workshop-math.js"></script>
+    <script defer src="assets/math-field.js"></script>
+    <script defer src="assets/workshop-ui.js"></script>
+    <script defer src="assets/algebra-workshop-model.js"></script>
+    <script defer src="assets/graph-workshop-model.js"></script>
+    <script defer src="assets/graph-workshop-ui.js"></script>
+</head>
+<body>
+    <header id="course-header"></header>
+    <main class="workshop-shell">
+        <a class="back-link" href="index.html">← All courses and workshops</a>
+        <div class="ws-top">
+            <div><h1>Graph Workshop</h1><p>Construct points, lines, intervals and functions. Check your mathematical reasoning.</p></div>
+            <label class="ws-field ws-picker">Choose a task<select id="ws-task-picker"></select><span id="ws-progress" class="ws-muted"></span></label>
+        </div>
+        <section id="ws-task" class="ws-task"></section>
+        <div id="ws-workspace"></div>
+        <details class="ws-ref"><summary>Mathematical reference</summary><article id="ws-reference"></article></details>
+    </main>
+</body>
+</html>

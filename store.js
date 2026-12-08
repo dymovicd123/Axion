@@ -7,6 +7,7 @@ const ProjectMath = require('./public/assets/project-math');
 const Course = require('./course-bank');
 const Notebook = require('./course-notebook');
 const StereoResults = require('./stereo-results');
+const WorkshopResults = require('./workshop-results');
 function createStore(file, profile) {
     const { read, edit } = createDatabase(file, profile);
     function mark(data, activity) {
@@ -28,6 +29,21 @@ function createStore(file, profile) {
     }
     return {
         read,
+        async workshopResults() {
+            return (await read()).courseAttempts.filter(a => a.kind === 'workshop').map(a => ({ workshop:a.workshop, id:a.exercise, correct:a.correct, at:a.at }));
+        },
+        async workshopSubmit(input) {
+            let result;
+            try { result = WorkshopResults.validate(input); }
+            catch (error) { throw badRequest(error.message); }
+            if (!result.correct) return result;
+            return edit(data => {
+                const lesson = 'workshop-' + result.kind;
+                if (!data.courseAttempts.some(a => a.kind === 'workshop' && a.lesson === lesson && a.exercise === result.id && a.correct))
+                    data.courseAttempts.push({ kind:'workshop', workshop:result.kind, lesson, exercise:result.id, correct:true, at:new Date().toISOString() });
+                return result;
+            });
+        },
         async stereoResults() {
             return (await read()).stereoResults;
         },

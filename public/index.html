@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Courses | Axion</title>
     <link rel="stylesheet" href="assets/course.css">
+    <link rel="stylesheet" href="assets/workshop.css">
     <script defer src="assets/course-limits-meta.js"></script>
+    <script defer src="assets/course-applied-meta.js"></script>
+    <script defer src="assets/course-revolution-meta.js"></script>
     <script defer src="assets/course.js"></script>
 </head>
 <body data-page="home">
@@ -15,6 +18,13 @@
             <h1>Mathematics</h1>
             <p>Self-paced courses for high school students.</p>
         </div>
+        <section class="catalog-section" id="workshops">
+            <h2>Workshops</h2>
+            <div class="ws-quicklinks">
+                <a class="ws-card-link" href="graph-workshop.html"><h3>Graph Workshop</h3><p>Construct extrema, tangents, asymptotes, intervals and functions on a shared coordinate plane.</p><span class="text-link">6 tasks · Free workspace →</span></a>
+                <a class="ws-card-link" href="algebra-workshop.html"><h3>Algebra Workshop</h3><p>Transform selected algebraic terms, preserve equality, and solve quadratic equations in separate branches.</p><span class="text-link">6 tasks · Free workspace →</span></a>
+            </div>
+        </section>
         <section class="catalog-section">
             <h2>Courses</h2>
             <article class="course-card">
@@ -64,6 +74,34 @@
                 <div class="course-art" aria-hidden="true"><svg viewBox="0 0 270 200"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M65 70L165 70 210 35 110 35Z M65 70V155H165V70 M165 155L210 120V35 M65 155L110 120V35 M110 120H210"/></g><path d="M65 110L115 70 190 50 210 80 165 120 90 145Z" fill="var(--accent)" opacity=".35"/></svg></div>
                 <div class="course-card-body"><p class="eyebrow">Geometry</p><h3>Solid geometry</h3><p>Explore points, lines, planes, angles, cross-sections and solids in interactive 3D.</p><p class="course-meta">5 lessons · 5 labs · Final assessment</p><div class="catalog-actions"><a class="primary" href="stereometry.html">Start course →</a><a class="secondary" href="stereometry.html?mode=practice">Practice</a><a class="secondary" href="stereometry.html?mode=labs">Labs</a><a class="secondary" href="stereometry.html?mode=generator">Generator</a></div></div>
             </article>
+            <article class="course-card">
+                <div class="course-art" aria-hidden="true">
+                    <svg viewBox="0 0 270 200">
+                        <path d="M26 160H250M26 28V160" stroke="currentColor" opacity=".45" stroke-width="1.5"/>
+                        <path d="M26 160C66 34 118 12 164 74S223 156 250 160" fill="none" stroke="var(--accent)" stroke-width="3"/>
+                        <path d="M112 51V160M26 51H112" stroke="var(--axis)" stroke-dasharray="4 5"/>
+                        <circle cx="112" cy="51" r="5" fill="var(--accent)"/>
+                        <text x="126" y="44" font-size="12" fill="currentColor">maximum</text>
+                        <text x="240" y="180" font-size="12" fill="currentColor">x</text>
+                    </svg>
+                </div>
+                <div class="course-card-body">
+                    <p class="eyebrow">Calculus</p>
+                    <h3>Applied calculus</h3>
+                    <p>Build mathematical models, optimise designs, connect changing quantities and recover motion from rates.</p>
+                    <p class="course-meta">3 lessons · 3 labs · Final assessment</p>
+                    <p data-summary="applied" class="small">Start with optimisation.</p>
+                    <div class="catalog-actions">
+                        <a class="primary" data-resume="applied" href="applied-1.html">Start course →</a>
+                        <a class="secondary" href="applied-1.html?mode=practice">Practice</a>
+                        <a class="secondary" href="applied-1.html?mode=labs">Labs</a>
+                    </div>
+                </div>
+            </article>
+            <article class="course-card">
+                <div class="course-art" aria-hidden="true"><svg viewBox="0 0 270 200"><path d="M45 100H232" stroke="var(--axis)" stroke-dasharray="5 4"/><path d="M75 62L196 32V168L75 138Z" fill="var(--accent)" opacity=".13" stroke="var(--accent)"/><ellipse cx="75" cy="100" rx="18" ry="38" fill="var(--accent-soft)" stroke="var(--accent)"/><ellipse cx="196" cy="100" rx="28" ry="68" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><ellipse cx="196" cy="100" rx="13" ry="33" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><path d="M135 47C157 50 158 149 135 153" stroke="var(--accent)" fill="none" stroke-dasharray="4 3"/></svg></div>
+                <div class="course-card-body"><p class="eyebrow">Calculus</p><h3>Solids of revolution</h3><p>Learn how cross-sections determine volume, then reconstruct a scanned shape, design a hollow component and estimate volume from measurements.</p><p class="course-meta">3 lessons · 3 applied workshops · Final assessment</p><p data-summary="revolution" class="small">Start with disks and slicing.</p><div class="catalog-actions"><a class="primary" data-resume="revolution" href="revolution-1.html">Start course →</a><a class="secondary" href="revolution-1.html?mode=practice">Practice</a><a class="secondary" href="revolution-1.html?mode=labs">Labs</a></div></div>
+            </article>
         </section>
         <section class="catalog-section">
             <h2>Course programmes</h2>
@@ -84,6 +122,16 @@
                 <li><a href="limits-4.html"><strong>Infinity and asymptotes</strong><span data-course-lesson="limits-4">Available</span></a></li>
                 <li><a href="limits-final.html"><strong>Final assessment</strong><span data-course-lesson="limits-final">8 independent problems</span></a></li>
             </ol></details>
+            <details class="course-program">
+                <summary>Applied calculus</summary>
+                <ol class="syllabus-list">
+                    <li><a href="applied-1.html"><strong>Optimisation</strong><span data-course-lesson="applied-1">Available</span></a></li>
+                    <li><a href="applied-2.html"><strong>Related rates</strong><span data-course-lesson="applied-2">Available</span></a></li>
+                    <li><a href="applied-3.html"><strong>Accumulation and motion</strong><span data-course-lesson="applied-3">Available</span></a></li>
+                    <li><a href="applied-final.html"><strong>Final assessment</strong><span data-course-lesson="applied-final">6 independent problems</span></a></li>
+                </ol>
+            </details>
+            <details class="course-program"><summary>Solids of revolution</summary><ol class="syllabus-list"><li><a href="revolution-1.html"><strong>Disks and slicing</strong><span data-course-lesson="revolution-1">Available</span></a></li><li><a href="revolution-2.html"><strong>Washers and shifted axes</strong><span data-course-lesson="revolution-2">Available</span></a></li><li><a href="revolution-3.html"><strong>Cylindrical shells and method selection</strong><span data-course-lesson="revolution-3">Available</span></a></li><li><a href="revolution-final.html"><strong>Final assessment</strong><span data-course-lesson="revolution-final">Available</span></a></li></ol></details>
         </section>
         <footer class="site-footer"><a href="archive.html">Previous materials and tools</a><span>Development archive · not part of this course</span></footer>
     </main>

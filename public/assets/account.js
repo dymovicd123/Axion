@@ -107,7 +107,7 @@
                 section.hidden = false;
                 document.getElementById('import-old').onclick = async () => {
                     const result = document.getElementById('import-status');
-                    const keys = /^axion-(?:(?:quadratic|limits)-(?:[1-5]|final)-draft|notebook-[a-z0-9_-]+|project-[a-z0-9_-]+|stereo-(?:progress-v2|work-v2|generator-current|generator-recent))$/i;
+                    const keys = /^axion-(?:(?:(?:quadratic|limits)-(?:[1-5]|final)|(?:applied|revolution)-(?:[1-3]|final))-draft|workshop-(?:graph|algebra)-[a-z0-9-]+|notebook-[a-z0-9_-]+|project-[a-z0-9_-]+|stereo-(?:progress-v2|work-v2|generator-current|generator-recent))$/i;
                     const drafts = {};
                     try {
                         for (let i=0; i<localStorage.length; i++) {

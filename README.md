@@ -38,13 +38,39 @@ Four lessons, each with four embedded exercises and a four-question independent 
 
 The **Final assessment** has eight independent problems. The course contains 40 graded questions (16 embedded exercises, 16 lesson-assessment questions and 8 final questions). Completion requires all four lessons and the final assessment. The precision experiment checks the whole interval using its endpoint bounds, and the construction tasks accept multiple mathematically valid solutions.
 
+## Applied calculus
+
+Three lessons connect calculus to design, changing quantities and motion:
+
+1. **Optimisation** — objective functions, constraints, critical points and boundary comparisons. Build an open-box design for two clients with different requirements, compare the mathematical candidates, construct both nets and calculate the capacity trade-off.
+2. **Related rates** — the chain rule, implicit differentiation, units, and tank filling. Calibrate a sliding-ladder instrument, infer the motor speed, predict a height event and compare average and instantaneous velocities.
+3. **Accumulation and motion** — Riemann sums, the fundamental theorem, net change, signed area, distance and average rate. Construct a piecewise velocity graph, mark its zero crossings, calculate five signed areas and replay the reconstructed motion.
+
+Each lesson contains three graded exercises (including one investigation) and three independent assessment problems. The final assessment contains six new problems. The course shares the existing Study, Practice, Labs, Review and Progress mechanisms. Answers are graded on the server using the existing polynomial and numerical checkers; drafts and results use the existing account storage. Each investigation has three sequential stages. The server checks intermediate expressions, constructed dimensions, measured readings, graph vertices, crossing times and numerical predictions. Incorrect intermediate answers do not unlock the next stage. The final submission is checked separately and recorded by the existing course API. Construction values and answer drafts sync using the existing account system; stage acceptance is rechecked when the page is reopened. Models use local SVG, including an isometric box projection, and require no new dependencies. Previous versions of these three investigations use different task IDs, so their results do not count as completions of the redesigned tasks.
+
+Theory includes derivations, worked examples distinct from the investigation tasks, sign and candidate analysis, model assumptions, units and error explanations. The exercises use fixed problem scenarios and are not a general symbolic proof checker.
+
+Verification: 79 Node tests passed, including the Express integration and SQLite persistence tests. The three investigation flows were tested in Chromium with inline local assets and requests bridged to a running Express server because direct browser navigation was restricted. No account database or installed dependencies are distributed in the archive.
+
+## Solids of revolution
+
+The course has three lessons, ten theory sections, six conventional practice problems, four construction investigations, nine independent lesson-assessment questions and six final-assessment questions.
+
+- **Disks and slicing:** connect a planar generating segment to a circular section; construct and compare midpoint stacks of four and eight disks.
+- **Washers and shifted axes:** locate inner and outer radii relative to the actual axis, inspect hollow cross-sections and assemble annular slices. A separate reverse-design investigation accepts different tapered hollow components satisfying exact volume and wall-thickness constraints.
+- **Cylindrical shells and method selection:** assemble concentric shells of a paraboloid, then construct horizontal disk sections of the same solid and verify both volume integrals independently.
+
+The workspaces use local SVG plane diagrams and actual indexed Three.js meshes for the solids, their inner walls, cut faces and finite pieces. WebGLRenderer is preferred; if WebGL is unavailable, Three.js SVGRenderer renders the same 3D scene with fewer subdivisions. OrbitControls supports orbit, zoom, pan and standard views. The given axis is fixed, the selected endpoints determine the strip direction, and the generating section is previewed immediately. Move a cross-section by clicking the plane, isolate it, measure it, show the original region or animate rotation. The assembly supports selecting pieces in 3D and placing an entire partition. Parts can be visited in any order; partial checks are optional. The finite-piece models are midpoint approximations. The design preview uses 32 midpoint pieces; the server verifies the exact polynomial integral and all geometric constraints. Mathematical answers use the existing polynomial checker (now also supporting the variable `y` in explicitly designated questions). Volumes are entered as coefficients of π. Stage checks are partial checks only; a completed exercise must be submitted to record progress. Drafts sync with the existing authenticated profile, and completion uses the existing SQLite course-attempt records.
+
+Files: `public/revolution-1.html` through `public/revolution-3.html`, `public/revolution-final.html`, `public/assets/course-revolution-{meta,model,ui}.js`, `public/assets/course-revolution.css`, `public/assets/revolution-mesh.js`, `public/assets/revolution-three.js`, `course-revolution.js`, `tests/revolution.test.js`, `tests/revolution-mesh.test.js`. No new dependencies or database tables are required.
+
 ## Learning flow
 
-- **Courses**: both course programmes and independent links to resume each course.
+- **Courses**: course programmes and independent links to resume each course.
 - **Study**: the existing sequential lessons, with demonstrations, exercises and assessments.
 - **Practice**: choose a lesson topic and solve its exercises and notebooks without scrolling through theory. Eight additional notebook problems are available exclusively here.
-- **Labs**: choose a topic with a graded investigation. Six investigations are available: parabola construction, basketball trajectory, hidden-function measurements, precision bounds, piecewise construction and asymptote design. Study and the standalone modes share task IDs, drafts and server results; repeating a task does not create another completion. The separate modes use `?mode=practice` and `?mode=labs` on the lesson URL.
-- **Review**: relevant sections based on unresolved mistakes in either course, including final assessments.
+- **Labs**: choose a topic with a graded investigation. Nine graded investigations are available across algebra, limits and applied calculus, in addition to the separate solid geometry workspace. Study and the standalone modes share task IDs, drafts and server results; repeating a task does not create another completion. The separate modes use `?mode=practice` and `?mode=labs` on the lesson URL.
+- **Review**: relevant sections based on unresolved mistakes in supported courses, including final assessments.
 - **Progress**: per-lesson results grouped by course. A lesson is complete when all its exercises are solved and its assessment is passed in full.
 - Light and dark themes share a saved preference. Draft answers are kept in browser local storage. Submitted results are stored on the server.
 
@@ -185,3 +211,29 @@ Sign in through the new login page; the account name, sync indicator and Sign ou
 This is a local educational app. The default server binds to 127.0.0.1. For external hosting, first claim the legacy profile locally, configure HTTPS and `AXION_SECURE_COOKIE=1`, review proxy settings and rate limiting, and add account recovery and operational safeguards. There is no password reset, email verification or administrator role. Different devices must connect to the same server for synchronization; separate local installations do not share databases.
 
 Verification: 66 automated tests passed, one HTTP integration test skipped because Express was not installed in the build environment. New tests cover migration, isolation, password/token hashing, duplicate username, expiry, session rotation, logout and non-destructive draft import. Full Express/Three.js runtime remains to be verified after installing dependencies.
+
+## Week 14: Graph Workshop and Algebra Workshop
+
+The two workshops are available directly from the Workshops section on the home page. Both contain six independent tasks and an ungraded free workspace. There is no mandatory tutorial or locked sequence. The Mathematical reference section contains theory and worked examples; it can be opened at any time.
+
+### Graph Workshop
+
+- Select **Add point**, click the coordinate plane to preview a position or enter exact coordinates, choose the point type and confirm. Points can be edited from the Objects list or selected on the graph.
+- **Add tangent** connects a line to an existing point using a student-entered slope. Moving that point updates its attached tangent. Deleting the point removes attached tangents after confirmation.
+- **Add line** supports vertical lines and slope-intercept form. **Mark interval** adds a labelled open interval to the number line. Infinite endpoints can be entered with the infinity buttons. **Add function** plots a user-entered expression.
+- The six tasks cover stationary points, concavity, asymptotes, derivatives, reconstruction from a derivative and cubic design. Multiple valid cubic designs are accepted. Free workspace supports the existing expression parser. Exact polynomial grading is limited to rational coefficients, and point/line coordinates use numeric tolerances.
+- Use **Select / edit**, **Undo**, **Redo**, **Reset task**, and view controls as needed. Each point card includes its classification menu and a direct tangent action. Object forms open above the plot. The notebook has a graded formula field, independent editable calculation lines with fractions, powers and roots, and optional reasoning. Calculation lines may be duplicated, reordered, removed or transformed using the same operation on both sides of a supported equation. Free-form reasoning is not automatically graded. Graph constructions and notes synchronize to the account; graph Undo/Redo is scoped to the current open page.
+
+### Algebra Workshop
+
+Click a term or **Select side**. Expand brackets and Combine like terms operate on the selected additive terms; Factor selected terms validates a proposed equivalent product. Operations on both sides accept a student-entered expression or nonzero rational constant. Move across = subtracts the selected signed terms from both sides, and every transformation has a preview before confirmation. Only currently applicable selected-term operations are shown. The zero-product rule splits a quadratic into two linear equations, which can be solved in either order. Undo and Redo preserve the transformation history. The server replays the operation history and checks all roots before accepting a task. It is not a general CAS: the implemented scope is linear and rationally factorable quadratic equations, selected whole additive terms (not arbitrary nested subexpressions), rational coefficients, and the nine operations provided. Unsupported division by variable expressions is rejected. The scratch notebook is ungraded and saved with the equation history.
+
+### Integration
+
+`workshop-results.js` validates submissions with the shared mathematical models in `public/assets/`. `GET /api/workshops/results` and `POST /api/workshops/check` use the authenticated profile and existing SQLite course-attempt collection; no schema migration or new dependencies are required. Correct results are recorded once per task; drafts use the existing account synchronization. Progress and Review show the workshops separately from the sequential courses. Applied Calculus, Solids of Revolution and Solid geometry remain unchanged by the workshop implementation.
+
+For testing: `npm install`, `npm test`, `npm start` (Node.js 22.16 or newer). The workshop tests cover all 12 reference solutions, different transformation orders, rational fractions, incorrect factorisations, missing roots, wrong tangents, missing intervals, alternative cubic designs, draft keys and idempotent storage. Chromium UI checks use a test-only HTTP bridge where direct navigation is restricted.
+
+### Solids of revolution: applied workshops
+
+Each lesson includes one distinct, assessed workshop in Study, also accessible in Practice and Labs. Reconstruct a linear radius from recorded scan sections, design a three-band hollow spacer with a material budget, or improve a nonuniform midpoint-rule partition until its relative error is below 2%. Each uses the existing Three.js viewer, linked 2D axial profile, optional mathematical notebook, server grading and account drafts. Older construction tasks are retained in Study and Practice. The three added tasks count toward course progress; a previously finished lesson can require the new workshop to be solved. The scan exercises are simulated measurements, not imported scanner data. The spacer uses piecewise constant cylindrical bands rather than unrestricted CAD.
