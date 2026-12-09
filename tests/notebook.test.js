@@ -70,3 +70,15 @@ test('standalone practice has eight additional problems with independent IDs and
         assert.equal(N.list(task.lesson).find(item => item.id === task.id).practiceOnly, true);
     }
 });
+
+test('conjugate notebook checks symbolic radical identities and the resolved limit', () => {
+    const check = (rows, answer = '1/12') => N.check('limits-3', { id: 'limit-radical-conjugate', rows, answer, finish: true });
+    assert.equal(check(['1/(6+sqrt(x+36))']).complete, true);
+    assert.equal(check(['(sqrt(x+36)-6)/x']).complete, false);
+    assert.equal(check(['1/12']).complete, false);
+    assert.equal(check(['1/(6-sqrt(x+36))']).complete, false);
+    assert.equal(check(['1/(sqrt(x+35)+6)']).complete, false);
+    assert.equal(check(['1/(sqrt(x+36)+6)'], '1/6').complete, false);
+    assert.equal(check(['1/(sqrt(x+36)+6)/(sqrt(x+36)^2-x-36)']).complete, false);
+    assert.equal(check(['1/(sqrt(x+36)+6)+x']).complete, false);
+});

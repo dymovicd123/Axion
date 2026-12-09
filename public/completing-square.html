@@ -3,6 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Completing the square | Axion</title>
 <link href="assets/course.css" rel="stylesheet"/>
@@ -12,11 +30,21 @@
 <script defer="" src="assets/expression.js"></script>
 <script defer="" src="assets/math-field.js"></script>
 <script defer="" src="assets/course-notebook-ui.js"></script>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<script defer="" src="assets/workshop-math.js"></script>
+<script defer="" src="assets/notebook-notation.js"></script>
+<script defer="" src="assets/quadratic-foundations.js"></script>
+<script defer="" src="assets/completing-square.js"></script>
 <script defer="" src="assets/course.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+<link rel="stylesheet" href="assets/visual-lessons.css?v=20261209-fix1">
+<script defer src="assets/visual-lessons.js?v=20261209-fix1"></script>
 </head>
-<body data-lesson="quadratic-2" data-page="lesson">
+<body data-lesson="quadratic-2" data-page="lesson" class="axion-interface">
 <header id="course-header"></header>
-<div class="lesson-shell">
+<div class="lesson-shell ax-learning-shell">
 <aside class="course-sidebar">
 <a class="back-link" href="index.html">← All courses</a>
 <details class="course-outline" open="">
@@ -40,8 +68,8 @@
 </ol>
 </details>
 <div class="sidebar-progress">
-<span id="sidebar-status">0 of 5 exercises solved</span>
-<progress id="lesson-progress" max="6" value="0"></progress>
+<span id="sidebar-status">0 of 6 exercises solved</span>
+<progress id="lesson-progress" max="7" value="0"></progress>
 <small id="sidebar-assessment">Assessment not completed</small>
 </div>
 </aside>
@@ -50,67 +78,81 @@
 <div class="breadcrumb"><a href="index.html">Algebra</a> / Quadratic functions and equations</div>
 <p class="eyebrow">Lesson 2</p>
 <h1>Completing the square</h1>
-<p class="lead">Learn why completing the square works, convert between standard and vertex form, and use the result to analyse a quadratic.</p>
-<div class="prerequisites"><strong>Before starting:</strong> You should know how to expand brackets and read vertex form. <a href="quadratic.html">Previous lesson</a>.</div>
-<p class="connection-status" id="connection-status" role="status"></p>
+<p class="lead">Learn to reveal the vertex, symmetry and range of a quadratic without changing the function. Completing the square is an algebraic change of form, not a change of graph.</p>
+<div class="quad-intro"><strong>What problem are we solving?</strong><p>In Lesson 1, the vertex of <span data-notation="2(x-3)^2-4"></span> was easy to read: (3, −4). But if someone gives you the equivalent function <span data-notation="2x^2-12x+14"></span>, that turning point is no longer obvious. In this lesson you learn to change the second expression into the first, preserving every point of its graph.</p><p><strong>Before starting:</strong> you need only the distributive law and the vertex form from <a href="quadratic.html">Lesson 1</a>. We will review expanding a binomial, signs, fractions and factoring before combining them.</p></div><div class="quad-route"><a href="#identity"><strong>01</strong> Recognise a square</a><a href="#balance"><strong>02</strong> Preserve the value</a><a href="#leading"><strong>03</strong> Factor first</a><a href="#rewrite"><strong>04</strong> Verify your work</a><a href="#minimum"><strong>05</strong> Use the new form</a><a href="#assessment"><strong>06</strong> Independent check</a></div><p class="connection-status" id="connection-status" role="status"></p>
 </div>
-<section class="lesson-section" id="identity">
-<h2>1. Where the square comes from</h2>
-<p>Last lesson we learned that vertex form, a(x − h)² + k, makes the minimum or maximum easy to read. But most quadratic functions are given as ax² + bx + c. Completing the square is the bridge between these forms.</p>
-<p>Start with a familiar identity:</p><div class="equation">(x + p)² = (x + p)(x + p) = x² + 2px + p²</div><p>The middle term is twice the product of x and p. If the middle coefficient is 6, then 2p = 6, so p = 3. The constant required to complete the square is p² = 9. This is why we halve the linear coefficient before squaring it.</p><figure class="graph-figure"><div class="graph-toolbar"><span>Area model: (x + 3)²</span><button aria-pressed="false" class="secondary" id="square-toggle" type="button">Add missing square</button></div>
-<svg aria-label="A square of area x squared, two rectangles of area 3x and a missing square of area 9" class="area-model" role="img" viewbox="0 0 420 235">
-<rect fill="var(--accent-soft)" height="140" stroke="var(--accent)" width="140" x="25" y="20"></rect><rect fill="var(--subtle)" height="140" stroke="var(--accent)" width="55" x="165" y="20"></rect><rect fill="var(--subtle)" height="55" stroke="var(--accent)" width="140" x="25" y="160"></rect><rect fill="none" height="55" id="missing-square" stroke="var(--accent)" stroke-dasharray="5 4" width="55" x="165" y="160"></rect>
-<g fill="var(--ink)" font-size="15" text-anchor="middle"><text x="95" y="95">x²</text><text x="192" y="95">3x</text><text x="95" y="192">3x</text><text id="missing-label" x="192" y="192">?</text><text id="area-label" x="315" y="90">x² + 6x</text><text id="area-result" x="315" y="116"></text></g></svg>
-<figcaption>The pieces represent areas when x is positive. The resulting algebraic identity is valid for every real x.</figcaption></figure><p>For a negative coefficient, the same reasoning gives (x − 3)² = x² − 6x + 9. The middle term changes sign, but the constant is still positive. Notice that the geometric picture above is an explanation of the identity, not a restriction on x.</p><form class="exercise" data-exercise="identity">
+
+
+<section class="lesson-section" id="identity"><h2>1. Where the square comes from</h2>
+<p>Completing the square is the reverse of expanding a squared binomial. A <strong>binomial</strong> has two terms, such as x + 3. Squaring it means multiplying it by itself, not squaring the terms separately.</p>
+<div class="worked"><h3>Review: expand a square correctly</h3><div class="quad-calculations"><div data-notation="(x+3)^2=(x+3)(x+3)"></div><div data-notation="=x^2+3x+3x+9"></div><div data-notation="=x^2+6x+9"></div></div><p>The two cross-products are both 3x. They create the middle term. The last term is 3 × 3, not 6.</p></div>
+<p>For a general number p, the same multiplication gives</p><div class="equation" data-notation="(x+p)^2=x^2+2*p*x+p^2"></div>
+<p>Read the identity from right to left. If the coefficient of x is 2p, the number inside the square must be p. Therefore <strong>halve the linear coefficient and square the result</strong> to obtain the missing constant. For example, x² + 6x needs 9, not 36 or 3.</p>
+<figure class="quad-lab"><div class="quad-tool-head"><div><h3>See why the missing piece is a square</h3><p>Choose a positive middle coefficient b. The two rectangles each have width b/2. Add the missing corner to make one complete square.</p></div><label>Middle coefficient b<select id="area-b"><option value="4">4</option><option selected="" value="6">6</option><option value="5">5</option><option value="10">10</option></select></label></div><div aria-label="Area model of a completed square" id="square-area"></div><div class="quad-actions"><button aria-pressed="false" class="secondary" id="area-toggle" type="button">Complete the square</button></div><p aria-live="polite" class="quad-reading" id="area-explanation"></p><figcaption>For drawing the square, x is a positive length. The algebraic identity holds for negative x as well; an area diagram is a model, not a restriction on the formula.</figcaption></figure>
+<div class="worked"><h3>What if the middle term is negative?</h3><div class="quad-calculations"><div data-notation="(x-4)^2=x^2-8x+16"></div></div><p>Here p = −4. The cross-products are −4x each, but the final product (−4)(−4) is positive. The missing constant is always nonnegative, even when the middle coefficient is negative.</p></div><form class="exercise" data-exercise="identity">
 <div class="exercise-head"><h3>1. Complete the identity</h3><span class="exercise-state"></span></div>
 <p>Complete x² + 10x + □ = (x + p)². Find p and the missing constant.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the number p and the missing constant separately.</div>
 <div class="fields"><label>p<input inputmode="decimal" maxlength="60" name="half" required=""/></label><label>Missing constant<input inputmode="decimal" maxlength="60" name="missing" required=""/></label></div>
 <button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p>
 </form>
 </section>
-<section class="lesson-section" id="balance">
-<h2>2. Adding without changing the expression</h2>
-<p>Suppose we want to rewrite x² + 6x + 5. Adding 9 to complete the square seems to change the expression. To keep its value unchanged, add and subtract the same number.</p><div class="equation">x² + 6x + 5<br/>= x² + 6x + 9 − 9 + 5<br/>= (x + 3)² − 4</div><p>Nothing has been added overall: +9 and −9 cancel. The result is an identity, meaning both forms have the same value at every x. The minimum is −4 at x = −3, because the squared part is never negative.</p><div class="worked"><h3>Example: a negative middle term</h3><p>Rewrite x² − 10x + 18. Half of −10 is −5 and its square is 25.</p><div class="equation">x² − 10x + 18<br/>= (x − 5)² − 25 + 18<br/>= (x − 5)² − 7</div><p>The vertex is (5, −7), not (−5, −7). The expression inside the brackets vanishes when x = 5.</p></div><form class="exercise" data-exercise="balance">
+<section class="lesson-section" id="balance"><h2>2. Adding without changing the expression</h2>
+<p>A perfect-square trinomial such as x² + 6x + 9 is already a square. Most quadratics are not perfect squares. Consider f(x) = x² + 6x + 5: we need 9 to form the square, but adding 9 alone would shift the entire graph upwards. To preserve the function, add and subtract 9 together.</p>
+<div class="worked"><h3>Worked example: a square and a correction</h3><div class="square-steps"><div><span>Original expression</span><div data-notation="x^2+6x+5"></div></div><div><span>Insert zero as +9 − 9</span><div data-notation="=x^2+6x+9-9+5"></div></div><div><span>Group the perfect square</span><div data-notation="=(x+3)^2-9+5"></div></div><div><span>Combine constants</span><div data-notation="=(x+3)^2-4"></div></div></div><p>Every line has the same value for every real x. In the last line the squared part is at least zero, and it equals zero at x = −3. Hence the minimum is −4, the vertex is (−3, −4), and the axis is x = −3.</p></div>
+<figure class="quad-lab"><div class="quad-tool-head"><div><h3>Same function, different form</h3><p>Compare the original expression, the unbalanced square, and the completed square with its correction. The dashed curve is the selected expression.</p></div><label>Compare with original<select id="balance-form"><option value="unbalanced">(x + 3)²</option><option value="balanced">(x + 3)² − 4</option></select></label></div><div aria-label="Comparison of original quadratic and squared form" class="graph" id="balance-graph"></div><div id="balance-table"></div><p class="quad-reading" id="balance-explanation"></p></figure>
+<div class="worked"><h3>Example: negative middle term</h3><p>For x² − 10x + 18, half of −10 is −5, and (−5)² = 25.</p><div class="quad-calculations"><div data-notation="x^2-10x+18=x^2-10x+25-25+18"></div><div data-notation="=(x-5)^2-7"></div></div><p>The vertex is (5, −7), not (−5, −7). Always ask which value of x makes the bracket zero.</p></div>
+<div class="worked"><h3>Example: an odd middle coefficient</h3><p>Halving an odd number is allowed. Keep the fraction exact instead of rounding.</p><div class="quad-calculations"><div data-notation="x^2+3x+1=x^2+3x+9/4-9/4+1"></div><div data-notation="=(x+3/2)^2-5/4"></div></div><p>The axis is x = −3/2 and the minimum is −5/4. This is the same rule as before; fractions do not require a new method.</p></div>
+<details class="visual-lesson" data-visual-lesson="square" id="visual-explanation" open>
+<summary><span class="visual-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span class="visual-heading"><strong>Video explanation: Completing the square</strong><small>Visual explanation · 50 seconds · 5 chapters</small></span></summary>
+<div class="visual-body"><p>Follow the area model, then see why adding and subtracting the same term preserves the function. Pause, replay or jump to any chapter. This video is optional and has no audio.</p>
+<video controls playsinline preload="metadata" poster="videos/visual-square.jpg" aria-label="Completing the square"><source src="videos/visual-square.mp4" type="video/mp4"/>Your browser cannot play this video. Read the transcript below.</video>
+<p class="visual-media-fallback" role="status" hidden>Video could not be played. <a href="videos/visual-square.mp4" target="_blank" rel="noopener">Open the MP4 directly</a> or read the explanation below.</p>
+<div class="visual-chapters" aria-label="Video chapters"><button type="button" data-start="0.00">0:00 · Split the linear term</button><button type="button" data-start="10.25">0:10 · Find the missing corner</button><button type="button" data-start="20.50">0:20 · Complete the square</button><button type="button" data-start="30.75">0:30 · Keep the expression equal</button><button type="button" data-start="41.00">0:41 · Read the vertex</button></div>
+<details class="visual-transcript"><summary>Read the explanation</summary><ol><li><strong>Split the linear term.</strong> For positive x, the blue square has area x². Split 6x into two strips of area 3x. Keep the constant 5 separate. Halve 6 to obtain the width 3.</li><li><strong>Find the missing corner.</strong> Place the strips against adjacent sides. To make a larger square, the gap must have side length 3. A square must have equal side lengths.</li><li><strong>Complete the square.</strong> The missing corner has area 3 × 3 = 9. The new shape is a square of side x + 3. The added term is the square of half the linear coefficient.</li><li><strong>Keep the expression equal.</strong> Adding 9 alone would change the function. Add and subtract 9 together, so the net change is zero. Adding zero changes the form, not the value.</li><li><strong>Read the vertex.</strong> Group the square and combine the constants. The square is never negative and is zero at x = −3. The vertex is (−3, −4). The algebra holds for every real x.</li></ol></details></div></details>
+<form class="exercise" data-exercise="balance">
 <div class="exercise-head"><h3>2. Rewrite in vertex form</h3><span class="exercise-state"></span></div>
 <p>Rewrite x² − 8x + 7 in the form (x − h)² + k.</p><div class="task-instructions"><strong>How to answer: </strong>Enter h and k in (x − h)² + k, including their signs.</div>
 <div class="fields"><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div>
 <button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p>
 </form>
 </section>
-<section class="lesson-section" id="leading">
-<h2>3. When the leading coefficient is not 1</h2>
-<p>If the leading coefficient is not 1, do not simply halve b. First factor a from the quadratic and linear terms. The expression inside the brackets then has leading coefficient 1.</p><div class="worked"><h3>Example: 2x² + 12x + 11</h3><div class="equation">2(x² + 6x) + 11<br/>= 2[(x + 3)² − 9] + 11<br/>= 2(x + 3)² − 18 + 11<br/>= 2(x + 3)² − 7</div><p>The subtraction of 9 happens inside the brackets. Multiplying by 2 changes it to −18. Forgetting this multiplication gives an incorrect constant.</p></div><p>The same method works when a is negative.</p><div class="worked"><h3>Example: −x² + 8x − 9</h3><div class="equation">−(x² − 8x) − 9<br/>= −[(x − 4)² − 16] − 9<br/>= −(x − 4)² + 7</div><p>The vertex is (4, 7), a maximum. Factoring a negative number reverses the sign of every term inside the brackets.</p></div><div class="definition"><p>In general, for a ≠ 0:</p><div class="equation">ax² + bx + c = a(x + b/(2a))² + c − b²/(4a)</div><p>It is often easier to perform the steps than to memorise this identity.</p></div><form class="exercise" data-exercise="leading">
+<section class="lesson-section" id="leading"><h2>3. When the leading coefficient is not 1</h2>
+<p>The identity uses x² with coefficient 1. If a ≠ 1, first factor a out of the quadratic and linear terms, leaving the original constant outside. For ax² + bx + c this produces <span data-notation="a(x^2+(b/a)x)+c"></span>. Inside the brackets the linear coefficient is now b/a, so the number to halve is b/a, not b.</p>
+<div class="worked"><h3>Worked example: 2x² + 12x + 11</h3><div class="square-steps"><div><span>Factor the first two terms</span><div data-notation="2(x^2+6x)+11"></div></div><div><span>Complete the square inside the brackets</span><div data-notation="=2((x+3)^2-9)+11"></div></div><div><span>Distribute the outside coefficient</span><div data-notation="=2(x+3)^2-18+11"></div></div><div><span>Read the vertex</span><div data-notation="=2(x+3)^2-7"></div></div></div><p>The correction −9 is inside a product by 2, so its actual contribution is −18. The vertex is (−3, −7).</p></div>
+<div class="worked"><h3>Worked example: a negative leading coefficient</h3><p>For −x² + 8x − 9, factor −1 from the first two terms. Both signs inside change.</p><div class="quad-calculations"><div data-notation="-(x^2-8x)-9"></div><div data-notation="=-((x-4)^2-16)-9"></div><div data-notation="=-(x-4)^2+7"></div></div><p>Since the coefficient is negative, the squared term is nonpositive after multiplication. The maximum is 7 at x = 4. Note that the correction −16 becomes +16 after distributing −1.</p></div>
+<div class="definition"><h3>The general identity and the vertex formula</h3><p>Complete the square with the symbolic coefficient b/a just as you would with a number:</p><div class="quad-calculations"><div data-notation="a(x^2+(b/a)x)+c"></div><div data-notation="=a((x+b/(2a))^2-(b/(2a))^2)+c"></div><div data-notation="=a(x+b/(2a))^2+c-b^2/(4a)"></div></div><p>Therefore h = −b/(2a), which explains the formula introduced in Lesson 1, and k = c − b²/(4a) = f(h). The identity works for a ≠ 0. When a = 0, the function is no longer quadratic.</p></div><form class="exercise" data-exercise="leading">
 <div class="exercise-head"><h3>3. Include the leading coefficient</h3><span class="exercise-state"></span></div>
 <p>Rewrite 3x² − 12x + 5 as a(x − h)² + k.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the three numbers in a(x − h)² + k.</div>
 <div class="fields"><label>a (leading coefficient)<input inputmode="decimal" maxlength="60" name="a" required=""/></label><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div>
 <button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p>
 </form>
 </section>
-<section class="lesson-section" id="rewrite">
-<h2>4. Checking a transformation</h2>
-<p>You can check a completed square by expanding it back into standard form. Compare all three coefficients; matching a few graph points alone is not the usual algebraic proof.</p><div class="worked"><h3>Example: verify a proposed answer</h3><p>A student claims 2x² − 4x + 9 = 2(x − 1)² + 9. Expand the right-hand side:</p><div class="equation">2(x² − 2x + 1) + 9 = 2x² − 4x + 11</div><p>The constant differs by 2. The correct vertex form is 2(x − 1)² + 7. The following graph compares the two functions.</p><figure class="graph-figure"><div aria-label="Two parabolas with vertices at heights 7 and 9" class="graph" id="square-compare"></div><figcaption>Solid: original function. Dashed: incorrect proposed answer.</figcaption></figure></div><form class="exercise" data-exercise="rewrite">
+<section class="lesson-section" id="rewrite"><h2>4. Checking a transformation</h2>
+<p>Two expressions are equivalent when their values agree for every allowed input. Here all expressions are polynomials on the real numbers. A graph can reveal an error, but to prove equivalence, expand the proposed form and compare its x², x and constant coefficients.</p>
+<div class="worked"><h3>Worked example: find the mistake</h3><p>A student claims 2x² − 4x + 9 = 2(x − 1)² + 9. The bracket and the leading coefficient are correct, but what happens to the constant?</p><div class="quad-calculations"><div data-notation="2(x-1)^2+9=2(x^2-2x+1)+9"></div><div data-notation="=2x^2-4x+11"></div></div><p>The proposed constant is 11, not 9. The x² and x coefficients agree, so every point has been shifted upwards by 2. Reducing the outside constant by 2 repairs the error: 2(x − 1)² + 7.</p><figure class="graph-figure"><div aria-label="Two parabolas with vertices at heights 7 and 9" class="graph" id="square-compare"></div><figcaption>Solid: original function. Dashed: incorrect proposed answer.</figcaption></figure></div><form class="exercise" data-exercise="rewrite">
 <div class="exercise-head"><h3>4. Expand the expression</h3><span class="exercise-state"></span></div>
-<p>Expand −2(x − 1)² + 8 into standard form. Enter the polynomial using the exponent button for powers.</p><div class="task-instructions"><strong>How to answer: </strong>Enter only the polynomial, not y = or an equation. Use x^2 for x².</div>
+<p>Expand −2(x − 1)² + 8 into standard form. Write an expanded polynomial, not a completed square.</p><div class="task-instructions">Enter the polynomial only, without y =. Use ^ for powers or paste superscripts.</div>
 <div class="fields"><label>Expression in x<input autocomplete="off" maxlength="60" name="expression" placeholder="Expression in x" required="" spellcheck="false"/></label></div>
 <button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p>
 </form>
-</section>
-<section class="lesson-section" id="minimum">
-<h2>5. Using the vertex form</h2>
-<p>Completing the square gives more than a new way to write a function. It tells us the range, the axis of symmetry, and how to find inputs that give a particular output.</p><div class="worked"><h3>Example: find the minimum and a pair of points</h3><p>Consider f(x) = x² − 6x + 5. Completing the square gives (x − 3)² − 4. The minimum is −4, and the range is y ≥ −4.</p><p>Suppose f(x) = 5. Then (x − 3)² = 9. Since both 3 and −3 have square 9, x − 3 = 3 or −3. Thus x = 6 or x = 0. These points are equally far from the axis x = 3.</p><div aria-label="Parabola with points (0,5) and (6,5)" class="graph" id="square-level"></div></div><form class="exercise" data-exercise="minimum">
+<form class="exercise square-repair" data-exercise="repair"><div class="exercise-head"><h3>Investigation: repair an incorrect model</h3><span class="exercise-state"></span></div><p>A student rewrites <span data-notation="f(x)=-2x^2+12x-13"></span> as <span data-notation="g(x)=-2(x-3)^2-13"></span>. They want to find the maximum height but have made a mistake. Your job is to repair the expression without changing the original function.</p><p><strong>What to do:</strong> expand the proposed expression in your notebook, find the signed difference g(0) − f(0), then write a corrected completed-square expression. The graph and table help test your own candidate. A graph match is evidence; expanding proves it.</p><div class="fields"><label>Original error: g(0) − f(0)<input inputmode="decimal" maxlength="60" name="difference" required=""/></label><label>Your corrected expression (right-hand side only)<input autocomplete="off" maxlength="60" name="expression" placeholder="a(x − h)^2 + k" required="" spellcheck="false"/></label></div><div aria-live="polite" class="square-answer-preview" id="repair-notation"></div><div class="quad-lab"><div class="quad-tool-head"><div><h3>Compare the two models</h3><p>Solid curve: original f. Dashed curve: the proposed error or your latest preview.</p></div><div class="quad-actions"><button class="secondary" id="repair-preview" type="button">Preview my expression</button><button class="secondary" id="repair-original" type="button">Show proposed error</button></div></div><div aria-label="Original quadratic compared with the proposed expression" class="graph" id="repair-graph"></div><div id="repair-table"></div><p class="quad-reading" id="repair-status" role="status"></p></div><button class="primary" type="submit">Check solution</button><p class="feedback" role="status"></p></form></section>
+<section class="lesson-section" id="minimum"><h2>5. Using vertex form to answer questions</h2>
+<p>The work of completing a square is useful because it separates the function into a fixed vertex height and a term that depends only on distance from its axis. For <span data-notation="f(x)=a(x-h)^2+k"></span>, the distance is |x − h|. Both h − d and h + d give the same output. If a is positive, all outputs are at least k; if a is negative, all outputs are at most k.</p>
+<div class="worked"><h3>Worked example: a minimum and two symmetric points</h3><p>Consider f(x) = x² − 6x + 5. Complete the square first.</p><div class="quad-calculations"><div data-notation="f(x)=(x-3)^2-4"></div></div><p>The vertex is (3, −4), the minimum is −4 and the range is y ≥ −4. The equation f(x) = 5 asks where the horizontal line y = 5 meets the parabola.</p><div class="quad-calculations"><div data-notation="(x-3)^2-4=5"></div><div data-notation="(x-3)^2=9"></div></div><p>The distance from the axis is 3, so x − 3 is either −3 or 3. Thus x = 0 or 6.</p><div aria-label="Parabola with points (0,5) and (6,5)" class="graph" id="square-level"></div></div>
+<p>What if we ask for f(x) = −5 instead? It would require (x − 3)² = −1, which is impossible for real x. For f(x) = −4 there is exactly one input, x = 3. These three cases explain why a quadratic equation can have two, one or no real solutions. The next lesson will develop that idea.</p><form class="exercise" data-exercise="minimum">
 <div class="exercise-head"><h3>5. Find a symmetric point</h3><span class="exercise-state"></span></div>
 <p>Write f(x) = 2x² + 12x + 5 in vertex form. One point with output −5 has x = −5. Find the other x-value.</p><div class="task-instructions"><strong>How to answer: </strong>Enter a, h, k in vertex form, then the other input x with the specified output.</div>
 <div class="fields"><label>a (leading coefficient)<input inputmode="decimal" maxlength="60" name="a" required=""/></label><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label><label>Other x<input inputmode="decimal" maxlength="60" name="other" required=""/></label></div>
 <button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p>
-</form><div class="recap"><h3>Summary</h3><p>Make the coefficient of x² equal to 1 inside brackets, halve the linear coefficient, add and subtract its square, and distribute the leading coefficient. Check by expanding. The next lesson uses the same idea to solve equations.</p></div>
+</form><div class="recap"><h3>Summary</h3><p>Factor the leading coefficient if needed; halve the inner linear coefficient; insert and remove its square; distribute the correction; combine constants; verify by expanding. The vertex and symmetry are now visible directly. In the next lesson we use the same method to solve quadratic equations.</p></div>
 </section>
 <section class="lesson-section assessment-section" id="assessment">
-<div class="assessment-heading"><p class="eyebrow">Independent work</p><h2>Lesson assessment</h2><p>Solve these five questions without the worked examples. Submit all your answers together. Solve every exercise and pass this assessment with 5/5 to complete the lesson.</p></div>
+<div class="assessment-heading"><p class="eyebrow">Independent work</p><h2>Lesson assessment</h2><p>Solve these five questions without the worked examples. Write intermediate steps in the notebook if needed. Submit all answers together. All six exercises and a 5/5 assessment complete the lesson.</p></div>
 <form id="assessment-form">
-<fieldset data-assessment="monic"><legend>1. Complete the square</legend><p>Rewrite x² + 12x + 11 as (x − h)² + k.</p><p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p><div class="fields"><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div><p class="feedback" role="status"></p></fieldset>
-<fieldset data-assessment="fractional"><legend>2. An odd linear coefficient</legend><p>Rewrite x² + 5x + 6 as (x − h)² + k. Fractions or decimals are accepted.</p><p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p><div class="fields"><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-assessment="monic"><legend>1. Complete the square</legend><p>Rewrite x² + 12x + 11 as (x − h)² + k.</p><p class="format-note">Enter h and k, the vertex coordinates in (x − h)² + k.</p><div class="fields"><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-assessment="fractional"><legend>2. An odd linear coefficient</legend><p>Rewrite x² + 5x + 6 as (x − h)² + k. Fractions or decimals are accepted.</p><p class="format-note">Enter h and k, the vertex coordinates in (x − h)² + k.</p><div class="fields"><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div><p class="feedback" role="status"></p></fieldset>
 <fieldset data-assessment="negative"><legend>3. Negative leading coefficient</legend><p>Rewrite −3x² + 18x − 8 as a(x − h)² + k.</p><p class="format-note">Enter a, h and k separately as the coefficients of a(x − h)² + k.</p><div class="fields"><label>a (leading coefficient)<input inputmode="decimal" maxlength="60" name="a" required=""/></label><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label></div><p class="feedback" role="status"></p></fieldset>
-<fieldset data-assessment="compare"><legend>4. Expand an expression</legend><p>Expand 2(x − 3)² − 23 into standard form.</p><p class="format-note">Enter an expression in x, without an equals sign. Use the exponent button for powers and parentheses for grouping.</p><div class="fields"><label>Expression in x<input autocomplete="off" maxlength="60" name="expression" placeholder="Expression in x" required="" spellcheck="false"/></label></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-assessment="compare"><legend>4. Expand an expression</legend><p>Expand 2(x − 3)² − 23 into standard form.</p><p class="format-note">Enter only the expanded expression in x, without an equals sign. Use ^ for powers.</p><div class="fields"><label>Expression in x<input autocomplete="off" maxlength="60" name="expression" placeholder="Expression in x" required="" spellcheck="false"/></label></div><p class="feedback" role="status"></p></fieldset>
 <fieldset data-assessment="level"><legend>5. Use symmetry</legend><p>Rewrite 4x² − 16x + 13 in vertex form. Find the other x-value with the same output as x = 1.</p><p class="format-note">Enter a, h and k separately as the coefficients of a(x − h)² + k.</p><div class="fields"><label>a (leading coefficient)<input inputmode="decimal" maxlength="60" name="a" required=""/></label><label>h (vertex x)<input inputmode="decimal" maxlength="60" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" maxlength="60" name="k" required=""/></label><label>Other x<input inputmode="decimal" maxlength="60" name="other" required=""/></label></div><p class="feedback" role="status"></p></fieldset>
 <button class="primary" type="submit">Submit assessment</button><p class="feedback" id="assessment-result" role="status"></p>
 </form>

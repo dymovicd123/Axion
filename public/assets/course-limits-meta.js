@@ -5,19 +5,35 @@ window.LimitsLessons = [
         "url": "limits-1.html",
         "sections": {
             "linear": [
-                "What does approaching mean?",
+                "Approaching an input",
                 "approach"
             ],
             "probe": [
-                "Experiment: investigate a hidden function",
+                "What evidence can and cannot show",
                 "measure"
             ],
             "hole": [
-                "A hole is not the same as a missing limit",
+                "The limit is not the point value",
                 "holes"
             ],
             "precision": [
-                "Experiment: control the accuracy",
+                "How close is close enough?",
+                "accuracy"
+            ],
+            "nearby-square": [
+                "Compare two approaching values",
+                "approach"
+            ],
+            "evidence": [
+                "Separate evidence from a conclusion",
+                "measure"
+            ],
+            "point-change": [
+                "Two functions with the same limit",
+                "holes"
+            ],
+            "linear-proof": [
+                "Find the radius and justify it",
                 "accuracy"
             ]
         },
@@ -47,19 +63,35 @@ window.LimitsLessons = [
         "url": "limits-2.html",
         "sections": {
             "sides": [
-                "Two directions, two limits",
+                "Approach from the left and from the right",
                 "sides"
             ],
             "repair": [
-                "When is a function continuous?",
+                "Continuity, domains and kinds of discontinuity",
                 "continuous"
             ],
             "parameter": [
-                "Find a missing parameter",
+                "Make two formulas join",
                 "parameters"
             ],
             "construct": [
-                "Construction: build a counterexample",
+                "Use continuity to reason about existence",
+                "construct"
+            ],
+            "absolute-sides": [
+                "Analyse a quotient with absolute value",
+                "sides"
+            ],
+            "two-defects": [
+                "Classify two singular points",
+                "continuous"
+            ],
+            "two-joins": [
+                "Connect three pieces",
+                "parameters"
+            ],
+            "ivt": [
+                "Prove that an equation has a solution",
                 "construct"
             ]
         },
@@ -89,19 +121,35 @@ window.LimitsLessons = [
         "url": "limits-3.html",
         "sections": {
             "substitute": [
-                "Substitution and limit laws",
+                "Limit laws and when substitution works",
                 "laws"
             ],
             "steps": [
-                "The indeterminate form 0/0",
+                "Indeterminate forms and rational cancellation",
                 "factor"
             ],
             "radical": [
-                "Rationalising a square root",
+                "Radicals and complex fractions",
                 "rationalize"
             ],
             "method": [
-                "Choose the method before calculating",
+                "Limits without direct algebraic simplification",
+                "method"
+            ],
+            "reverse-law": [
+                "Recover an unknown limit",
+                "laws"
+            ],
+            "cubic-factor": [
+                "A higher-degree numerator",
+                "factor"
+            ],
+            "difference-quotient": [
+                "Prepare for the derivative",
+                "rationalize"
+            ],
+            "trig": [
+                "Use a standard trigonometric limit",
                 "method"
             ]
         },
@@ -131,11 +179,11 @@ window.LimitsLessons = [
         "url": "limits-4.html",
         "sections": {
             "vertical": [
-                "Unbounded behaviour near a point",
+                "Infinite behaviour near a finite input",
                 "vertical"
             ],
             "far": [
-                "Limits at infinity",
+                "Behaviour as the input grows without bound",
                 "far"
             ],
             "degrees": [
@@ -143,7 +191,23 @@ window.LimitsLessons = [
                 "degrees"
             ],
             "design": [
-                "Design a curve from its asymptotes",
+                "Analyse or reconstruct a rational curve",
+                "design"
+            ],
+            "double-pole": [
+                "Decide the sign before the magnitude",
+                "vertical"
+            ],
+            "concentration": [
+                "Interpret a limiting quantity",
+                "far"
+            ],
+            "radical-end": [
+                "Compare both ends of a radical function",
+                "degrees"
+            ],
+            "rational-analysis": [
+                "Complete a rational-function analysis",
                 "design"
             ]
         },
@@ -212,6 +276,21 @@ window.LimitsLessons = [
                 "Asymptote",
                 "vertical",
                 "limits-4"
+            ],
+            "extension-analysis": [
+                "A removable hole and a pole",
+                "design",
+                "limits-4"
+            ],
+            "continuity-joins": [
+                "Find both parameters",
+                "parameters",
+                "limits-2"
+            ],
+            "transfer-quotient": [
+                "A difference quotient without a method given",
+                "rationalize",
+                "limits-3"
             ]
         },
         "course": "limits"

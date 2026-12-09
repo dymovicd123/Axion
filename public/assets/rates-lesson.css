@@ -1,0 +1,12 @@
+.rates-theory > summary, .rates-help > summary { cursor: pointer; font-weight: 650; }
+.rates-theory > summary { color: var(--studio-accent); font-size: 1.02rem; }
+.rates-help { margin-top: 17px; border: 1px solid var(--studio-line); border-radius: 8px; padding: 12px; }
+.investigation .formula-entry { display: block; width: 100%; max-width: 28rem; font-family: ui-monospace, Consolas, monospace; }
+.investigation input[type="range"] { width: 100%; min-height: 24px; accent-color: var(--studio-accent); padding: 0; }
+.term-table { margin: 0; }
+.term-table th, .term-table td { padding: 8px 16px; }
+#power-position,#power-rate,#sum-position,#motion-velocity,#motion-acceleration { min-height: 120px; }
+#power-position svg, #power-rate svg, #motion-velocity svg, #motion-acceleration svg { padding-bottom: 6px; }
+#motion-rail svg { padding: 0; }
+.rates-motion .rail { stroke-width: 3; }
+.rates-theory .evidence { max-width: 540px; }

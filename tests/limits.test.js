@@ -7,7 +7,7 @@ const Course = require('../course-bank');
 const { createStore } = require('../store');
 const answers = require('./limits-answers.json');
 
-test('all 40 limits questions accept their reference solutions', () => {
+test('all 59 limits questions accept their reference solutions', () => {
     let count = 0;
     for (const [lesson, group] of Object.entries(answers)) {
         for (const [id, answer] of Object.entries(group.practice)) {
@@ -18,13 +18,13 @@ test('all 40 limits questions accept their reference solutions', () => {
         assert.equal(assessment.passed, true, lesson);
         count += assessment.total;
     }
-    assert.equal(count, 40);
+    assert.equal(count, 59);
 });
 
-test('accuracy experiment verifies the whole interval, not a few samples', () => {
+test('accuracy problem accepts every valid positive radius, not a few samples', () => {
     const check = delta => Course.checkPractice('precision', { delta }, 'limits-1').correct;
-    for (const v of [.03, .04, .049, Math.sqrt(4.2) - 2, '1/25']) assert.equal(check(v), true);
-    for (const v of [.01, .05, .1, -1, 'abc', '1/0']) assert.equal(check(v), false);
+    for (const v of [.00001, .01, .03, .04, .049, Math.sqrt(4.2) - 2, '1/25']) assert.equal(check(v), true);
+    for (const v of [0, .05, .1, -1, 'abc', '1/0']) assert.equal(check(v), false);
 });
 
 test('piecewise construction accepts alternatives and rejects constant or incorrect branches', () => {
@@ -61,7 +61,7 @@ test('limits assessments identify errors and preserve both courses on disk', asy
         const store = createStore(file);
         const wrong = structuredClone(answers['limits-final'].assessment);
         wrong.asymptote.right = '-inf';
-        assert.equal((await store.courseAssessment({ answers: wrong }, 'limits-final')).score, 7);
+        assert.equal((await store.courseAssessment({ answers: wrong }, 'limits-final')).score, 10);
         for (const [lesson, group] of Object.entries(answers)) {
             for (const [id, answer] of Object.entries(group.practice)) await store.coursePractice({ id, answer }, lesson);
             await store.courseAssessment({ answers: group.assessment }, lesson);

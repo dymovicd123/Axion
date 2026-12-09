@@ -1,0 +1,114 @@
+.quad-intro { background: var(--subtle); padding: 18px 21px; border-radius: 7px; margin: 18px 0; }
+.quad-intro p:last-child { margin-bottom: 0; }
+.quad-route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.quad-route a { display:flex; gap: 8px; align-items: baseline; border:1px solid var(--border); border-radius:5px; padding:10px; color:var(--ink); font-size:.83rem; text-decoration:none; }
+.quad-route a strong { color:var(--accent); font-size:.75rem; }
+.quad-route a:hover { background:var(--accent-soft); }
+.quad-notation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:18px 0; }
+.quad-notation div { background:var(--subtle); padding:12px; border-radius:5px; display:grid; gap:5px; }
+.quad-notation strong { font-family:Georgia,serif; color:var(--accent); font-size:1.3rem; }
+.quad-notation span { font-size:.85rem; color:var(--muted); }
+.quad-calculations { border-left:2px solid var(--border); padding:8px 16px; font-family:Georgia,serif; font-size:1.12rem; line-height:1.9; }
+.quad-lab { border:1px solid var(--border); padding:16px; border-radius:7px; margin:22px 0; }
+.quad-tool-head { display:flex; align-items:start; gap:12px; justify-content:space-between; flex-wrap:wrap; }
+.quad-tool-head > div { flex:1 1 230px; }
+.quad-tool-head h3 { margin:0; }
+.quad-tool-head p, .quad-lab figcaption { font-size:.88rem; color:var(--muted); margin:6px 0; }
+.quad-tool-head label,.quad-controls label { display:grid; gap:4px; color:var(--muted); font-size:.82rem; min-width:0; }
+.quad-tool-head input,.quad-tool-head select,.quad-controls input { min-width:0; width:100%; max-width:100%; background:var(--paper); color:var(--ink); border:1px solid var(--border); padding:8px 10px; border-radius:5px; }
+.quad-split { display:grid; grid-template-columns:minmax(140px,.7fr) minmax(0,1.7fr); align-items:center; gap:12px; }
+.quad-reading { background:var(--accent-soft); border-radius:5px; padding:10px 12px; font-size:.9rem; }
+.quad-table { margin:8px 0; }
+.quad-table th,.quad-table td { padding:6px; font-size:.85rem; }
+.quad-table .selected { background:var(--accent-soft); }
+.quad-row-select { width:100%; border:1px solid var(--border); padding:5px 8px; border-radius:4px; background:var(--paper); color:var(--ink); }
+.quad-row-select[aria-pressed=true] { border-color:var(--accent); color:var(--accent); font-weight:650; }
+.quad-controls { display:flex; flex-wrap:wrap; gap:9px; align-items:end; }
+.quad-controls label { flex:1 1 95px; }
+.quad-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.quad-actions .secondary { padding:6px 10px; font-size:.8rem; }
+.quad-actions .secondary[aria-pressed=true] { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.quad-notebook { margin:15px 0; border:1px solid var(--border); border-radius:6px; background:var(--paper); min-width:0; }
+.quad-notebook > summary { cursor:pointer; padding:12px; font-weight:600; font-size:.92rem; color:var(--accent); }
+.quad-notebook-body { border-top:1px solid var(--border); padding:12px; min-width:0; }
+.quad-notebook-body > p { margin-top:0; }
+.quad-notebook-tools { margin:8px 0; padding:8px; background:var(--subtle); border-radius:5px; }
+.quad-notebook-tools button { white-space:nowrap; }
+.quad-notebook-rows { display:grid; gap:6px; margin:12px 0; }
+.quad-note-row { display:grid; grid-template-columns:24px minmax(0,1fr); gap:5px; border:1px solid var(--border); border-radius:6px; padding:8px 9px; }
+.quad-note-row.active { border-color:var(--accent); }
+.quad-note-number { color:var(--muted); font-size:.82rem; padding-top:7px; }
+.quad-note-content { min-width:0; }
+.quad-note-content textarea { display:block; width:100%; min-width:0; resize:vertical; border:1px solid var(--border); border-radius:4px; padding:8px; font:inherit; color:var(--ink); background:var(--paper); line-height:1.45; }
+.quad-note-preview { font-family:Georgia,serif; padding:7px 4px; font-size:1.1rem; overflow-x:auto; }
+.quad-row-actions { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.quad-row-actions button { font-size:.74rem; padding:3px 7px; }
+.quad-note-status { color:var(--muted); font-size:.84rem; margin:8px 0; }
+.quad-note-status:empty { display:none; }
+.quad-notebook [hidden] { display:none !important; }
+@media(max-width:650px){.quad-route{grid-template-columns:repeat(2,minmax(0,1fr));}.quad-notation{grid-template-columns:1fr;}.quad-split{grid-template-columns:1fr;}.quad-lab{padding:10px;}.quad-notebook-body{padding:8px;}.quad-note-row{padding:6px;grid-template-columns:18px minmax(0,1fr);}.quad-table th,.quad-table td{padding:5px 3px;font-size:.78rem;}}
+/* Inactive lines are compact rendered mathematics; only the selected line exposes editing tools. */
+.quad-note-top { padding-bottom:9px; border-bottom:1px solid var(--border); }
+.quad-note-row:not(.active) { padding:4px 8px; border-color:transparent; border-bottom-color:var(--border); border-radius:0; }
+.quad-note-row:not(.active):hover { background:var(--subtle); }
+.quad-note-edit { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; padding:6px 4px; border:0; color:var(--ink); background:transparent; font-family:Georgia,serif; font-size:1.05rem; min-height:32px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.quad-edit-label { font: .76rem var(--font); color:var(--accent); flex:none; }
+.quad-note-content input { display:block; width:100%; min-width:0; border:1px solid var(--border); border-radius:4px; padding:8px; font:inherit; color:var(--ink); background:var(--paper); }
+.quad-note-controls { display:grid; gap:6px; }
+.quad-note-controls .quad-actions { margin:0; }
+.quad-notebook-tools { padding:5px 0; background:transparent; border-radius:0; }
+.quad-note-controls .quad-actions .secondary { padding:4px 7px; min-height:30px; font-size:.76rem; }
+.quad-math-actions { border-top:1px solid var(--border); padding-top:6px; }
+.quad-note-status { margin:2px 0; }
+.quad-note-plot { margin-top:14px; padding:10px; border:1px solid var(--border); border-radius:6px; }
+.notebook-math { font-size:1.15em; math-style:normal; vertical-align:middle; }
+.quad-note-preview { background:var(--subtle); border-radius:4px; margin:5px 0 8px; min-height:2.4rem; display:flex; align-items:center; padding:9px 12px; }
+.quad-note-edit { overflow-x:auto; }
+.quad-note-content input { font-family:Cambria,Georgia,serif; font-size:1.08rem; }
+.quad-line-feedback { font: .83rem var(--font); margin:5px 0 0; }
+.quad-line-feedback:empty { display:none; }
+.quad-line-feedback.good { color:var(--good); }
+.quad-line-feedback.bad { color:var(--bad); }
+.quad-checked-notebook > h3 { margin-top:0; }
+.quad-checked-notebook .quad-notebook { margin-bottom:0; }
+.quad-note-preview:has(.unfinished-math)::after { content:'Draft notation'; color:var(--muted); font: .73rem var(--font); margin-left:auto; padding-left:10px; }
+.square-steps { display:grid; gap:0; margin:12px 0; }
+.square-steps > div { display:grid; grid-template-columns:minmax(140px,.8fr) minmax(0,1.5fr); align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); }
+.square-steps > div:last-child { border-bottom:0; }
+.square-steps > div > span { font-size:.84rem; color:var(--muted); }
+[data-notation] { overflow-wrap:anywhere; }
+div[data-notation] {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: .24em;
+}
+/* Keep mathematical rows at their natural height (including fractions and superscripts).
+   Only a row wider than its container should be horizontally scrollable. */
+.quad-calculations > div[data-notation] { line-height: 1.9; }
+div[data-notation] > math { max-width: none; white-space: nowrap; }
+#square-area svg { width:100%; max-height:310px; display:block; }
+.square-answer-preview { min-width:0; overflow-x:auto; padding:6px 0; }
+.square-answer-preview:empty { display:none; }
+@media(max-width:650px) { .square-steps > div { grid-template-columns:1fr; gap:5px; } }
+.quad-summary { padding:10px 12px; background:var(--subtle); border-left:3px solid var(--accent); border-radius:4px; margin:10px 0; font-size:.91rem; overflow-wrap:anywhere; }
+.quad-summary p { margin:5px 0 0; }
+.quad-set-preview { border:1px solid var(--border); border-radius:5px; margin:8px 0; padding:8px 10px; }
+.quad-set-preview > p { margin:3px 0; }
+.quad-set-preview svg,#rect-drawing svg { width:100%; display:block; }
+.quad-set-example { display:grid; gap:3px; }
+.quad-set-example .quad-set-preview { margin:0; }
+.quad-set-example .quad-set-preview strong { font-size:.83rem; }
+.quad-root-answers { margin-top:8px; }
+.quad-lab h4 { font-size:1rem; margin:0 0 8px; }
+.quad-lab input:not([name]) { width:100%; min-width:0; }
+#rect-drawing svg { max-height:250px; }
+#root-plot svg,#sign-explore-graph svg { max-height:350px; }
+
+.quad-note-content .math-editor { margin: 2px 0 8px; }
+.quad-note-content .math-toolbar { visibility: visible; }
+.quad-note-content .math-editor .math-run { width:auto; border:0; padding:1px 0; }
+.quad-note-content .math-editor .math-structure .math-run:placeholder-shown { background:var(--accent-soft); border:1px dashed var(--border); }
+.quad-note-content .math-editor .math-surface { min-height:48px; padding:7px 9px; }
+.quad-note-content .math-editor:not(:focus-within) .math-toolbar { visibility:visible; }

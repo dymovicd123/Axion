@@ -87,7 +87,7 @@
         const requirements = W.el('ul', 'ws-requirements');
         task.requirements.forEach(r => requirements.append(W.el('li', null, r)));
         const instructions = {
-            stationary: 'Submit the derivative in the notebook, two classified points, a tangent at each point and three monotonicity intervals.',
+            stationary: 'Use the notebook to find f′(x)=0, then use the graph to show what that result means.',
             inflection: 'Submit the second derivative in the notebook, a classified inflection point, its tangent and two concavity intervals.',
             asymptotes: 'Use Add line for the asymptotes and Add point to mark the classified stationary points.',
             derivative: 'Use Add function to plot your derivative and Add point to mark and classify the stationary points of the original curve.',
@@ -97,6 +97,20 @@
         const actions = W.el('div','ws-task-actions');
         actions.append(W.el('p','ws-muted',instructions[task.id]),checkButton);
         taskBox.append(actions);
+        if (task.id === 'stationary') {
+            const plan = W.el('ol', 'ws-requirements');
+            for (const text of [
+                'Write the derivative in Solution notebook and solve f′(x)=0 in your calculation lines.',
+                'Evaluate f(x) at each root. Use Add point, then Classify point in Objects. A change from + to − in f′ means a maximum; − to + means a minimum.',
+                'Use Construct tangent here on each point. Its slope is the derivative at that point.',
+                'Use Mark interval for the three open intervals separated by the roots. Choose Increasing or Decreasing from the sign of f′.'
+            ]) plan.append(W.el('li', null, text));
+            const details = document.createElement('details');
+            const summary = document.createElement('summary');
+            summary.textContent = 'How the mathematics connects to the tools';
+            details.append(summary, plan);
+            taskBox.append(details);
+        }
         checkPanel.append(requirements);
     }
     else

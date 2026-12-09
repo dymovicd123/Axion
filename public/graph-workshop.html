@@ -2,6 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Graph Workshop | Axion</title>
     <link rel="stylesheet" href="assets/course.css">
@@ -14,8 +32,11 @@
     <script defer src="assets/algebra-workshop-model.js"></script>
     <script defer src="assets/graph-workshop-model.js"></script>
     <script defer src="assets/graph-workshop-ui.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
 </head>
-<body>
+<body class="axion-interface">
     <header id="course-header"></header>
     <main class="workshop-shell">
         <a class="back-link" href="index.html">← All courses and workshops</a>
@@ -23,6 +44,7 @@
             <div><h1>Graph Workshop</h1><p>Construct points, lines, intervals and functions. Check your mathematical reasoning.</p></div>
             <label class="ws-field ws-picker">Choose a task<select id="ws-task-picker"></select><span id="ws-progress" class="ws-muted"></span></label>
         </div>
+        <p class="small">New to extrema and derivatives? <a href="derivative-4.html">Study stationary points, sign intervals and classification first →</a></p>
         <section id="ws-task" class="ws-task"></section>
         <div id="ws-workspace"></div>
         <details class="ws-ref"><summary>Mathematical reference</summary><article id="ws-reference"></article></details>

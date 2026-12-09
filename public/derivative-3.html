@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Product, quotient and chain rules | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<script defer="" src="assets/course-calculus-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/derivative-study.js"></script><script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="derivative-3" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Differential calculus
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="derivative-1.html">
+        1. Rates and the derivative
+       </a>
+</li>
+<li>
+<a href="derivative-2.html">
+        2. Differentiation rules
+       </a>
+</li>
+<li class="current">
+<a href="derivative-3.html">
+        3. Product, quotient and chain rules
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#product">
+         Product rule
+        </a>
+<a href="#quotient">
+         Quotient rule and domain
+        </a>
+<a href="#chain">
+         Chain rule and compositions
+        </a>
+<a href="#implicit">
+         Implicit differentiation
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="derivative-4.html">
+        4. Shape, extrema and optimisation
+       </a>
+</li>
+<li>
+<a href="derivative-final.html">
+        Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="9" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main" id="top">
+<div class="lesson-header">
+<div class="breadcrumb">
+<a href="index.html">
+       Mathematics
+      </a>
+      / Differential calculus
+     </div>
+<p class="eyebrow">
+      Lesson 3 of 4
+     </p>
+<h1>
+      Product, quotient and chain rules
+     </h1>
+<p class="lead">
+      Differentiate products, quotients, nested functions and implicit equations.
+     </p>
+<p class="connection-status" id="connection-status" role="status">
+</p>
+</div>
+<div class="definition limit-entry">
+<h3>
+      Before you start
+     </h3>
+<p>
+      Review the power rule and the basic derivative table from Lesson 2. Identify the outer operation first: product, quotient or composition. A single expression may need several rules.
+     </p>
+<p>
+<strong>
+       Study:
+      </strong>
+      read the explanations and examples in order.
+      <strong>
+       Practice:
+      </strong>
+      use the problem list, record your mathematical work in the notebook, and check the requested results. No investigation is required.
+     </p>
+</div>
+<section class="lesson-section" id="product">
+<h2>
+      1. Product rule
+     </h2>
+<p>
+      The derivative of a product is not the product of derivatives. If u and v both vary, a small change in the product includes the change of u while v is held at its old value and the change of v while u is held at its old value. Their joint change is of smaller order when both are differentiable.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mo>
+         (
+        </mo>
+<mi>
+         uv
+        </mi>
+<mo>
+         )
+        </mo>
+<mo>
+         ′
+        </mo>
+<mo>
+         =
+        </mo>
+<mi>
+         u′
+        </mi>
+<mi>
+         v
+        </mi>
+<mo>
+         +
+        </mo>
+<mi>
+         u
+        </mi>
+<mi>
+         v′
+        </mi>
+</mrow>
+</math>
+</div>
+<p>
+      To justify the rule, write u(x+h)v(x+h)−u(x)v(x), add and subtract u(x+h)v(x), then divide by h. The first difference quotient tends to v′(x), the other to u′(x). Continuity of u (from differentiability) permits u(x+h) to approach u(x).
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — differentiate and independently verify
+      </h3>
+<p>
+       Differentiate
+       <span class="limit-inline-math" data-notation="(x^2+1)(x-2)">
+</span>
+       . Choose u=x²+1 and v=x−2. The two contributions are:
+      </p>
+<div class="equation" data-notation="2x(x-2)+(x^2+1)=3x^2-4x+1">
+</div>
+<p>
+       Expanding the original product first gives x³−2x²+x−2, whose derivative agrees. Expansion is a useful check when both factors are polynomials, not a requirement of the product rule.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="product" id="problem-product">
+<div class="exercise-head">
+<h3>
+        Differentiate a product
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       Find the derivative of
+       <span class="limit-inline-math" data-notation="(x^2+2)(2x+1)">
+</span>
+       . An expanded or equivalent factored expression is accepted.
+      </p>
+<div class="fields">
+<label>
+        Derivative
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use 2x(2x+1)+(x²+2)·2.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="product-table" id="problem-product-table">
+<div class="exercise-head">
+<h3>
+        Use a table of function values
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       The functions u and v are differentiable at x=2. You do not know their formulas.
+      </p>
+<div class="limit-table-wrap">
+<table class="lesson-table">
+<thead>
+<tr>
+<th>
+           Input
+          </th>
+<th>
+           u
+          </th>
+<th>
+           v
+          </th>
+<th>
+           u′
+          </th>
+<th>
+           v′
+          </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+           2
+          </td>
+<td>
+           3
+          </td>
+<td>
+           −2
+          </td>
+<td>
+           4
+          </td>
+<td>
+           5
+          </td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+       Find (uv)′(2) and (u/v)′(2). The quotient rule is in the next section; you may consult it.
+      </p>
+<div class="fields">
+<label>
+        Product derivative
+        <input autocomplete="off" maxlength="60" name="product" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Quotient derivative
+        <input autocomplete="off" maxlength="60" name="quotient" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        4(−2)+3(5).
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="quotient">
+<h2>
+      2. Quotient rule and domain
+     </h2>
+<p>
+      A quotient is a product with the reciprocal of its denominator. From u = fv, the product rule gives u′ = f′v + fv′; solve for f′ and substitute f = u/v. This yields the quotient rule at points where v ≠ 0.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mo>
+         (
+        </mo>
+<mfrac>
+<mi>
+          u
+         </mi>
+<mi>
+          v
+         </mi>
+</mfrac>
+<mo>
+         )
+        </mo>
+<mo>
+         ′
+        </mo>
+<mo>
+         =
+        </mo>
+<mfrac>
+<mrow>
+<mi>
+           u′
+          </mi>
+<mi>
+           v
+          </mi>
+<mo>
+           −
+          </mo>
+<mi>
+           u
+          </mi>
+<mi>
+           v′
+          </mi>
+</mrow>
+<msup>
+<mi>
+           v
+          </mi>
+<mn>
+           2
+          </mn>
+</msup>
+</mfrac>
+</mrow>
+</math>
+</div>
+<p>
+      The order of subtraction matters. Simplifying a quotient before differentiating is allowed on its original domain, but cancellation cannot restore an excluded point.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — an excluded point is still excluded
+      </h3>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="(x+2)/(x+1)">
+</span>
+       on x ≠ −1:
+      </p>
+<div class="equation" data-notation="((x+1)-(x+2))/(x+1)^2=-1/(x+1)^2">
+</div>
+<p>
+       At x=1 the derivative is <span class="limit-inline-math" data-notation="-1/4"></span>. Alternatively the original formula is <span class="limit-inline-math" data-notation="1+1/(x+1)"></span>, which gives the same result.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="quotient" id="problem-quotient">
+<div class="exercise-head">
+<h3>
+        Evaluate a quotient derivative
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="(x^2+1)/(x+1)">
+</span>
+       , calculate the numerator u(1), its derivative u′(1) and the quotient derivative f′(1).
+      </p>
+<div class="fields">
+<label>
+        Numerator at 1
+        <input autocomplete="off" maxlength="60" name="u" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Numerator derivative at 1
+        <input autocomplete="off" maxlength="60" name="du" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Quotient slope at 1
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        u=x²+1. u′=2x. v(1)=2 and v′(1)=1. Use (u′v−uv′)/v².
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="quotient-formula" id="problem-quotient-formula">
+<div class="exercise-head">
+<h3>
+        Find the full derivative of a rational function
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       Differentiate
+       <span class="limit-inline-math" data-notation="(x^2+1)/(x-1)">
+</span>
+       on its domain. Enter an equivalent rational expression and evaluate its slope at x = 2. State the excluded input separately.
+      </p>
+<div class="fields">
+<label>
+        Derivative
+        <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        f′(2)
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Excluded input
+        <input autocomplete="off" maxlength="60" name="excluded" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use numerator derivative times denominator minus numerator times denominator derivative.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="chain">
+<h2>
+      3. Chain rule and compositions
+     </h2>
+<p>
+      A composition is different from a product. If y depends on u and u depends on x, changing x changes u, which changes y. For differentiable functions, the derivative multiplies the rate of the outer function (evaluated at u) by the inner derivative.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mfrac>
+<mi>
+          d
+         </mi>
+<mrow>
+<mi>
+           d
+          </mi>
+<mi>
+           x
+          </mi>
+</mrow>
+</mfrac>
+<mrow>
+<mi>
+          F
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          g(x)
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+<mo>
+         =
+        </mo>
+<mrow>
+<mi>
+          F′
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          g(x)
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+<mrow>
+<mi>
+          g′
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          x
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+</mrow>
+</math>
+</div><div class="worked limit-worked"><h3>Why the chain rule multiplies slopes</h3><p>Let u=g(x), let Δx be a small input change and let Δu=g(x+Δx)−g(x). When Δu ≠ 0, the change of the composition can be divided into two rates:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>u</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>Δ</mi><mi>u</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math></div><p>As Δx approaches zero, the two ratios tend to the outer and inner derivatives respectively. This motivates the product of rates. More generally, differentiability provides a linear approximation even when Δu is zero; the full chain rule holds in that case as well.</p></div>
+<p>
+      For an inner function g and integer n, differentiate the outer power, retain the complete inner expression, then multiply by g′. For trigonometric compositions use radians; for ln(g(x)) require g(x)&gt;0. The same idea permits several nested layers.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — distinguish a composition from a product
+      </h3>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="(3x+1)^4">
+</span>
+       , the outer derivative is 4 times the cube of the inside and the inside derivative is 3.
+      </p>
+<div class="equation" data-notation="4(3x+1)^3*3=12(3x+1)^3">
+</div>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="sin(2x)">
+</span>
+       , the result is
+       <span class="limit-inline-math" data-notation="2cos(2x)">
+</span>
+       . For
+       <span class="limit-inline-math" data-notation="x^2(3x+1)^4">
+</span>
+       both rules are needed: use the product rule on the two factors and the chain rule within the second factor.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="chain" id="problem-chain">
+<div class="exercise-head">
+<h3>
+        Keep the inner derivative
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       Find the derivative of
+       <span class="limit-inline-math" data-notation="(2x-1)^3">
+</span>
+       and the numerical slope of
+       <span class="limit-inline-math" data-notation="sin(5x)">
+</span>
+       at x=0 (radians).
+      </p>
+<div class="fields">
+<label>
+        Polynomial derivative
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Slope of sin(5x) at 0
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Multiply 3(2x−1)² by 2. Use 5cos(5x) and cos(0)=1.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="nested-product" id="problem-nested-product">
+<div class="exercise-head">
+<h3>
+        Combine product and chain rules
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Challenge
+      </p>
+<p>
+       Differentiate
+       <span class="limit-inline-math" data-notation="x^2(2x+1)^3">
+</span>
+       . You may keep the result factored. Then evaluate the derivative at x = 1.
+      </p>
+<div class="fields">
+<label>
+        Derivative
+        <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        f′(1)
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Differentiate the product of x² and the cubed expression; the latter requires a factor 2.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="elementary-composition" id="problem-elementary-composition">
+<div class="exercise-head">
+<h3>
+        Evaluate slopes of non-polynomial compositions
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       Compute the derivatives at the indicated points:
+       <span class="limit-inline-math" data-notation="ln(1+x^2)">
+</span>
+       at x=1;
+       <span class="limit-inline-math" data-notation="exp(2x-2)">
+</span>
+       at x=1;
+       <span class="limit-inline-math" data-notation="sqrt(4+x)">
+</span>
+       at x=0. First write each derivative rule in your notebook.
+      </p>
+<div class="fields">
+<label>
+        Logarithmic slope
+        <input autocomplete="off" maxlength="60" name="log" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Exponential slope
+        <input autocomplete="off" maxlength="60" name="exp" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Square-root slope
+        <input autocomplete="off" maxlength="60" name="root" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use 2x/(1+x²).
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="implicit">
+<h2>
+      4. Implicit differentiation
+     </h2>
+<p>
+      Not every curve is given as y=f(x). An equation involving x and y can still define a differentiable local branch. Treat y as a function of x and differentiate both sides. Every term depending on y receives a factor dy/dx by the chain rule.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — tangent to a circle
+      </h3>
+<p>
+       For the circle x²+y²=25, implicit differentiation gives
+      </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mn>
+          2
+         </mn>
+<mi>
+          x
+         </mi>
+<mo>
+          +
+         </mo>
+<mn>
+          2
+         </mn>
+<mi>
+          y
+         </mi>
+<mfrac>
+<mi>
+           dy
+          </mi>
+<mi>
+           dx
+          </mi>
+</mfrac>
+<mo>
+          =
+         </mo>
+<mn>
+          0
+         </mn>
+</mrow>
+</math>
+</div>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mfrac>
+<mi>
+           dy
+          </mi>
+<mi>
+           dx
+          </mi>
+</mfrac>
+<mo>
+          =
+         </mo>
+<mfrac>
+<mrow>
+<mo>
+            −
+           </mo>
+<mi>
+            x
+           </mi>
+</mrow>
+<mi>
+           y
+          </mi>
+</mfrac>
+</mrow>
+</math>
+</div>
+<p>
+       At (3,4), the slope is <span class="limit-inline-math" data-notation="-3/4"></span>, so the tangent is <span class="limit-inline-math" data-notation="y-4=-3(x-3)/4"></span>. At y=0 this formula is not defined; the circle has a vertical tangent there.
+      </p>
+</div>
+<figure class="limit-figure diff-circle"><svg aria-label="Circle and its tangent" role="img" viewbox="0 0 600 580"><title>Circle and its tangent</title><defs><clippath id="diff-circle-equal"><rect height="518" width="518" x="56" y="22"></rect></clippath></defs><line class="limit-grid" x1="56.00" x2="56.00" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="56.00" y="558.00">−6</text><line class="limit-grid" x1="142.33" x2="142.33" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="142.33" y="558.00">−4</text><line class="limit-grid" x1="228.67" x2="228.67" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="228.67" y="558.00">−2</text><line class="limit-axis" x1="315.00" x2="315.00" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="315.00" y="558.00">0</text><line class="limit-grid" x1="401.33" x2="401.33" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="401.33" y="558.00">2</text><line class="limit-grid" x1="487.67" x2="487.67" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="487.67" y="558.00">4</text><line class="limit-grid" x1="574.00" x2="574.00" y1="540.00" y2="22.00"></line><text class="" text-anchor="middle" x="574.00" y="558.00">6</text><line class="limit-grid" x1="56.00" x2="574.00" y1="540.00" y2="540.00"></line><text class="" text-anchor="end" x="48.00" y="544.00">−6</text><line class="limit-grid" x1="56.00" x2="574.00" y1="453.67" y2="453.67"></line><text class="" text-anchor="end" x="48.00" y="457.67">−4</text><line class="limit-grid" x1="56.00" x2="574.00" y1="367.33" y2="367.33"></line><text class="" text-anchor="end" x="48.00" y="371.33">−2</text><line class="limit-axis" x1="56.00" x2="574.00" y1="281.00" y2="281.00"></line><text class="" text-anchor="end" x="48.00" y="285.00">0</text><line class="limit-grid" x1="56.00" x2="574.00" y1="194.67" y2="194.67"></line><text class="" text-anchor="end" x="48.00" y="198.67">2</text><line class="limit-grid" x1="56.00" x2="574.00" y1="108.33" y2="108.33"></line><text class="" text-anchor="end" x="48.00" y="112.33">4</text><line class="limit-grid" x1="56.00" x2="574.00" y1="22.00" y2="22.00"></line><text class="" text-anchor="end" x="48.00" y="26.00">6</text><text class="" text-anchor="end" x="574.00" y="572.00">x</text><text class="" text-anchor="start" x="56.00" y="15.00">y</text><g clip-path="url(#diff-circle-equal)"><line class="limit-guide" x1="315.00" x2="444.50" y1="281.00" y2="108.33"></line><path class="limit-curve" d="M99.17 281.00 L101.86 246.98 L104.56 233.04 L107.26 222.45 L109.96 213.61 L112.66 205.89 L115.35 198.99 L118.05 192.71 L120.75 186.92 L123.45 181.54 L126.15 176.51 L128.84 171.78 L131.54 167.30 L134.24 163.06 L136.94 159.03 L139.64 155.18 L142.33 151.50 L145.03 147.98 L147.73 144.60 L150.43 141.36 L153.12 138.24 L155.82 135.24 L158.52 132.35 L161.22 129.56 L163.92 126.86 L166.61 124.27 L169.31 121.75 L172.01 119.33 L174.71 116.98 L177.41 114.71 L180.10 112.52 L182.80 110.39 L185.50 108.33 L188.20 106.34 L190.90 104.42 L193.59 102.55 L196.29 100.74 L198.99 99.00 L201.69 97.30 L204.39 95.67 L207.08 94.08 L209.78 92.55 L212.48 91.07 L215.18 89.64 L217.88 88.25 L220.57 86.92 L223.27 85.63 L225.97 84.38 L228.67 83.19 L231.36 82.03 L234.06 80.92 L236.76 79.85 L239.46 78.82 L242.16 77.83 L244.85 76.88 L247.55 75.98 L250.25 75.11 L252.95 74.28 L255.65 73.49 L258.34 72.74 L261.04 72.02 L263.74 71.34 L266.44 70.70 L269.14 70.10 L271.83 69.53 L274.53 68.99 L277.23 68.50 L279.93 68.04 L282.62 67.61 L285.32 67.22 L288.02 66.86 L290.72 66.54 L293.42 66.25 L296.11 65.99 L298.81 65.77 L301.51 65.59 L304.21 65.44 L306.91 65.32 L309.60 65.23 L312.30 65.18 L315.00 65.17 L317.70 65.18 L320.40 65.23 L323.09 65.32 L325.79 65.44 L328.49 65.59 L331.19 65.77 L333.89 65.99 L336.58 66.25 L339.28 66.54 L341.98 66.86 L344.68 67.22 L347.38 67.61 L350.07 68.04 L352.77 68.50 L355.47 68.99 L358.17 69.53 L360.86 70.10 L363.56 70.70 L366.26 71.34 L368.96 72.02 L371.66 72.74 L374.35 73.49 L377.05 74.28 L379.75 75.11 L382.45 75.98 L385.15 76.88 L387.84 77.83 L390.54 78.82 L393.24 79.85 L395.94 80.92 L398.64 82.03 L401.33 83.19 L404.03 84.38 L406.73 85.63 L409.43 86.92 L412.12 88.25 L414.82 89.64 L417.52 91.07 L420.22 92.55 L422.92 94.08 L425.61 95.67 L428.31 97.30 L431.01 99.00 L433.71 100.74 L436.41 102.55 L439.10 104.42 L441.80 106.34 L444.50 108.33 L447.20 110.39 L449.90 112.52 L452.59 114.71 L455.29 116.98 L457.99 119.33 L460.69 121.75 L463.39 124.27 L466.08 126.86 L468.78 129.56 L471.48 132.35 L474.18 135.24 L476.88 138.24 L479.57 141.36 L482.27 144.60 L484.97 147.98 L487.67 151.50 L490.36 155.18 L493.06 159.03 L495.76 163.06 L498.46 167.30 L501.16 171.78 L503.85 176.51 L506.55 181.54 L509.25 186.92 L511.95 192.71 L514.65 198.99 L517.34 205.89 L520.04 213.61 L522.74 222.45 L525.44 233.04 L528.14 246.98 L530.83 281.00"></path><path class="limit-curve" d="M99.17 281.00 L101.86 315.02 L104.56 328.96 L107.26 339.55 L109.96 348.39 L112.66 356.11 L115.35 363.01 L118.05 369.29 L120.75 375.08 L123.45 380.46 L126.15 385.49 L128.84 390.22 L131.54 394.70 L134.24 398.94 L136.94 402.97 L139.64 406.82 L142.33 410.50 L145.03 414.02 L147.73 417.40 L150.43 420.64 L153.12 423.76 L155.82 426.76 L158.52 429.65 L161.22 432.44 L163.92 435.14 L166.61 437.73 L169.31 440.25 L172.01 442.67 L174.71 445.02 L177.41 447.29 L180.10 449.48 L182.80 451.61 L185.50 453.67 L188.20 455.66 L190.90 457.58 L193.59 459.45 L196.29 461.26 L198.99 463.00 L201.69 464.70 L204.39 466.33 L207.08 467.92 L209.78 469.45 L212.48 470.93 L215.18 472.36 L217.88 473.75 L220.57 475.08 L223.27 476.37 L225.97 477.62 L228.67 478.81 L231.36 479.97 L234.06 481.08 L236.76 482.15 L239.46 483.18 L242.16 484.17 L244.85 485.12 L247.55 486.02 L250.25 486.89 L252.95 487.72 L255.65 488.51 L258.34 489.26 L261.04 489.98 L263.74 490.66 L266.44 491.30 L269.14 491.90 L271.83 492.47 L274.53 493.01 L277.23 493.50 L279.93 493.96 L282.62 494.39 L285.32 494.78 L288.02 495.14 L290.72 495.46 L293.42 495.75 L296.11 496.01 L298.81 496.23 L301.51 496.41 L304.21 496.56 L306.91 496.68 L309.60 496.77 L312.30 496.82 L315.00 496.83 L317.70 496.82 L320.40 496.77 L323.09 496.68 L325.79 496.56 L328.49 496.41 L331.19 496.23 L333.89 496.01 L336.58 495.75 L339.28 495.46 L341.98 495.14 L344.68 494.78 L347.38 494.39 L350.07 493.96 L352.77 493.50 L355.47 493.01 L358.17 492.47 L360.86 491.90 L363.56 491.30 L366.26 490.66 L368.96 489.98 L371.66 489.26 L374.35 488.51 L377.05 487.72 L379.75 486.89 L382.45 486.02 L385.15 485.12 L387.84 484.17 L390.54 483.18 L393.24 482.15 L395.94 481.08 L398.64 479.97 L401.33 478.81 L404.03 477.62 L406.73 476.37 L409.43 475.08 L412.12 473.75 L414.82 472.36 L417.52 470.93 L420.22 469.45 L422.92 467.92 L425.61 466.33 L428.31 464.70 L431.01 463.00 L433.71 461.26 L436.41 459.45 L439.10 457.58 L441.80 455.66 L444.50 453.67 L447.20 451.61 L449.90 449.48 L452.59 447.29 L455.29 445.02 L457.99 442.67 L460.69 440.25 L463.39 437.73 L466.08 435.14 L468.78 432.44 L471.48 429.65 L474.18 426.76 L476.88 423.76 L479.57 420.64 L482.27 417.40 L484.97 414.02 L487.67 410.50 L490.36 406.82 L493.06 402.97 L495.76 398.94 L498.46 394.70 L501.16 390.22 L503.85 385.49 L506.55 380.46 L509.25 375.08 L511.95 369.29 L514.65 363.01 L517.34 356.11 L520.04 348.39 L522.74 339.55 L525.44 328.96 L528.14 315.02 L530.83 281.00"></path><path class="diff-comparison" d="M271.83 -21.17 L273.72 -19.75 L275.61 -18.33 L277.50 -16.92 L279.39 -15.50 L281.28 -14.08 L283.16 -12.67 L285.05 -11.25 L286.94 -9.84 L288.83 -8.42 L290.72 -7.00 L292.61 -5.59 L294.50 -4.17 L296.38 -2.75 L298.27 -1.34 L300.16 0.08 L302.05 1.50 L303.94 2.91 L305.83 4.33 L307.72 5.75 L309.60 7.16 L311.49 8.58 L313.38 9.99 L315.27 11.41 L317.16 12.83 L319.05 14.24 L320.94 15.66 L322.82 17.08 L324.71 18.49 L326.60 19.91 L328.49 21.33 L330.38 22.74 L332.27 24.16 L334.16 25.57 L336.04 26.99 L337.93 28.41 L339.82 29.82 L341.71 31.24 L343.60 32.66 L345.49 34.07 L347.38 35.49 L349.26 36.91 L351.15 38.32 L353.04 39.74 L354.93 41.16 L356.82 42.57 L358.71 43.99 L360.59 45.40 L362.48 46.82 L364.37 48.24 L366.26 49.65 L368.15 51.07 L370.04 52.49 L371.93 53.90 L373.81 55.32 L375.70 56.74 L377.59 58.15 L379.48 59.57 L381.37 60.98 L383.26 62.40 L385.15 63.82 L387.03 65.23 L388.92 66.65 L390.81 68.07 L392.70 69.48 L394.59 70.90 L396.48 72.32 L398.37 73.73 L400.25 75.15 L402.14 76.57 L404.03 77.98 L405.92 79.40 L407.81 80.81 L409.70 82.23 L411.59 83.65 L413.47 85.06 L415.36 86.48 L417.25 87.90 L419.14 89.31 L421.03 90.73 L422.92 92.15 L424.81 93.56 L426.69 94.98 L428.58 96.40 L430.47 97.81 L432.36 99.23 L434.25 100.64 L436.14 102.06 L438.02 103.48 L439.91 104.89 L441.80 106.31 L443.69 107.73 L445.58 109.14 L447.47 110.56 L449.36 111.98 L451.24 113.39 L453.13 114.81 L455.02 116.22 L456.91 117.64 L458.80 119.06 L460.69 120.47 L462.58 121.89 L464.46 123.31 L466.35 124.72 L468.24 126.14 L470.13 127.56 L472.02 128.97 L473.91 130.39 L475.80 131.81 L477.68 133.22 L479.57 134.64 L481.46 136.05 L483.35 137.47 L485.24 138.89 L487.13 140.30 L489.02 141.72 L490.90 143.14 L492.79 144.55 L494.68 145.97 L496.57 147.39 L498.46 148.80 L500.35 150.22 L502.24 151.63 L504.12 153.05 L506.01 154.47 L507.90 155.88 L509.79 157.30 L511.68 158.72 L513.57 160.13 L515.46 161.55 L517.34 162.97 L519.23 164.38 L521.12 165.80 L523.01 167.22 L524.90 168.63 L526.79 170.05 L528.67 171.46 L530.56 172.88 L532.45 174.30 L534.34 175.71 L536.23 177.13 L538.12 178.55 L540.01 179.96 L541.89 181.38 L543.78 182.80 L545.67 184.21 L547.56 185.63 L549.45 187.05 L551.34 188.46 L553.23 189.88 L555.11 191.29 L557.00 192.71 L558.89 194.13 L560.78 195.54 L562.67 196.96 L564.56 198.38 L566.45 199.79 L568.33 201.21 L570.22 202.63 L572.11 204.04 L574.00 205.46"></path><circle class="limit-closed" cx="444.50" cy="108.33" r="4.5"></circle></g><text class="limit-point-label" text-anchor="start" x="451.50" y="98.33">(3,4)</text></svg><figcaption>The radius and tangent are perpendicular. Both axes use the same scale.</figcaption></figure>
+<p>
+      A related-rates problem uses the same chain rule, but both x and y vary with time. If x²+y²=25 and dx/dt=2 at (3,4), differentiating with respect to time gives 2x(dx/dt)+2y(dy/dt)=0; therefore dy/dt=<span class="limit-inline-math" data-notation="-3/2"></span>. This prepares the method used in Applied Calculus.
+     </p>
+<form class="exercise limit-problem diff-problem" data-exercise="implicit-tangent" id="problem-implicit-tangent">
+<div class="exercise-head">
+<h3>
+        Find a tangent to an implicit curve
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       The curve x²+2y²=18 contains the point (4,1). Differentiate implicitly. Find the slope and the tangent equation at that point.
+      </p>
+<div class="fields">
+<label>
+        Slope
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Tangent: y =
+        <input autocomplete="off" maxlength="60" name="line" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        2x+4y·y′=0, hence y′=−x/(2y).
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<article class="limit-reasoning">
+<h3>
+       Choose the correct rule
+      </h3>
+<p>
+       A student differentiates (x²+1)³ as 3(x²+1)², and x sin x as cos x. Identify the different reasons for the errors.
+      </p>
+<details class="optional-solution">
+<summary>
+        Compare your reasoning
+       </summary>
+<p>
+        The first is a composition: multiply by the inner derivative 2x. The second is a product: the derivative is sin x + x cos x. Both errors omit contributions that the corresponding rule requires.
+       </p>
+</details>
+</article>
+</section>
+<section class="lesson-section" id="assessment">
+<div class="assessment-heading">
+<h2>
+       Assessment
+      </h2>
+<p>
+       Work independently. Each problem has a notebook for your reasoning. Enter the requested expression, number or interval, then submit the assessment. You may revise after feedback.
+      </p>
+</div>
+<form id="assessment-form">
+<fieldset data-assessment="product">
+<legend>
+        Product rule
+       </legend>
+<p>
+        Differentiate
+        <span class="limit-inline-math" data-notation="(x+3)(x^2-1)">
+</span>
+        .
+       </p>
+<div class="fields">
+<label>
+         Derivative
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="chain">
+<legend>
+        Chain rule
+       </legend>
+<p>
+        Differentiate
+        <span class="limit-inline-math" data-notation="(x^2+1)^2">
+</span>
+        .
+       </p>
+<div class="fields">
+<label>
+         Derivative
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="rule">
+<legend>
+        Quotient slope
+       </legend>
+<p>
+        Find the slope of
+        <span class="limit-inline-math" data-notation="x/(x+2)">
+</span>
+        at x=0.
+       </p>
+<div class="fields">
+<label>
+         Slope
+         <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="derivative-4.html">
+      Next: Shape, extrema and optimisation →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

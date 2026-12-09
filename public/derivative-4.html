@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Shape, extrema and optimisation | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<script defer="" src="assets/course-calculus-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/derivative-study.js"></script><script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="derivative-4" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Differential calculus
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="derivative-1.html">
+        1. Rates and the derivative
+       </a>
+</li>
+<li>
+<a href="derivative-2.html">
+        2. Differentiation rules
+       </a>
+</li>
+<li>
+<a href="derivative-3.html">
+        3. Product, quotient and chain rules
+       </a>
+</li>
+<li class="current">
+<a href="derivative-4.html">
+        4. Shape, extrema and optimisation
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#signs">
+         Critical points and monotonicity
+        </a>
+<a href="#concavity">
+         Concavity and inflection
+        </a>
+<a href="#endpoints">
+         Absolute extrema and optimisation
+        </a>
+<a href="#mean-value">
+         Mean Value Theorem and curve analysis
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="derivative-final.html">
+        Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="9" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main" id="top">
+<div class="lesson-header">
+<div class="breadcrumb">
+<a href="index.html">
+       Mathematics
+      </a>
+      / Differential calculus
+     </div>
+<p class="eyebrow">
+      Lesson 4 of 4
+     </p>
+<h1>
+      Shape, extrema and optimisation
+     </h1>
+<p class="lead">
+      Use derivative signs and concavity to analyse curves and solve constrained problems.
+     </p>
+<p class="connection-status" id="connection-status" role="status">
+</p>
+</div>
+<div class="definition limit-entry">
+<h3>
+      Before you start
+     </h3>
+<p>
+      You should be able to differentiate and solve equations. This lesson connects slopes and curvature to the shape of a curve. Distinguish critical inputs from extrema, and always check the domain and endpoints.
+     </p>
+<p>
+<strong>
+       Study:
+      </strong>
+      read the explanations and examples in order.
+      <strong>
+       Practice:
+      </strong>
+      use the problem list, record your mathematical work in the notebook, and check the requested results. No investigation is required.
+     </p>
+</div>
+<section class="lesson-section" id="signs">
+<h2>
+      1. Critical points and monotonicity
+     </h2>
+<p>
+      A differentiable function increases on an interval when its derivative is positive throughout that interval; it decreases when its derivative is negative. A critical input lies in the domain and has zero derivative or no derivative. Not every critical input is an extremum.
+     </p>
+<div class="limit-table-wrap">
+<table class="lesson-table">
+<thead>
+<tr>
+<th>
+          Sign before
+         </th>
+<th>
+          Sign after
+         </th>
+<th>
+          Conclusion
+         </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+          +
+         </td>
+<td>
+          −
+         </td>
+<td>
+          Local maximum
+         </td>
+</tr>
+<tr>
+<td>
+          −
+         </td>
+<td>
+          +
+         </td>
+<td>
+          Local minimum
+         </td>
+</tr>
+<tr>
+<td>
+          +
+         </td>
+<td>
+          +
+         </td>
+<td>
+          Increasing through the point
+         </td>
+</tr>
+<tr>
+<td>
+          −
+         </td>
+<td>
+          −
+         </td>
+<td>
+          Decreasing through the point
+         </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="worked limit-worked">
+<h3>
+       Example — use the first derivative test
+      </h3>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="x^3-12x">
+</span>
+       the derivative is
+       <span class="limit-inline-math" data-notation="3x^2-12">
+</span>
+       . Set it equal to zero, giving x=−2 and x=2. Test a point in each open interval.
+      </p>
+<div class="limit-table-wrap">
+<table class="lesson-table">
+<thead>
+<tr>
+<th>
+           Interval
+          </th>
+<th>
+           Test input
+          </th>
+<th>
+           Derivative sign
+          </th>
+<th>
+           Function
+          </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+           x &lt; −2
+          </td>
+<td>
+           −3
+          </td>
+<td>
+           +
+          </td>
+<td>
+           Increasing
+          </td>
+</tr>
+<tr>
+<td>
+           −2 &lt; x &lt; 2
+          </td>
+<td>
+           0
+          </td>
+<td>
+           −
+          </td>
+<td>
+           Decreasing
+          </td>
+</tr>
+<tr>
+<td>
+           x &gt; 2
+          </td>
+<td>
+           3
+          </td>
+<td>
+           +
+          </td>
+<td>
+           Increasing
+          </td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+       At −2, + changes to −, so there is a local maximum at (−2,16). At 2, − changes to +, so there is a local minimum at (2,−16). Use the original function to calculate heights.
+      </p>
+</div><div class="worked limit-worked"><h3>A critical point is not an asymptote</h3><p>For <span data-notation="1/x"></span>, the derivative is <span data-notation="-1/x^2"></span>. It is negative on each separate interval (−∞,0) and (0,∞). The missing input x=0 is not in the domain and cannot be a critical point or an extremum. The function decreases on each interval, but not across the whole disconnected domain.</p><p>For a complete curve sketch: determine the domain and asymptotes first; calculate the first derivative and test its signs; then calculate the second derivative and test concavity; finally evaluate the original function at the important inputs.</p></div>
+<p>
+      Remember non-differentiable critical points. For |x|, zero is a minimum even though the derivative does not exist there. For a rational function an excluded input is not a critical point; divide the sign chart there nevertheless.
+     </p>
+<form class="exercise limit-problem diff-problem" data-exercise="signs" id="problem-signs">
+<div class="exercise-head">
+<h3>
+        Classify stationary points
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="-x^3+3x">
+</span>
+       , find the stationary inputs in increasing order, the derivative sign between them and the classification of the left point. Work with the derivative first.
+      </p>
+<details class="limit-graph-check">
+<summary>
+        Compare with the function and derivative
+       </summary>
+<figure class="limit-figure limit-task-graph">
+<svg aria-label="Cubic and derivative" role="img" viewbox="0 0 600 315">
+<title>
+          Cubic and derivative
+         </title>
+<defs>
+<clippath id="diff-clip-8">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="56.00" x2="56.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="56.00" y="292.00">
+          −2
+         </text>
+<line class="limit-grid" x1="185.50" x2="185.50" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="185.50" y="292.00">
+          −1
+         </text>
+<line class="limit-axis" x1="315.00" x2="315.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="315.00" y="292.00">
+          0
+         </text>
+<line class="limit-grid" x1="444.50" x2="444.50" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="444.50" y="292.00">
+          1
+         </text>
+<line class="limit-grid" x1="574.00" x2="574.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="574.00" y="292.00">
+          2
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="274.00" y2="274.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="278.00">
+          −6
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="228.18" y2="228.18">
+</line>
+<text class="" text-anchor="end" x="48.00" y="232.18">
+          −4
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="182.36" y2="182.36">
+</line>
+<text class="" text-anchor="end" x="48.00" y="186.36">
+          −2
+         </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="136.55" y2="136.55">
+</line>
+<text class="" text-anchor="end" x="48.00" y="140.55">
+          0
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="90.73" y2="90.73">
+</line>
+<text class="" text-anchor="end" x="48.00" y="94.73">
+          2
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="44.91" y2="44.91">
+</line>
+<text class="" text-anchor="end" x="48.00" y="48.91">
+          4
+         </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+          x
+         </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+          y
+         </text>
+<g clip-path="url(#diff-clip-8)">
+<path class="limit-curve" d="M56.00 90.73 L59.24 95.80 L62.48 100.70 L65.71 105.43 L68.95 109.99 L72.19 114.40 L75.42 118.64 L78.66 122.72 L81.90 126.65 L85.14 130.42 L88.38 134.04 L91.61 137.51 L94.85 140.83 L98.09 144.00 L101.33 147.03 L104.56 149.92 L107.80 152.67 L111.04 155.29 L114.27 157.76 L117.51 160.11 L120.75 162.32 L123.99 164.40 L127.23 166.36 L130.46 168.19 L133.70 169.90 L136.94 171.49 L140.17 172.96 L143.41 174.32 L146.65 175.56 L149.89 176.69 L153.12 177.71 L156.36 178.62 L159.60 179.43 L162.84 180.14 L166.08 180.74 L169.31 181.25 L172.55 181.65 L175.79 181.97 L179.02 182.19 L182.26 182.32 L185.50 182.36 L188.74 182.32 L191.97 182.19 L195.21 181.99 L198.45 181.70 L201.69 181.33 L204.92 180.89 L208.16 180.38 L211.40 179.80 L214.64 179.15 L217.88 178.43 L221.11 177.64 L224.35 176.80 L227.59 175.89 L230.83 174.93 L234.06 173.91 L237.30 172.83 L240.54 171.71 L243.78 170.53 L247.01 169.31 L250.25 168.05 L253.49 166.74 L256.73 165.39 L259.96 164.00 L263.20 162.57 L266.44 161.11 L269.67 159.62 L272.91 158.10 L276.15 156.55 L279.39 154.97 L282.62 153.37 L285.86 151.75 L289.10 150.11 L292.34 148.45 L295.58 146.78 L298.81 145.09 L302.05 143.40 L305.29 141.69 L308.52 139.98 L311.76 138.26 L315.00 136.55 L318.24 134.83 L321.47 133.11 L324.71 131.40 L327.95 129.70 L331.19 128.00 L334.43 126.31 L337.66 124.64 L340.90 122.98 L344.14 121.34 L347.38 119.72 L350.61 118.12 L353.85 116.55 L357.09 115.00 L360.32 113.47 L363.56 111.98 L366.80 110.52 L370.04 109.09 L373.28 107.71 L376.51 106.36 L379.75 105.05 L382.99 103.78 L386.22 102.56 L389.46 101.38 L392.70 100.26 L395.94 99.18 L399.18 98.16 L402.41 97.20 L405.65 96.29 L408.89 95.45 L412.12 94.66 L415.36 93.95 L418.60 93.29 L421.84 92.71 L425.07 92.20 L428.31 91.76 L431.55 91.39 L434.79 91.10 L438.03 90.90 L441.26 90.77 L444.50 90.73 L447.74 90.77 L450.97 90.90 L454.21 91.12 L457.45 91.44 L460.69 91.85 L463.93 92.35 L467.16 92.95 L470.40 93.66 L473.64 94.47 L476.88 95.38 L480.11 96.40 L483.35 97.53 L486.59 98.77 L489.82 100.13 L493.06 101.60 L496.30 103.19 L499.54 104.90 L502.78 106.73 L506.01 108.69 L509.25 110.77 L512.49 112.99 L515.72 115.33 L518.96 117.81 L522.20 120.42 L525.44 123.17 L528.67 126.06 L531.91 129.09 L535.15 132.26 L538.39 135.58 L541.62 139.05 L544.86 142.67 L548.10 146.44 L551.34 150.37 L554.58 154.45 L557.81 158.69 L561.05 163.10 L564.29 167.66 L567.53 172.40 L570.76 177.29 L574.00 182.36">
+</path>
+<path class="diff-comparison" d="M56.00 342.73 L59.24 335.90 L62.48 329.15 L65.71 322.50 L68.95 315.92 L72.19 309.44 L75.42 303.04 L78.66 296.72 L81.90 290.49 L85.14 284.35 L88.38 278.30 L91.61 272.32 L94.85 266.44 L98.09 260.64 L101.33 254.93 L104.56 249.30 L107.80 243.76 L111.04 238.30 L114.27 232.94 L117.51 227.65 L120.75 222.45 L123.99 217.34 L127.23 212.32 L130.46 207.38 L133.70 202.52 L136.94 197.76 L140.17 193.07 L143.41 188.48 L146.65 183.97 L149.89 179.54 L153.12 175.20 L156.36 170.95 L159.60 166.79 L162.84 162.70 L166.08 158.71 L169.31 154.80 L172.55 150.98 L175.79 147.24 L179.02 143.59 L182.26 140.02 L185.50 136.55 L188.74 133.15 L191.97 129.84 L195.21 126.62 L198.45 123.49 L201.69 120.44 L204.92 117.47 L208.16 114.60 L211.40 111.80 L214.64 109.10 L217.88 106.48 L221.11 103.94 L224.35 101.49 L227.59 99.13 L230.83 96.86 L234.06 94.66 L237.30 92.56 L240.54 90.54 L243.78 88.61 L247.01 86.76 L250.25 85.00 L253.49 83.32 L256.73 81.74 L259.96 80.23 L263.20 78.81 L266.44 77.48 L269.67 76.24 L272.91 75.08 L276.15 74.00 L279.39 73.02 L282.62 72.11 L285.86 71.30 L289.10 70.57 L292.34 69.92 L295.58 69.36 L298.81 68.89 L302.05 68.51 L305.29 68.20 L308.52 67.99 L311.76 67.86 L315.00 67.82 L318.24 67.86 L321.47 67.99 L324.71 68.20 L327.95 68.51 L331.19 68.89 L334.43 69.36 L337.66 69.92 L340.90 70.57 L344.14 71.30 L347.38 72.11 L350.61 73.02 L353.85 74.00 L357.09 75.08 L360.32 76.24 L363.56 77.48 L366.80 78.81 L370.04 80.23 L373.28 81.74 L376.51 83.32 L379.75 85.00 L382.99 86.76 L386.22 88.61 L389.46 90.54 L392.70 92.56 L395.94 94.66 L399.18 96.86 L402.41 99.13 L405.65 101.49 L408.89 103.94 L412.12 106.48 L415.36 109.10 L418.60 111.80 L421.84 114.60 L425.07 117.47 L428.31 120.44 L431.55 123.49 L434.79 126.62 L438.03 129.84 L441.26 133.15 L444.50 136.55 L447.74 140.02 L450.97 143.59 L454.21 147.24 L457.45 150.98 L460.69 154.80 L463.93 158.71 L467.16 162.70 L470.40 166.79 L473.64 170.95 L476.88 175.20 L480.11 179.54 L483.35 183.97 L486.59 188.48 L489.82 193.07 L493.06 197.76 L496.30 202.52 L499.54 207.38 L502.78 212.32 L506.01 217.34 L509.25 222.45 L512.49 227.65 L515.72 232.94 L518.96 238.30 L522.20 243.76 L525.44 249.30 L528.67 254.93 L531.91 260.64 L535.15 266.44 L538.39 272.32 L541.62 278.30 L544.86 284.35 L548.10 290.49 L551.34 296.72 L554.58 303.04 L557.81 309.44 L561.05 315.92 L564.29 322.50 L567.53 329.15 L570.76 335.90 L574.00 342.73">
+</path>
+</g>
+</svg>
+<figcaption>
+         Blue: f. Orange dashed: f′. The graph supports, but does not replace, the sign test.
+        </figcaption>
+</figure>
+</details>
+<div class="fields">
+<label>
+        Smaller stationary x
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Larger stationary x
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Sign between the roots
+        <select name="sign" required="">
+<option value="">
+          Choose
+         </option>
+<option value="positive">
+          Positive
+         </option>
+<option value="negative">
+          Negative
+         </option>
+<option value="zero">
+          Zero
+         </option>
+</select>
+</label>
+<label>
+        Left point
+        <select name="type" required="">
+<option value="">
+          Choose
+         </option>
+<option value="maximum">
+          Local maximum
+         </option>
+<option value="minimum">
+          Local minimum
+         </option>
+<option value="neither">
+          Neither
+         </option>
+</select>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Solve 3−3x²=0; include the negative root. Solve x²=1. Test x=0 in f′=3−3x². The derivative changes from negative to positive.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="read-derivative" id="problem-read-derivative">
+<div class="exercise-head">
+<h3>
+        Analyse a function from its derivative graph
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Reasoning
+      </p>
+<p>
+       Only f′ is shown below. The original function is differentiable on (−3,4). Find the two stationary inputs, classify them and enter the interval on which f increases between them.
+      </p>
+<figure class="limit-figure limit-task-graph">
+<svg aria-label="Graph of derivative only" role="img" viewbox="0 0 600 315">
+<title>
+         Graph of derivative only
+        </title>
+<defs>
+<clippath id="diff-clip-9">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="56.00" x2="56.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="56.00" y="292.00">
+         −3
+        </text>
+<line class="limit-grid" x1="130.00" x2="130.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="130.00" y="292.00">
+         −2
+        </text>
+<line class="limit-grid" x1="204.00" x2="204.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="204.00" y="292.00">
+         −1
+        </text>
+<line class="limit-axis" x1="278.00" x2="278.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="278.00" y="292.00">
+         0
+        </text>
+<line class="limit-grid" x1="352.00" x2="352.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="352.00" y="292.00">
+         1
+        </text>
+<line class="limit-grid" x1="426.00" x2="426.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="426.00" y="292.00">
+         2
+        </text>
+<line class="limit-grid" x1="500.00" x2="500.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="500.00" y="292.00">
+         3
+        </text>
+<line class="limit-grid" x1="574.00" x2="574.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="574.00" y="292.00">
+         4
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="251.09" y2="251.09">
+</line>
+<text class="" text-anchor="end" x="48.00" y="255.09">
+         −4
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="205.27" y2="205.27">
+</line>
+<text class="" text-anchor="end" x="48.00" y="209.27">
+         −2
+        </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="159.45" y2="159.45">
+</line>
+<text class="" text-anchor="end" x="48.00" y="163.45">
+         0
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="113.64" y2="113.64">
+</line>
+<text class="" text-anchor="end" x="48.00" y="117.64">
+         2
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="67.82" y2="67.82">
+</line>
+<text class="" text-anchor="end" x="48.00" y="71.82">
+         4
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="22.00" y2="22.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="26.00">
+         6
+        </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+         x
+        </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+         f′(x)
+        </text>
+<g clip-path="url(#diff-clip-9)">
+<path class="limit-curve" d="M56.00 388.55 L59.24 381.57 L62.47 374.69 L65.71 367.89 L68.95 361.18 L72.19 354.56 L75.43 348.03 L78.66 341.58 L81.90 335.22 L85.14 328.95 L88.38 322.77 L91.61 316.68 L94.85 310.67 L98.09 304.75 L101.32 298.92 L104.56 293.17 L107.80 287.52 L111.04 281.95 L114.28 276.47 L117.51 271.07 L120.75 265.77 L123.99 260.55 L127.22 255.42 L130.46 250.38 L133.70 245.42 L136.94 240.55 L140.18 235.77 L143.41 231.08 L146.65 226.48 L149.89 221.96 L153.12 217.53 L156.36 213.19 L159.60 208.94 L162.84 204.77 L166.07 200.69 L169.31 196.70 L172.55 192.80 L175.79 188.99 L179.03 185.26 L182.26 181.62 L185.50 178.07 L188.74 174.60 L191.97 171.23 L195.21 167.94 L198.45 164.74 L201.69 161.62 L204.93 158.60 L208.16 155.66 L211.40 152.81 L214.64 150.05 L217.88 147.37 L221.11 144.79 L224.35 142.29 L227.59 139.88 L230.82 137.55 L234.06 135.31 L237.30 133.17 L240.54 131.11 L243.78 129.13 L247.01 127.25 L250.25 125.45 L253.49 123.74 L256.73 122.12 L259.96 120.58 L263.20 119.13 L266.44 117.78 L269.68 116.50 L272.91 115.32 L276.15 114.22 L279.39 113.21 L282.62 112.29 L285.86 111.46 L289.10 110.72 L292.34 110.06 L295.57 109.49 L298.81 109.01 L302.05 108.61 L305.29 108.30 L308.52 108.08 L311.76 107.95 L315.00 107.91 L318.24 107.95 L321.47 108.08 L324.71 108.30 L327.95 108.61 L331.19 109.01 L334.43 109.49 L337.66 110.06 L340.90 110.72 L344.14 111.46 L347.38 112.29 L350.61 113.21 L353.85 114.22 L357.09 115.32 L360.32 116.50 L363.56 117.78 L366.80 119.13 L370.04 120.58 L373.27 122.12 L376.51 123.74 L379.75 125.45 L382.99 127.25 L386.23 129.13 L389.46 131.11 L392.70 133.17 L395.94 135.31 L399.18 137.55 L402.41 139.88 L405.65 142.29 L408.89 144.79 L412.12 147.37 L415.36 150.05 L418.60 152.81 L421.84 155.66 L425.07 158.60 L428.31 161.62 L431.55 164.74 L434.79 167.94 L438.02 171.23 L441.26 174.60 L444.50 178.07 L447.74 181.62 L450.98 185.26 L454.21 188.99 L457.45 192.80 L460.69 196.70 L463.93 200.69 L467.16 204.77 L470.40 208.94 L473.64 213.19 L476.88 217.53 L480.11 221.96 L483.35 226.48 L486.59 231.08 L489.82 235.77 L493.06 240.55 L496.30 245.42 L499.54 250.38 L502.77 255.42 L506.01 260.55 L509.25 265.77 L512.49 271.07 L515.73 276.47 L518.96 281.95 L522.20 287.52 L525.44 293.17 L528.67 298.92 L531.91 304.75 L535.15 310.67 L538.39 316.68 L541.62 322.77 L544.86 328.95 L548.10 335.22 L551.34 341.58 L554.58 348.03 L557.81 354.56 L561.05 361.18 L564.29 367.89 L567.52 374.69 L570.76 381.57 L574.00 388.55">
+</path>
+<circle class="limit-closed" cx="204.00" cy="159.45" r="4.5">
+</circle>
+<circle class="limit-closed" cx="426.00" cy="159.45" r="4.5">
+</circle>
+</g>
+</svg>
+<figcaption>
+        The vertical coordinate is the derivative, not the original function value.
+       </figcaption>
+</figure>
+<div class="fields">
+<label>
+        Smaller stationary input
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Larger stationary input
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Classification of left input
+        <select name="leftType" required="">
+<option value="">
+          Choose…
+         </option>
+<option value="maximum">
+          Local maximum
+         </option>
+<option value="minimum">
+          Local minimum
+         </option>
+<option value="neither">
+          Neither
+         </option>
+</select>
+</label>
+<label>
+        Classification of right input
+        <select name="rightType" required="">
+<option value="">
+          Choose…
+         </option>
+<option value="maximum">
+          Local maximum
+         </option>
+<option value="minimum">
+          Local minimum
+         </option>
+<option value="neither">
+          Neither
+         </option>
+</select>
+</label>
+<label>
+        Increasing interval
+        <input aria-label="Increasing interval — use interval notation" autocomplete="off" data-interval="true" maxlength="60" name="increase" placeholder="(a, b)" required="" spellcheck="false" type="text"/>
+<small>Use parentheses for open endpoints, e.g. (0, 2).</small></label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Read the first zero of the derivative.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="concavity">
+<h2>
+      2. Concavity and inflection
+     </h2>
+<p>
+      The second derivative measures how the first derivative changes. If f″&gt;0 on an interval, the slopes increase and the graph is concave up. If f″&lt;0, the slopes decrease and the graph is concave down. An inflection requires a change in concavity, not just f″=0.
+     </p>
+<div class="limit-table-wrap">
+<table class="lesson-table">
+<thead>
+<tr>
+<th>
+          At a stationary input c
+         </th>
+<th>
+          Conclusion if applicable
+         </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+          f″(c)&gt;0
+         </td>
+<td>
+          Strict local minimum
+         </td>
+</tr>
+<tr>
+<td>
+          f″(c)&lt;0
+         </td>
+<td>
+          Strict local maximum
+         </td>
+</tr>
+<tr>
+<td>
+          f″(c)=0
+         </td>
+<td>
+          Inconclusive: use a sign test
+         </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="worked limit-worked">
+<h3>
+       Example — compare three horizontal tangents
+      </h3>
+<p>
+       For x² the second derivative is 2: zero is a local minimum. For x⁴, f″(0)=0 but f′=4x³ changes from negative to positive, so zero is still a local minimum. For x³, f′=3x² is positive on both sides, so zero is not an extremum; f″=6x changes sign, so it is an inflection point.
+      </p>
+</div>
+<figure class="limit-figure">
+<svg aria-label="Compare a flat minimum and a stationary inflection" role="img" viewbox="0 0 600 315">
+<title>
+        Compare a flat minimum and a stationary inflection
+       </title>
+<defs>
+<clippath id="diff-clip-10">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="142.33" x2="142.33" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="142.33" y="292.00">
+        −1
+       </text>
+<line class="limit-axis" x1="315.00" x2="315.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="315.00" y="292.00">
+        0
+       </text>
+<line class="limit-grid" x1="487.67" x2="487.67" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="487.67" y="292.00">
+        1
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="274.00" y2="274.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="278.00">
+        −4
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="220.95" y2="220.95">
+</line>
+<text class="" text-anchor="end" x="48.00" y="224.95">
+        −2
+       </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="167.89" y2="167.89">
+</line>
+<text class="" text-anchor="end" x="48.00" y="171.89">
+        0
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="114.84" y2="114.84">
+</line>
+<text class="" text-anchor="end" x="48.00" y="118.84">
+        2
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="61.79" y2="61.79">
+</line>
+<text class="" text-anchor="end" x="48.00" y="65.79">
+        4
+       </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+        x
+       </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+        y
+       </text>
+<g clip-path="url(#diff-clip-10)">
+<path class="limit-curve" d="M56.00 33.61 L59.24 40.19 L62.48 46.54 L65.71 52.64 L68.95 58.52 L72.19 64.16 L75.43 69.58 L78.66 74.79 L81.90 79.79 L85.14 84.58 L88.38 89.18 L91.61 93.58 L94.85 97.79 L98.09 101.83 L101.32 105.69 L104.56 109.37 L107.80 112.89 L111.04 116.25 L114.27 119.45 L117.51 122.50 L120.75 125.40 L123.99 128.17 L127.23 130.79 L130.46 133.29 L133.70 135.65 L136.94 137.89 L140.18 140.02 L143.41 142.03 L146.65 143.92 L149.89 145.71 L153.12 147.40 L156.36 148.99 L159.60 150.49 L162.84 151.90 L166.07 153.22 L169.31 154.45 L172.55 155.61 L175.79 156.69 L179.03 157.69 L182.26 158.63 L185.50 159.50 L188.74 160.31 L191.97 161.06 L195.21 161.75 L198.45 162.39 L201.69 162.97 L204.93 163.51 L208.16 164.01 L211.40 164.46 L214.64 164.87 L217.88 165.24 L221.11 165.58 L224.35 165.88 L227.59 166.15 L230.82 166.40 L234.06 166.61 L237.30 166.81 L240.54 166.98 L243.78 167.13 L247.01 167.26 L250.25 167.37 L253.49 167.47 L256.73 167.55 L259.96 167.62 L263.20 167.68 L266.44 167.73 L269.68 167.77 L272.91 167.80 L276.15 167.83 L279.39 167.85 L282.62 167.86 L285.86 167.87 L289.10 167.88 L292.34 167.89 L295.57 167.89 L298.81 167.89 L302.05 167.89 L305.29 167.89 L308.52 167.89 L311.76 167.89 L315.00 167.89 L318.24 167.89 L321.48 167.89 L324.71 167.89 L327.95 167.89 L331.19 167.89 L334.43 167.89 L337.66 167.89 L340.90 167.88 L344.14 167.87 L347.38 167.86 L350.61 167.85 L353.85 167.83 L357.09 167.80 L360.32 167.77 L363.56 167.73 L366.80 167.68 L370.04 167.62 L373.27 167.55 L376.51 167.47 L379.75 167.37 L382.99 167.26 L386.23 167.13 L389.46 166.98 L392.70 166.81 L395.94 166.61 L399.18 166.40 L402.41 166.15 L405.65 165.88 L408.89 165.58 L412.12 165.24 L415.36 164.87 L418.60 164.46 L421.84 164.01 L425.07 163.51 L428.31 162.97 L431.55 162.39 L434.79 161.75 L438.02 161.06 L441.26 160.31 L444.50 159.50 L447.74 158.63 L450.98 157.69 L454.21 156.69 L457.45 155.61 L460.69 154.45 L463.93 153.22 L467.16 151.90 L470.40 150.49 L473.64 148.99 L476.88 147.40 L480.11 145.71 L483.35 143.92 L486.59 142.03 L489.82 140.02 L493.06 137.89 L496.30 135.65 L499.54 133.29 L502.77 130.79 L506.01 128.17 L509.25 125.40 L512.49 122.50 L515.73 119.45 L518.96 116.25 L522.20 112.89 L525.44 109.37 L528.67 105.69 L531.91 101.83 L535.15 97.79 L538.39 93.58 L541.62 89.18 L544.86 84.58 L548.10 79.79 L551.34 74.79 L554.58 69.58 L557.81 64.16 L561.05 58.52 L564.29 52.64 L567.52 46.54 L570.76 40.19 L574.00 33.61">
+</path>
+<path class="diff-comparison" d="M56.00 257.42 L59.24 254.11 L62.48 250.87 L65.71 247.72 L68.95 244.65 L72.19 241.66 L75.43 238.75 L78.66 235.92 L81.90 233.16 L85.14 230.48 L88.38 227.87 L91.61 225.34 L94.85 222.88 L98.09 220.48 L101.32 218.17 L104.56 215.91 L107.80 213.73 L111.04 211.62 L114.27 209.57 L117.51 207.58 L120.75 205.66 L123.99 203.81 L127.23 202.01 L130.46 200.28 L133.70 198.60 L136.94 196.99 L140.18 195.43 L143.41 193.93 L146.65 192.48 L149.89 191.09 L153.12 189.75 L156.36 188.47 L159.60 187.23 L162.84 186.05 L166.07 184.91 L169.31 183.83 L172.55 182.79 L175.79 181.80 L179.03 180.85 L182.26 179.95 L185.50 179.09 L188.74 178.27 L191.97 177.49 L195.21 176.75 L198.45 176.05 L201.69 175.39 L204.93 174.77 L208.16 174.18 L211.40 173.62 L214.64 173.10 L217.88 172.62 L221.11 172.16 L224.35 171.73 L227.59 171.34 L230.82 170.97 L234.06 170.63 L237.30 170.31 L240.54 170.02 L243.78 169.76 L247.01 169.51 L250.25 169.29 L253.49 169.09 L256.73 168.91 L259.96 168.75 L263.20 168.61 L266.44 168.48 L269.68 168.37 L272.91 168.28 L276.15 168.20 L279.39 168.13 L282.62 168.07 L285.86 168.02 L289.10 167.98 L292.34 167.95 L295.57 167.93 L298.81 167.92 L302.05 167.91 L305.29 167.90 L308.52 167.90 L311.76 167.89 L315.00 167.89 L318.24 167.89 L321.48 167.89 L324.71 167.89 L327.95 167.88 L331.19 167.87 L334.43 167.86 L337.66 167.83 L340.90 167.81 L344.14 167.77 L347.38 167.72 L350.61 167.66 L353.85 167.59 L357.09 167.51 L360.32 167.41 L363.56 167.30 L366.80 167.18 L370.04 167.04 L373.27 166.87 L376.51 166.70 L379.75 166.50 L382.99 166.28 L386.23 166.03 L389.46 165.77 L392.70 165.48 L395.94 165.16 L399.18 164.82 L402.41 164.45 L405.65 164.06 L408.89 163.63 L412.12 163.17 L415.36 162.69 L418.60 162.17 L421.84 161.61 L425.07 161.02 L428.31 160.40 L431.55 159.74 L434.79 159.04 L438.02 158.30 L441.26 157.52 L444.50 156.70 L447.74 155.84 L450.98 154.94 L454.21 153.99 L457.45 153.00 L460.69 151.96 L463.93 150.87 L467.16 149.74 L470.40 148.56 L473.64 147.32 L476.88 146.04 L480.11 144.70 L483.35 143.31 L486.59 141.86 L489.82 140.36 L493.06 138.80 L496.30 137.19 L499.54 135.51 L502.77 133.78 L506.01 131.98 L509.25 130.13 L512.49 128.21 L515.73 126.22 L518.96 124.17 L522.20 122.06 L525.44 119.87 L528.67 117.62 L531.91 115.30 L535.15 112.91 L538.39 110.45 L541.62 107.92 L544.86 105.31 L548.10 102.63 L551.34 99.87 L554.58 97.04 L557.81 94.13 L561.05 91.14 L564.29 88.07 L567.52 84.92 L570.76 81.68 L574.00 78.37">
+</path>
+<circle class="limit-closed" cx="315.00" cy="167.89" r="4.5">
+</circle>
+</g>
+</svg>
+<figcaption>
+       Blue: x⁴, a flat minimum. Orange dashed: x³, a stationary inflection. Both have zero first and second derivative at the origin.
+      </figcaption>
+</figure>
+<form class="exercise limit-problem diff-problem" data-exercise="counter" id="problem-counter">
+<div class="exercise-head">
+<h3>
+        Classify a stationary inflection
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       For f(x)=x³ at x=0, find f′(0), classify the stationary point and determine whether concavity changes.
+      </p>
+<div class="fields">
+<label>
+        f′(0)
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Classification
+        <select name="type" required="">
+<option value="">
+          Choose
+         </option>
+<option value="maximum">
+          Local maximum
+         </option>
+<option value="minimum">
+          Local minimum
+         </option>
+<option value="neither">
+          Neither
+         </option>
+</select>
+</label>
+<label>
+        Concavity changes?
+        <select name="change" required="">
+<option value="">
+          Choose
+         </option>
+<option value="yes">
+          Yes
+         </option>
+<option value="no">
+          No
+         </option>
+</select>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        f′=3x². 3x² is positive on both sides of zero. f″=6x.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="inflection-analysis" id="problem-inflection-analysis">
+<div class="exercise-head">
+<h3>
+        Find and verify inflection points
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="x^4-6x^2">
+</span>
+       , find the second derivative, both inflection inputs in increasing order, and the interval on which the curve is concave down.
+      </p>
+<div class="fields">
+<label>
+        Second derivative
+        <input autocomplete="off" maxlength="60" name="second" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Smaller inflection input
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Larger inflection input
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Concave down interval
+        <input aria-label="Concave down interval — use interval notation" autocomplete="off" data-interval="true" maxlength="60" name="interval" placeholder="(a, b)" required="" spellcheck="false" type="text"/>
+<small>Use parentheses for open endpoints, e.g. (0, 2).</small></label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Differentiate twice.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="endpoints">
+<h2>
+      3. Absolute extrema and optimisation
+     </h2>
+<p>
+      A continuous function on a closed bounded interval attains an absolute maximum and minimum (Extreme Value Theorem). These may occur at interior critical inputs OR at endpoints. Local extrema alone are not enough. Compare the original function values at every eligible candidate.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — check the endpoints
+      </h3>
+<p>
+       Find extrema of
+       <span class="limit-inline-math" data-notation="x^3-3x">
+</span>
+       on [0,2]. The derivative vanishes at x=1 within the interval; x=−1 is outside.
+      </p>
+<div class="limit-table-wrap">
+<table class="lesson-table">
+<thead>
+<tr>
+<th>
+           Candidate x
+          </th>
+<th>
+           f(x)
+          </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+           0
+          </td>
+<td>
+           0
+          </td>
+</tr>
+<tr>
+<td>
+           1
+          </td>
+<td>
+           −2
+          </td>
+</tr>
+<tr>
+<td>
+           2
+          </td>
+<td>
+           2
+          </td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+       The absolute minimum is −2 at x=1; the absolute maximum is 2 at x=2.
+      </p>
+</div>
+<p>
+      For a word problem, first define the unknown and the feasible interval, use the constraints to build a one-variable objective, differentiate, compare candidates, and interpret the result with units. A stationary input outside the feasible interval is not a candidate.
+     </p>
+<form class="exercise limit-problem diff-problem" data-exercise="endpoints" id="problem-endpoints">
+<div class="exercise-head">
+<h3>
+        Compare absolute extrema
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="x^2-8x+17">
+</span>
+       on [0,3], find the absolute minimum and maximum, including their inputs.
+      </p>
+<div class="fields">
+<label>
+        Minimum input
+        <input autocomplete="off" maxlength="60" name="minx" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Minimum value
+        <input autocomplete="off" maxlength="60" name="min" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Maximum input
+        <input autocomplete="off" maxlength="60" name="maxx" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Maximum value
+        <input autocomplete="off" maxlength="60" name="max" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        The stationary input 4 is outside [0,3]. Evaluate at x=3. The derivative is negative throughout [0,3]. Evaluate at x=0.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="rectangle-optimum" id="problem-rectangle-optimum">
+<div class="exercise-head">
+<h3>
+        Optimise a constrained rectangle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       A rectangular garden is built against a wall. Only three sides need fencing; 24 metres of fencing are available. Let x be the length of each perpendicular side. Find the area function, the best x and the maximum area.
+      </p>
+<figure class="limit-figure">
+<svg aria-label="Rectangle against a wall with two equal fenced sides and one parallel fence" role="img" viewbox="0 0 600 190">
+<rect fill="var(--accent-soft)" height="100" stroke="none" width="320" x="140" y="40">
+</rect>
+<path d="M110 40H490" stroke="var(--axis)" stroke-width="7">
+</path>
+<path d="M140 40V140H460V40" fill="none" stroke="var(--accent)" stroke-width="3">
+</path>
+<text text-anchor="middle" x="300" y="25">
+         Wall (no fence)
+        </text>
+<text text-anchor="end" x="125" y="96">
+         x
+        </text>
+<text x="475" y="96">
+         x
+        </text>
+<text text-anchor="middle" x="300" y="164">
+         remaining fencing
+        </text>
+</svg>
+<figcaption>
+        Only the blue sides require fencing. Express the third side in terms of x.
+       </figcaption>
+</figure>
+<div class="fields">
+<label>
+        Area function A(x)
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Optimal perpendicular side (m)
+        <input autocomplete="off" maxlength="60" name="x" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Maximum area (m²)
+        <input autocomplete="off" maxlength="60" name="max" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        The third side is 24−2x.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="mean-value">
+<h2>
+      4. Mean Value Theorem and curve analysis
+     </h2>
+<p>
+      The Mean Value Theorem links the first lesson’s average rates to instantaneous derivatives. If f is continuous on [a,b] and differentiable on (a,b), there is at least one c in (a,b) where its tangent slope equals the secant slope over the full interval.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mrow>
+<mi>
+          f′
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          c
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+<mo>
+         =
+        </mo>
+<mfrac>
+<mrow>
+<mrow>
+<mi>
+            f
+           </mi>
+<mo>
+            (
+           </mo>
+<mi>
+            b
+           </mi>
+<mo>
+            )
+           </mo>
+</mrow>
+<mo>
+           −
+          </mo>
+<mrow>
+<mi>
+            f
+           </mi>
+<mo>
+            (
+           </mo>
+<mi>
+            a
+           </mi>
+<mo>
+            )
+           </mo>
+</mrow>
+</mrow>
+<mrow>
+<mi>
+           b
+          </mi>
+<mo>
+           −
+          </mo>
+<mi>
+           a
+          </mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+<p>
+      The theorem asserts existence, not uniqueness. Both hypotheses matter: |x| on [−1,1] has average slope zero but no derivative equal to zero in the interior. Rolle’s theorem is the special case f(a)=f(b). Applying the Mean Value Theorem to any subinterval proves that a strictly positive derivative implies increasing behaviour.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — find a matching tangent
+      </h3>
+<p>
+       For f(x)=x² on [1,3], the secant slope is <span class="limit-inline-math" data-notation="(9-1)/2=4"></span>. The derivative is 2x. Solve 2c=4 to obtain c=2, strictly inside the interval. Polynomial continuity and differentiability justify applying the theorem.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="mean-value" id="problem-mean-value">
+<div class="exercise-head">
+<h3>
+        Locate the matching tangent
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="x^3">
+</span>
+       on [0,3], find the average slope and the positive input c where f′(c) equals that slope. State in your notebook why the theorem applies.
+      </p>
+<div class="fields">
+<label>
+        Secant slope
+        <input autocomplete="off" maxlength="60" name="average" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Input c
+        <input autocomplete="off" maxlength="60" name="c" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+<span class="limit-inline-math" data-notation="(27-0)/3"></span>.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="complete-curve" id="problem-complete-curve">
+<div class="exercise-head">
+<h3>
+        Complete a curve analysis
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Challenge
+      </p>
+<p>
+       Analyse
+       <span class="limit-inline-math" data-notation="x^3-3x^2">
+</span>
+       . Find the derivative, stationary inputs, local maximum and minimum heights, and the inflection input. Use your notebook to build both sign charts. Compare with the graph only after calculating.
+      </p>
+<details class="limit-graph-check">
+<summary>
+        Compare with the graph
+       </summary>
+<figure class="limit-figure limit-task-graph">
+<svg aria-label="Curve x³−3x²" role="img" viewbox="0 0 600 315">
+<title>
+          Curve x³−3x²
+         </title>
+<defs>
+<clippath id="diff-clip-11">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="98.29" x2="98.29" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="98.29" y="292.00">
+          −1
+         </text>
+<line class="limit-axis" x1="204.00" x2="204.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="204.00" y="292.00">
+          0
+         </text>
+<line class="limit-grid" x1="309.71" x2="309.71" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="309.71" y="292.00">
+          1
+         </text>
+<line class="limit-grid" x1="415.43" x2="415.43" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="415.43" y="292.00">
+          2
+         </text>
+<line class="limit-grid" x1="521.14" x2="521.14" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="521.14" y="292.00">
+          3
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="274.00" y2="274.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="278.00">
+          −6
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="228.18" y2="228.18">
+</line>
+<text class="" text-anchor="end" x="48.00" y="232.18">
+          −4
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="182.36" y2="182.36">
+</line>
+<text class="" text-anchor="end" x="48.00" y="186.36">
+          −2
+         </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="136.55" y2="136.55">
+</line>
+<text class="" text-anchor="end" x="48.00" y="140.55">
+          0
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="90.73" y2="90.73">
+</line>
+<text class="" text-anchor="end" x="48.00" y="94.73">
+          2
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="44.91" y2="44.91">
+</line>
+<text class="" text-anchor="end" x="48.00" y="48.91">
+          4
+         </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+          x
+         </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+          y
+         </text>
+<g clip-path="url(#diff-clip-11)">
+<path class="limit-curve" d="M56.00 334.11 L59.24 324.25 L62.48 314.69 L65.71 305.43 L68.95 296.47 L72.19 287.81 L75.43 279.43 L78.66 271.34 L81.90 263.53 L85.14 256.00 L88.37 248.74 L91.61 241.75 L94.85 235.03 L98.09 228.57 L101.33 222.37 L104.56 216.42 L107.80 210.72 L111.04 205.27 L114.27 200.06 L117.51 195.09 L120.75 190.36 L123.99 185.85 L127.23 181.57 L130.46 177.51 L133.70 173.68 L136.94 170.05 L140.17 166.64 L143.41 163.43 L146.65 160.43 L149.89 157.63 L153.12 155.02 L156.36 152.60 L159.60 150.37 L162.84 148.32 L166.08 146.45 L169.31 144.75 L172.55 143.23 L175.79 141.88 L179.02 140.68 L182.26 139.65 L185.50 138.77 L188.74 138.05 L191.97 137.47 L195.21 137.03 L198.45 136.74 L201.69 136.58 L204.92 136.55 L208.16 136.65 L211.40 136.87 L214.64 137.22 L217.88 137.68 L221.11 138.25 L224.35 138.93 L227.59 139.71 L230.82 140.60 L234.06 141.58 L237.30 142.65 L240.54 143.81 L243.78 145.05 L247.01 146.38 L250.25 147.78 L253.49 149.26 L256.73 150.80 L259.96 152.41 L263.20 154.08 L266.44 155.80 L269.68 157.58 L272.91 159.40 L276.15 161.28 L279.39 163.19 L282.62 165.14 L285.86 167.12 L289.10 169.13 L292.34 171.17 L295.58 173.23 L298.81 175.30 L302.05 177.39 L305.29 179.49 L308.53 181.59 L311.76 183.70 L315.00 185.80 L318.24 187.89 L321.47 189.98 L324.71 192.05 L327.95 194.10 L331.19 196.13 L334.43 198.14 L337.66 200.11 L340.90 202.05 L344.14 203.95 L347.38 205.81 L350.61 207.63 L353.85 209.39 L357.09 211.10 L360.32 212.75 L363.56 214.34 L366.80 215.87 L370.04 217.32 L373.28 218.71 L376.51 220.01 L379.75 221.23 L382.99 222.37 L386.22 223.42 L389.46 224.37 L392.70 225.23 L395.94 225.99 L399.18 226.64 L402.41 227.18 L405.65 227.61 L408.89 227.92 L412.12 228.12 L415.36 228.18 L418.60 228.12 L421.84 227.92 L425.07 227.59 L428.31 227.12 L431.55 226.50 L434.79 225.74 L438.03 224.82 L441.26 223.74 L444.50 222.51 L447.74 221.11 L450.98 219.54 L454.21 217.80 L457.45 215.88 L460.69 213.79 L463.93 211.51 L467.16 209.04 L470.40 206.38 L473.64 203.52 L476.88 200.46 L480.11 197.20 L483.35 193.73 L486.59 190.05 L489.82 186.16 L493.06 182.04 L496.30 177.70 L499.54 173.14 L502.78 168.34 L506.01 163.31 L509.25 158.03 L512.49 152.52 L515.73 146.75 L518.96 140.74 L522.20 134.47 L525.44 127.94 L528.67 121.15 L531.91 114.09 L535.15 106.76 L538.39 99.15 L541.62 91.27 L544.86 83.10 L548.10 74.65 L551.34 65.91 L554.58 56.87 L557.81 47.53 L561.05 37.89 L564.29 27.94 L567.52 17.69 L570.76 7.12 L574.00 -3.77">
+</path>
+</g>
+</svg>
+<figcaption>
+         Use this plot to check the critical points and the change in concavity.
+        </figcaption>
+</figure>
+</details>
+<div class="fields">
+<label>
+        First derivative
+        <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Smaller stationary input
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Larger stationary input
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Local maximum height
+        <input autocomplete="off" maxlength="60" name="max" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Local minimum height
+        <input autocomplete="off" maxlength="60" name="min" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Inflection input
+        <input autocomplete="off" maxlength="60" name="inflection" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Differentiate both terms.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<article class="limit-reasoning">
+<h3>
+       Explain a failed theorem hypothesis
+      </h3>
+<p>
+       Why does the Mean Value Theorem not apply to f(x)=1/x on [−1,1]? Could there still be a matching tangent?
+      </p>
+<details class="optional-solution">
+<summary>
+        Compare your reasoning
+       </summary>
+<p>
+        The function is not continuous at zero, which lies inside the interval. The average slope is 1, but f′(x)=<span class="limit-inline-math" data-notation="-1/x^2"></span> is negative at every input in the domain, so no matching tangent exists.
+       </p>
+</details>
+</article>
+<div class="definition diff-optional">
+<h3>
+       Further practice — Graph Workshop
+      </h3>
+<p>
+       Use the graph construction tools after calculating a derivative and a sign chart. The workshop is separate from the course assessment.
+      </p>
+<a class="secondary" href="graph-workshop.html">
+       Open Graph Workshop →
+      </a>
+</div>
+</section>
+<section class="lesson-section" id="assessment">
+<div class="assessment-heading">
+<h2>
+       Assessment
+      </h2>
+<p>
+       Work independently. Each problem has a notebook for your reasoning. Enter the requested expression, number or interval, then submit the assessment. You may revise after feedback.
+      </p>
+</div>
+<form id="assessment-form">
+<fieldset data-assessment="classify">
+<legend>
+        Classify the positive stationary point
+       </legend>
+<p>
+        For
+        <span class="limit-inline-math" data-notation="2x^3-24x">
+</span>
+        , find the stationary point with positive x, its height and its classification.
+       </p>
+<div class="fields">
+<label>
+         Positive stationary input
+         <input autocomplete="off" maxlength="60" name="x" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Height
+         <input autocomplete="off" maxlength="60" name="y" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Classification
+         <select name="type" required="">
+<option value="">
+           Choose
+          </option>
+<option value="maximum">
+           Local maximum
+          </option>
+<option value="minimum">
+           Local minimum
+          </option>
+<option value="neither">
+           Neither
+          </option>
+</select>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="flat">
+<legend>
+        Classify a flat point
+       </legend>
+<p>
+        For
+        <span class="limit-inline-math" data-notation="x^4">
+</span>
+        at x=0, classify the stationary point.
+       </p>
+<div class="fields">
+<label>
+         Classification
+         <select name="type" required="">
+<option value="">
+           Choose
+          </option>
+<option value="maximum">
+           Local maximum
+          </option>
+<option value="minimum">
+           Local minimum
+          </option>
+<option value="neither">
+           Neither
+          </option>
+</select>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="closed">
+<legend>
+        Maximum on a closed interval
+       </legend>
+<p>
+        Find the absolute maximum of
+        <span class="limit-inline-math" data-notation="-x^2+6x">
+</span>
+        on [0,2].
+       </p>
+<div class="fields">
+<label>
+         Input
+         <input autocomplete="off" maxlength="60" name="x" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Maximum
+         <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="derivative-final.html">
+      Next: Final assessment →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

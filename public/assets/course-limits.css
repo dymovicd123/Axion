@@ -1,52 +1,87 @@
-.limit-activity {
-    margin: 16px 0;
-    min-width: 0;
+.limit-entry { margin: 18px 0 24px; }
+.limit-display { display: flex; align-items: center; justify-content: center; gap: .55rem; flex-wrap: wrap; }
+.limit-inline-math { display: inline-block; vertical-align: middle; }
+.limit-figure { margin: 22px 0; border: 1px solid var(--border); border-radius: 7px; background: var(--paper); padding: 10px; }
+.limit-figure svg { display: block; width: 100%; height: auto; }
+.limit-figure svg text { fill: var(--muted); font-size: 13px; }
+.limit-figure .limit-point-label { fill: var(--ink); font-weight: 600; }
+.limit-grid { stroke: var(--grid); stroke-width: 1; fill: none; }
+.limit-axis { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.limit-guide { stroke: var(--axis); stroke-dasharray: 6 5; stroke-width: 1.7; fill: none; }
+.limit-curve { stroke: var(--accent); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.limit-open { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+.limit-closed { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.limit-figure figcaption { color: var(--muted); padding: 4px 8px 8px; font-size: .9rem; }
+.limit-table-wrap { overflow-x: auto; margin: 14px 0; }
+.limit-table-wrap table { width: 100%; margin: 0; }
+.limit-task-level { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.limit-reason-prompt { color: var(--muted); font-size: .94rem; }
+.limit-reasoning { margin: 24px 0; border: 1px solid var(--border); border-radius: 7px; background: var(--paper); padding: 16px; }
+.limit-reasoning > h3 { margin-top: 0; }
+.limit-reasoning > details { margin: 12px 0 0; }
+.limit-reading-source { margin-top: 26px; }
+.limit-problem .quad-notebook { margin: 14px 0; }
+.limit-worked .equation { margin: 12px 0; }
+@media (max-width: 600px) {
+    .limit-figure { padding: 4px; }
+    .limit-figure figcaption { padding: 5px; }
+    .limit-table-wrap table { min-width: 320px; }
+    .limit-reasoning { padding: 12px; }
 }
-.limit-activity .graph { margin: 12px 0; }
-.limit-activity .activity-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
-.limit-activity .activity-controls label { flex: 1 1 140px; display: grid; gap: 4px; color: var(--muted); font-size: .86rem; }
-.limit-activity input { min-width: 0; width: 100%; border: 1px solid var(--border); background: var(--paper); color: var(--ink); padding: 8px 10px; border-radius: 5px; }
-.limit-activity .reading { font-size: .92rem; background: var(--subtle); padding: 10px 12px; border-radius: 5px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.limit-activity .measurements { max-height: 300px; overflow: auto; }
-.limit-activity .graph svg { min-height: 170px; }
-.limit-activity .preview-error { color: var(--bad); }
-.limit-activity .activity-controls .secondary[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
-
-.algebra-steps { display: grid; gap: 12px; }
-.step-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.step-row .feedback { grid-column: 1 / -1; margin-top: 0; }
-@media (max-width: 480px) { .step-row { grid-template-columns: minmax(0, 1fr); } .step-row button { justify-self: start; } }
-
-.target-reading { background: var(--accent-soft); font-weight: 600; }
-.model-conditions { padding: 0; margin: 12px 0 4px; list-style: none; display: grid; gap: 6px; }
-.model-conditions li { font-size: .9rem; border-left: 3px solid var(--border); padding: 4px 9px; }
-.model-conditions li[data-state="met"] { border-color: var(--good); color: var(--good); }
-.model-conditions li[data-state="unmet"] { border-color: var(--bad); color: var(--bad); }
-.model-conditions li[data-state="pending"] { color: var(--muted); }
-
-.model-workspace { display: grid; gap: 12px; }
-.model-editor, .model-preview, .requirements-panel, .measurement-workspace { border: 1px solid var(--border); border-radius: 6px; padding: 12px; background: var(--subtle); min-width: 0; }
-.model-workspace h4, .instrument-title { margin: 0 0 8px; font-size: .95rem; font-weight: 650; }
-.model-workspace .fields { margin: 8px 0 0; }
-.model-workspace .graph { margin: 8px 0; }
-.model-workspace .reading { margin: 8px 0 0; background: var(--paper); }
-.branch-fields { display: flex; flex: 1 1 150px; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px; background: var(--paper); }
-.branch-fields label { flex: 1 1 80px; }
-.branch-fields legend { font-size: .83rem; }
-.model-conditions li { background: var(--paper); border-radius: 3px; padding: 7px 9px; }
-.probe-shortcuts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: .83rem; }
-.probe-shortcuts button { background: var(--paper); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; }
-.measurement-workspace .measurements { background: var(--paper); border-radius: 5px; }
-.measurement-workspace .lesson-table { margin: 0; }
-
-@media (min-width: 1100px) {
-    .model-workspace[data-model-kind="construct"], .model-workspace[data-model-kind="asymptote"] { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: start; }
-    .model-workspace > .activity-controls, .model-workspace > [data-draw-status], .model-workspace > .requirements-panel { grid-column: 1 / -1; }
-    .model-workspace > .model-editor { grid-column: 1; }
-    .model-workspace > .model-preview { grid-column: 2; }
-    .model-workspace[data-model-kind="construct"] > .activity-controls { grid-row: 1; }
-    .model-workspace[data-model-kind="construct"] > [data-draw-status] { grid-row: 2; margin: 0; }
-    .model-workspace[data-model-kind="construct"] > .model-editor, .model-workspace[data-model-kind="construct"] > .model-preview { grid-row: 3; }
-    .model-workspace[data-model-kind="construct"] .branch-fields { flex-basis: 100%; }
-    .model-workspace[data-model-kind="construct"] .model-formula { font-size: .86rem; }
-}
+/* Limits-specific reading and problem navigation; the global site theme is unchanged. */
+body[data-lesson^="limits-"] .lesson-section, body[data-lesson^="limits-"] [id^="problem-"], .limit-problem-index { scroll-margin-top: 92px; }
+body[data-lesson^="limits-"] .lesson-main { line-height: 1.65; }
+body[data-lesson^="limits-"] math { font-family: 'Cambria Math', Cambria, 'STIX Two Math', serif; }
+body[data-lesson^="limits-"] .equation { line-height: 1.45; padding: 12px 4px; overflow-x: auto; overflow-wrap: normal; }
+body[data-lesson^="limits-"] .equation math { font-size: 1.25rem; math-style: normal; }
+body[data-lesson^="limits-"] .limit-inline-math math { font-size: 1.06em; }
+body[data-lesson^="limits-"] .limit-problem > p.limit-task-level { font-size: .75rem; letter-spacing: .045em; font-weight: 600; margin-top: 12px; margin-bottom: 4px; }
+body[data-lesson^="limits-"] .limit-problem > p { font-weight: 400; }
+body[data-lesson^="limits-"] .limit-problem > .equation, body[data-lesson^="limits-"] fieldset > .equation { background: var(--subtle); border-radius: 6px; margin-top: 10px; margin-bottom: 14px; }
+body[data-lesson^="limits-"] .limit-problem .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 14px; align-items: start; }
+body[data-lesson^="limits-"] .fields label { line-height: 1.4; }
+body[data-lesson^="limits-"] .fields .math-toolbar { display: none; }
+body[data-lesson^="limits-"] .fields .math-editor:focus-within .math-toolbar { display: flex; }
+body[data-lesson^="limits-"] .math-editor .math-run { min-height: 1.35em; }
+body[data-lesson^="limits-"] .math-editor .math-surface { min-height: 43px; }
+body[data-lesson^="limits-"] .math-editor .math-run:focus { background: var(--accent-soft); }
+.limit-problem-index { margin: 22px 0 30px; border: 1px solid var(--border); border-radius: 8px; padding: 17px; background: var(--paper); }
+.limit-index-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.limit-index-head h2 { margin: 0; font-size: 1.15rem; }
+.limit-index-count { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.limit-problem-index > p { margin: 6px 0 14px; }
+.limit-index-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.limit-index-entry { display: flex; align-items: flex-start; gap: 9px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; color: var(--ink); min-width: 0; text-decoration: none; }
+.limit-index-entry:hover,.limit-index-entry:focus-visible { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.limit-index-number { font-size: .78rem; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.limit-index-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.limit-index-text strong { font-size: .86rem; font-weight: 600; line-height: 1.4; }
+.limit-index-text small, .limit-index-state { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+.limit-index-state { white-space: nowrap; padding-top: 2px; }
+.limit-index-entry.solved .limit-index-state { color: var(--good); }
+.limit-problem-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; margin-top: 10px; margin-bottom: 10px; }
+.limit-problem-links a { color: var(--accent); }
+.limit-graph-check { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; }
+.limit-graph-check > summary { color: var(--accent); font-weight: 600; font-size: .9rem; cursor: pointer; }
+.limit-graph-check > .limit-task-graph { margin: 8px 0 0; padding: 4px; border: 0; }
+.limit-task-graph { margin-top: 14px; margin-bottom: 14px; }
+.limit-cases math { max-width: 100%; }
+.limit-method .solution-steps li { margin-bottom: 10px; }
+body[data-module="practice"][data-lesson^="limits-"] .lesson-main > .limit-problem-index { display: block !important; }
+body[data-module="practice"][data-lesson^="limits-"] .limit-practice-group > h2 { display: block !important; font-size: 1.15rem; margin: 20px 0 14px; }
+@media(max-width: 850px){ .limit-index-list {grid-template-columns:1fr;} }
+@media(max-width: 600px){ .limit-problem-index{padding:12px;} .limit-index-entry{padding:9px;} body[data-lesson^="limits-"] .equation math{font-size:1.05rem;} .limit-index-head h2{font-size:1rem;} .limit-task-graph svg text{font-size:16px;} }
+.limit-problem-index > summary.limit-index-head { cursor: pointer; list-style: none; }
+.limit-problem-index > summary.limit-index-head::before { content: '▸'; color: var(--accent); }
+.limit-problem-index[open] > summary.limit-index-head::before { content: '▾'; }
+.limit-problem-index > summary.limit-index-head > strong { flex: 1; color: var(--accent); }
+.limit-problem-index > summary::-webkit-details-marker { display: none; }
+.limit-problem-index:not([open]):is(details) { padding-block: 12px; }
+body[data-lesson^="limits-"] .limit-problem > .quad-notebook { margin: 14px 20px; }
+body[data-lesson^="limits-"] .limit-problem > p.limit-reason-prompt { font-weight: 400; }
+@media(max-width:520px){body[data-lesson^="limits-"] .limit-problem > .quad-notebook{margin-inline:12px;}}
+.limit-case-layout { display: inline-flex; align-items: center; gap: .45em; max-width: 100%; vertical-align: middle; }
+.limit-case-layout > math { flex: none; }
+.limit-case-layout > .limit-case-brace { flex: none; width: .8em; height: auto; align-self: stretch; }
+.limit-case-layout mtable { column-gap: .6em; }
+@media(max-width:480px){.limit-case-layout{gap:.2em;} .limit-case-layout > .limit-case-brace{width:.65em;}}

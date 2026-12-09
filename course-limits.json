@@ -26,8 +26,8 @@
                     4,
                     9
                 ],
-                "feedback": "The hidden rule is 4 + (x − 2)² + (x − 2)/2 except at x = 2, where it equals 9. Both variable terms tend to zero, so both sides approach 4.",
-                "hint": "Take measurements closer to 2 from both sides, and also query 2 itself."
+                "feedback": "For x ≠ 2 the polynomial rule approaches 4 because both variable terms approach zero. The assigned value at 2 is 9 and does not affect the limit.",
+                "hint": "Evaluate the two polynomial terms near 2 separately; the assigned point is not part of the limiting expression."
             },
             "hole": {
                 "keys": [
@@ -48,9 +48,61 @@
                 "answer": [
                     0.04
                 ],
-                "feedback": "A valid radius is 0.04: the endpoint squares are 3.8416 and 4.1616, both inside the band. The largest possible radius is √4.2 − 2 ≈ 0.04939.",
-                "hint": "Check both ends of the interval, not just its centre.",
+                "feedback": "The positive-side interval satisfying 3.8 < x² < 4.2 is (√3.8, √4.2). The largest symmetric radius is √4.2 − 2 ≈ 0.04939; any smaller positive radius works.",
+                "hint": "Solve 3.8 < x² < 4.2 on the positive side of the number line. The smaller distance from 2 to a boundary gives the largest allowed radius.",
                 "limitModel": "precision"
+            },
+            "nearby-square": {
+                "keys": [
+                    "left",
+                    "right",
+                    "limit"
+                ],
+                "answer": [
+                    4.61,
+                    5.41,
+                    5
+                ],
+                "feedback": "1.9² + 1 = 4.61; 2.1² + 1 = 5.41. Substitution gives 2² + 1 = 5.",
+                "hint": "Square the input before adding 1. The two outputs need not be equally far from the limit."
+            },
+            "evidence": {
+                "keys": [
+                    "guess",
+                    "proved"
+                ],
+                "answer": [
+                    8,
+                    "no"
+                ],
+                "feedback": "The readings suggest 8, but four samples cannot control all neighbouring inputs. A different function could match these four readings and behave differently closer to 2.",
+                "hint": "Compare the inner pair. Then ask whether any unmeasured inputs could behave differently."
+            },
+            "point-change": {
+                "keys": [
+                    "limit",
+                    "value",
+                    "fill"
+                ],
+                "answer": [
+                    10,
+                    -3,
+                    10
+                ],
+                "feedback": "For x ≠ 5, g(x) = x + 5. The limit is 10; g(5) = −3. Assigning 10 makes the extension continuous.",
+                "hint": "Factor the numerator as a difference of squares. The assigned point value does not participate in the limit."
+            },
+            "linear-proof": {
+                "keys": [
+                    "limit",
+                    "delta"
+                ],
+                "answer": [
+                    11,
+                    0.03
+                ],
+                "feedback": "The limit is 11. The output error is 6|x + 1|. Requiring it to be < 0.18 gives |x + 1| < 0.03. For a general tolerance choose δ = ε/6.",
+                "hint": "Use |−6x + 5 − 11| = 6|x + 1|."
             }
         },
         "assessment": {
@@ -154,6 +206,60 @@
                 "feedback": "The branches satisfy m₁ + b₁ = 2 and m₂ + b₂ = −1; the assigned value is 4. The slopes can vary, so many solutions are possible.",
                 "hint": "Use the equations m₁ + b₁ = 2 and m₂ + b₂ = −1; neither slope may be zero.",
                 "limitModel": "piecewise"
+            },
+            "absolute-sides": {
+                "keys": [
+                    "left",
+                    "right",
+                    "two"
+                ],
+                "answer": [
+                    -1,
+                    1,
+                    "dne"
+                ],
+                "feedback": "For x < −3, |x+3| = −(x+3), so the ratio is −1. On the right the ratio is 1. Different one-sided limits imply no two-sided limit.",
+                "hint": "Write the absolute value as two different expressions depending on the sign of x + 3."
+            },
+            "two-defects": {
+                "keys": [
+                    "first",
+                    "second",
+                    "fill"
+                ],
+                "answer": [
+                    "removable",
+                    "infinite",
+                    -0.16666666666666666
+                ],
+                "feedback": "Cancel x+4 away from the two excluded inputs. The remaining rule is 1/(x−2), whose value at −4 is −1/6. The noncancelled denominator at 2 causes an infinite discontinuity.",
+                "hint": "List the original excluded values before cancelling any factor."
+            },
+            "two-joins": {
+                "keys": [
+                    "a",
+                    "b"
+                ],
+                "answer": [
+                    1.5,
+                    2
+                ],
+                "feedback": "At 0, b = 2. At 2, 2a + b = 5, so a = 3/2. Each piece is polynomial and both junctions now match.",
+                "hint": "Write one equation for each junction. Substitute the condition from x = 0 into the condition from x = 2."
+            },
+            "ivt": {
+                "keys": [
+                    "a",
+                    "b",
+                    "root"
+                ],
+                "answer": [
+                    -4,
+                    5,
+                    "yes"
+                ],
+                "feedback": "p is a polynomial and continuous on [1,2]. p(1)=−4 and p(2)=5, so the IVT guarantees a zero in (1,2). It does not alone establish uniqueness.",
+                "hint": "Check continuity on the entire closed interval and compare the two endpoint signs."
             }
         },
         "assessment": {
@@ -265,6 +371,67 @@
                 ],
                 "feedback": "The numerator equals −x/[2(x + 2)]. Cancelling x gives −1/[2(x + 2)], with limit −1/4.",
                 "hint": "Combine the two fractions over a common denominator."
+            },
+            "reverse-law": {
+                "keys": [
+                    "f",
+                    "combined"
+                ],
+                "answer": [
+                    6,
+                    -11
+                ],
+                "feedback": "Rewrite f(x)=((2f(x)−3)+3)/2. The known limit gives (9+3)/2=6. Then use the product and sum laws: 6(−2)+1=−11.",
+                "hint": "Isolate f algebraically before applying the laws."
+            },
+            "cubic-factor": {
+                "keys": [
+                    "simplified",
+                    "limit"
+                ],
+                "answer": [
+                    {
+                        "type": "polynomial",
+                        "coefficients": [
+                            4,
+                            2,
+                            1
+                        ]
+                    },
+                    12
+                ],
+                "feedback": "x³−8=(x−2)(x²+2x+4). For x≠2 cancel x−2. The simplified polynomial is x²+2x+4 and the limit is 12.",
+                "hint": "Use u³−v³=(u−v)(u²+uv+v²)."
+            },
+            "difference-quotient": {
+                "keys": [
+                    "simplified",
+                    "limit"
+                ],
+                "answer": [
+                    {
+                        "type": "polynomial",
+                        "coefficients": [
+                            1,
+                            1
+                        ]
+                    },
+                    1
+                ],
+                "feedback": "f(2)=−2. f(2+h)=−2+h+h². The difference quotient equals 1+h for h≠0, so the limit is 1.",
+                "hint": "Expand (2+h)², subtract f(2), then factor h."
+            },
+            "trig": {
+                "keys": [
+                    "first",
+                    "second"
+                ],
+                "answer": [
+                    2.3333333333333335,
+                    0
+                ],
+                "feedback": "The first is (7/3)·sin(7x)/(7x) → 7/3. For the second, multiply numerator and denominator by 1+cos(2x): sin²(2x)/(x(1+cos(2x))) = 2·[sin(2x)/(2x)]·sin(2x)/(1+cos(2x)) → 0.",
+                "hint": "Introduce u=7x in the first. For the second, use 1−cos²u=sin²u."
             }
         },
         "assessment": {
@@ -364,6 +531,60 @@
                 "feedback": "For h = −2 and k = 3, the condition is 3.5 ≤ 3 + A/4 ≤ 4.5, hence 2 ≤ A ≤ 6. Any value in this interval is valid.",
                 "hint": "Use the asymptotes to fix h and k, then solve the inequality for A.",
                 "limitModel": "asymptote"
+            },
+            "double-pole": {
+                "keys": [
+                    "left",
+                    "right",
+                    "both"
+                ],
+                "answer": [
+                    "-inf",
+                    "-inf",
+                    "-inf"
+                ],
+                "feedback": "The squared denominator is positive on both sides and tends to zero. The negative numerator makes both sides tend to −∞. There is no finite real limit; the two-sided infinite behaviour is −∞.",
+                "hint": "Squaring makes the denominator positive even for x < 2."
+            },
+            "concentration": {
+                "keys": [
+                    "limit",
+                    "threshold"
+                ],
+                "answer": [
+                    12,
+                    177
+                ],
+                "feedback": "The reciprocal term tends to zero, so C tends to 12. The error is 18/(t+3). Solve 18/(t+3)<0.1: t+3>180, hence t>177.",
+                "hint": "Use the absolute difference from the limiting concentration."
+            },
+            "radical-end": {
+                "keys": [
+                    "positive",
+                    "negative"
+                ],
+                "answer": [
+                    2,
+                    -2
+                ],
+                "feedback": "Extract |x| from the root: √(4x²+1)/x=(|x|/x)√(4+1/x²). The square root tends to 2. The prefactor is +1 for positive x and −1 for negative x.",
+                "hint": "Do not replace √(x²) by x unless x is positive."
+            },
+            "rational-analysis": {
+                "keys": [
+                    "hole",
+                    "vertical",
+                    "horizontal",
+                    "right"
+                ],
+                "answer": [
+                    1,
+                    4,
+                    3,
+                    "+inf"
+                ],
+                "feedback": "The original excludes −1 and 4. The reduced rule is (3x−2)/(x−4)=3+10/(x−4). At −1 the limit is 1; x=4 is vertical, y=3 horizontal, and the right-hand limit is +∞.",
+                "hint": "Cancel x+1 only away from the excluded input. Divide the remaining rational expression to expose its asymptotes."
             }
         },
         "assessment": {
@@ -504,6 +725,48 @@
                     "+inf"
                 ],
                 "feedback": "x = −3, y = −4; the denominator is positive and small on the right.",
+                "hint": null
+            },
+            "extension-analysis": {
+                "keys": [
+                    "hole",
+                    "vertical",
+                    "left",
+                    "horizontal"
+                ],
+                "answer": [
+                    2.3333333333333335,
+                    -1,
+                    "-inf",
+                    2
+                ],
+                "feedback": "For x≠2,−1 the quotient equals (2x+3)/(x+1)=2+1/(x+1). At 2 it approaches 7/3. At −1 the left limit is −∞ and the right +∞. At both infinities it tends to 2. The domain excludes both 2 and −1.",
+                "hint": null
+            },
+            "continuity-joins": {
+                "keys": [
+                    "a",
+                    "b",
+                    "middle"
+                ],
+                "answer": [
+                    2,
+                    3,
+                    7
+                ],
+                "feedback": "The left junction requires b=3. The right junction requires 4a+b=11, so a=2. Then f(2)=2·2+3=7.",
+                "hint": null
+            },
+            "transfer-quotient": {
+                "keys": [
+                    "coefficient",
+                    "limit"
+                ],
+                "answer": [
+                    -1,
+                    -0.0625
+                ],
+                "feedback": "f(3+h)−f(3)=1/(4+h)−1/4=−h/[4(4+h)]. Cancel h for h≠0. The quotient is −1/[4(4+h)] and its limit is −1/16.",
                 "hint": null
             }
         }

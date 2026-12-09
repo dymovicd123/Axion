@@ -8,12 +8,18 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SCENES = (
+LEGACY_SCENES = (
     ('limits_scene.py', 'LimitsApproach', 'limits-intro.mp4'),
     ('derivative_scene.py', 'DerivativeTangent', 'derivative-tangent.mp4'),
     ('integral_scene.py', 'IntegralRectangles', 'integral-sums.mp4'),
 )
 
+
+SCENES = tuple(('visual_scenes.py', scene, f'visual-{key}.mp4') for key, scene in (
+    ('square', 'CompletingSquare'), ('limits', 'LimitPointValue'),
+    ('derivative', 'SecantDerivative'), ('riemann', 'RiemannBounds'),
+    ('vectors', 'VectorVolume'), ('sphere', 'SphereVolume'),
+))
 
 def valid_video(file):
     if not file.exists() or file.stat().st_size < 10000:
@@ -25,9 +31,15 @@ def valid_video(file):
 
 def main():
     parser = argparse.ArgumentParser(description='Render Axion Manim lessons')
-    parser.add_argument('--intro', action='store_true', help='Render only the Limits lesson video')
+    parser.add_argument('--intro', action='store_true', help='Render the original archived Limits video')
+    parser.add_argument('--legacy', action='store_true', help='Render the three original archived videos')
+    parser.add_argument('--lesson', choices=('square', 'limits', 'derivative', 'riemann', 'vectors', 'sphere'), help='Render one new visual explanation')
     args = parser.parse_args()
-    scenes = SCENES[:1] if args.intro else SCENES
+    if args.lesson and (args.legacy or args.intro):
+        parser.error('--lesson cannot be combined with legacy options')
+    scenes = LEGACY_SCENES[:1] if args.intro else LEGACY_SCENES if args.legacy else SCENES
+    if args.lesson:
+        scenes = tuple(scene for scene in scenes if scene[2] == f'visual-{args.lesson}.mp4')
     if importlib.util.find_spec('manim') is None:
         print('Manim is not installed in this Python environment.')
         print('Install it using: python -m pip install manim')
@@ -42,7 +54,7 @@ def main():
         for filename, scene, output in scenes:
             command = [
                 sys.executable, '-m', 'manim',
-                '-ql', '--disable_caching',
+                '-qm', '--disable_caching',
                 '--media_dir', str(media),
                 '-o', Path(output).stem,
                 str(ROOT / 'manim' / filename), scene,

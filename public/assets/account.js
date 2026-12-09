@@ -95,7 +95,29 @@
             const profile = document.createElement('a'); profile.href = '/profile.html'; profile.textContent = user.displayName; profile.title = 'Your profile'; profile.className = 'account-name';
             const sync = document.createElement('button'); sync.type='button'; sync.id='account-sync'; sync.className='account-sync'; sync.onclick=()=>flush();
             const signOut = document.createElement('button'); signOut.type='button'; signOut.textContent='Sign out'; signOut.onclick=logout;
-            nav.append(profile,sync,signOut); header.append(nav); status();
+            const inbox = document.createElement('a');
+            inbox.href = '/exam-center.html?view=assignments'; inbox.className = 'account-inbox'; inbox.hidden = true;
+            let checking = false;
+            async function refreshInbox() {
+                if (document.hidden || checking) return;
+                checking = true;
+                try {
+                    const response = await fetch('/api/exams/assignments/unstarted');
+                    if (!response.ok) return;
+                    const { count } = await response.json();
+                    if (!Number.isInteger(count) || count < 0) return;
+                    inbox.hidden = count === 0;
+                    inbox.textContent = `Assignments · ${count}`;
+                    inbox.title = `${count} received assignment${count === 1 ? '' : 's'} not started`;
+                } catch (_) { /* Retain the previous count when offline. */ }
+                finally { checking = false; }
+            }
+            nav.append(profile,inbox,sync,signOut); header.append(nav); status();
+            refreshInbox();
+            window.addEventListener('focus', refreshInbox);
+            window.addEventListener('axion-assignments-changed', refreshInbox);
+            document.addEventListener('visibilitychange', refreshInbox);
+            setInterval(refreshInbox, 30000);
         }
         const name = document.getElementById('profile-name');
         if (name) {
@@ -107,7 +129,7 @@
                 section.hidden = false;
                 document.getElementById('import-old').onclick = async () => {
                     const result = document.getElementById('import-status');
-                    const keys = /^axion-(?:(?:(?:quadratic|limits)-(?:[1-5]|final)|(?:applied|revolution)-(?:[1-3]|final))-draft|workshop-(?:graph|algebra)-[a-z0-9-]+|notebook-[a-z0-9_-]+|project-[a-z0-9_-]+|stereo-(?:progress-v2|work-v2|generator-current|generator-recent))$/i;
+                    const keys = /^axion-(?:(?:(?:quadratic|limits)-(?:[1-5]|final)|(?:derivative|integral)-(?:[1-4]|final)|(?:applied|revolution)-(?:[1-3]|final)|(?:vectors|plane)-(?:[1-6]|final)|curved-(?:[1-5]|final))-draft|workshop-(?:graph|algebra)-[a-z0-9-]+|notebook-[a-z0-9_-]+|project-[a-z0-9_-]+|stereo-(?:progress-v2|work-v2|generator-current|generator-recent))$/i;
                     const drafts = {};
                     try {
                         for (let i=0; i<localStorage.length; i++) {

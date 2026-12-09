@@ -5,6 +5,8 @@
     const lessonId = document.body.dataset.lesson || 'quadratic-1';
     const draftKey = 'axion-' + lessonId + '-draft';
     const firstSections = {
+        mapping: ['Function values', 'functions'],
+        differences: ['First and second differences', 'definition'],
         classify: ['Recognising a quadratic', 'definition'],
         table: ['Values and symmetry', 'parabola'],
         features: ['Vertex form and intercepts', 'vertex-form'],
@@ -31,6 +33,7 @@
                 balance: ['Balancing a transformation', 'balance'],
                 leading: ['Leading coefficient', 'leading'],
                 rewrite: ['Expanding and checking', 'rewrite'],
+                repair: ['Repairing an incorrect vertex form', 'rewrite'],
                 minimum: ['Using vertex form', 'minimum']
             },
             assessment: {
@@ -118,22 +121,39 @@
         }
     ];
     const limitsLessons = window.LimitsLessons || [];
-    const appliedLessons = window.AppliedLessons || [];
-    const revolutionLessons = window.RevolutionLessons || [];
+    const appliedLessons = lessonId.startsWith('applied-') && page === 'lesson' ? (window.AppliedLessons || []) : [];
+    const vectorLessons = window.VectorLessons || [];
+    const revolutionLessons = lessonId.startsWith('revolution-') && page === 'lesson' ? (window.RevolutionLessons || []) : [];
+    const curvedLessons = window.CurvedLessons || [];
+    const planeLessons = window.PlaneLessons || [];
+    const derivativeLessons = window.DerivativeLessons || [];
+    const integralLessons = window.IntegralLessons || [];
     const groups = [
         { title: 'Quadratic functions and equations', items: quadraticLessons },
         { title: 'Limits and continuity', items: limitsLessons },
-        { title: 'Applied calculus', items: appliedLessons },
-        { title: 'Solids of revolution', items: revolutionLessons }
+        { title: 'Differential calculus', items: derivativeLessons },
+        { title: 'Integral calculus', items: integralLessons },
+        { title: 'Applied calculus (archived)', items: appliedLessons },
+        { title: 'Plane geometry', items: planeLessons },
+        { title: 'Vectors and coordinate geometry', items: vectorLessons },
+        { title: 'Solids of revolution (archived)', items: revolutionLessons },
+        { title: 'Geometry of curved solids', items: curvedLessons }
     ].filter(group => group.items.length);
-    const lessons = [...quadraticLessons, ...limitsLessons, ...appliedLessons, ...revolutionLessons];
+    const lessons = [...quadraticLessons, ...limitsLessons, ...derivativeLessons, ...integralLessons, ...appliedLessons, ...planeLessons, ...vectorLessons, ...revolutionLessons, ...curvedLessons];
     const current = lessons.find(item => item.id === lessonId) || lessons[0];
     const requestedMode = new URLSearchParams(location.search).get('mode');
-    const mode = ['practice', 'labs'].includes(requestedMode) && !lessonId.endsWith('-final') ? requestedMode : 'study';
+    const isLimits = lessonId.startsWith('limits-');
+    const isVector = lessonId.startsWith('vectors-');
+    const isCurved = lessonId.startsWith('curved-');
+    const isPlane = lessonId.startsWith('plane-');
+    const isAnalytical = isLimits || /^(derivative|integral)-/.test(lessonId);
+    const mode = ['practice', 'labs'].includes(requestedMode) && !lessonId.endsWith('-final') ? ((isAnalytical || (isVector && !['vectors-2','vectors-6'].includes(lessonId)) || (isCurved && !['curved-2','curved-3','curved-4'].includes(lessonId)) || (isPlane && !['plane-2','plane-5'].includes(lessonId))) && requestedMode === 'labs' ? 'practice' : requestedMode) : 'study';
     const labExercises = {
-        'quadratic-1': ['construct'], 'quadratic-5': ['trajectory'],
-        'limits-1': ['probe', 'precision'], 'limits-2': ['construct'], 'limits-4': ['design'],
+        'quadratic-1': ['construct'], 'quadratic-2': ['repair'], 'quadratic-3': ['discriminant'], 'quadratic-4': ['signs'], 'quadratic-5': ['trajectory'],
         'applied-1': ['box-design'], 'applied-2': ['ladder-investigation'], 'applied-3': ['motion-reconstruction'],
+        'vectors-2': ['route'], 'vectors-6': ['volume-design'],
+        'plane-2': ['circumcircle'], 'plane-5': ['construct'],
+        'curved-2': ['cone-net'], 'curved-3': ['sphere-cut'], 'curved-4': ['tank-build'],
         'revolution-1': ['reconstruct-solid'], 'revolution-2': ['design-spacer'], 'revolution-3': ['survey-volume']
     };
     const group = groups.find(g => g.items.some(l => l.id === lessonId));
@@ -153,6 +173,7 @@
             ['practice', 'Practice', ordinary.find(l => l.id === lessonId) || ordinary[0]],
             ['labs', 'Labs', labs.find(l => l.id === lessonId) || labs[0]]
         ]) {
+            if (!item) continue;
             const a = make('a', label);
             a.href = moduleUrl(item, kind);
             if (mode === kind)
@@ -203,6 +224,9 @@
             if (isLab === (mode === 'labs') || (mode === 'practice' && form.classList.contains('rotation-workshop')))
                 form.classList.add('module-visible');
         }
+        if (isAnalytical && mode === 'practice') {
+            $$('.limit-reasoning').forEach(el => el.classList.add('module-visible'));
+        }
         const end = make('div', undefined, 'module-end');
         const sequence = mode === 'practice' ? ordinary : labs;
         const index = sequence.findIndex(item => item.id === lessonId);
@@ -247,7 +271,7 @@
     function initHeader() {
         document.documentElement.dataset.theme = readTheme();
         const nav = page === 'progress' ? (reviewMode ? 'review' : 'progress') : 'courses';
-        const links = [['courses', 'index.html', 'Courses'], ['review', 'course-progress.html?view=review', 'Review'], ['progress', 'course-progress.html', 'Progress']];
+        const links = [['courses', 'index.html', 'Courses'], ['exams', 'exam-center.html', 'Exam center'], ['review', 'course-progress.html?view=review', 'Review'], ['progress', 'course-progress.html', 'Progress']];
         $('#course-header').className = 'site-header';
         $('#course-header').innerHTML = `<div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">A</span>Axion</a><nav class="main-nav" aria-label="Main navigation">${links.map(([key, url, label]) => `<a href="${url}"${nav === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav><button class="theme-toggle" id="course-theme" type="button"></button></div>`;
         const button = $('#course-theme');
@@ -676,48 +700,16 @@
     }
     function graphNumber(value) {
         const text = String(value).trim().replace(/−/g, '-').replace(',', '.');
-        if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))
-            return Number(text);
-        const parts = text.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
-        return parts && Number(parts[2]) !== 0 ? Number(parts[1]) / Number(parts[2]) : NaN;
+        if (!text) return NaN;
+        try { return window.WorkshopMath.value(text); }
+        catch { return NaN; }
     }
     function readable(n) {
         return String(Number(n.toPrecision(7))).replace('-', '−');
     }
     function bindGraph() {
         const graph = window.CourseGraph;
-        const compare = $('#comparison-graph');
-        const original = { a: 1, h: 0, k: 0, reference: true };
-        const captions = {
-            '1': 'The graph y = x² opens upwards. Its lowest point is (0, 0).',
-            '-1': 'Reflecting y = x² in the x-axis gives y = −x². Its vertex is now a maximum.',
-            '2': 'Doubling every y-value gives y = 2x². It is narrower than the original (dashed).',
-            '0.5': 'Halving every y-value gives y = ½x². It is wider than the original (dashed).'
-        };
-        function compareA(a) {
-            const model = { a, h: 0, k: 0 };
-            graph.render(compare, a === 1 ? [model] : [original, model]);
-            setText('#comparison-caption', captions[a]);
-        }
-        compareA(1);
-        for (const button of $$('#compare-buttons button'))
-            button.addEventListener('click', () => {
-                $$('#compare-buttons button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-                compareA(Number(button.dataset.a));
-            });
-        function translate(h, k) {
-            graph.render($('#translation-graph'), h || k ? [original, { a: 1, h, k }] : [{ a: 1, h, k }]);
-            setText('#translation-caption', h === 0 ? 'y = x²; vertex (0, 0).' : k === 0 ? 'y = (x − 2)²; vertex (2, 0). The original is dashed.' : 'y = (x − 2)² − 3; vertex (2, −3). The original is dashed.');
-        }
-        translate(0, 0);
-        for (const button of $$('#translation-buttons button'))
-            button.addEventListener(
-                'click',
-                () => {
-                    $$('#translation-buttons button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-                    translate(Number(button.dataset.h), Number(button.dataset.k));
-                });
-        graph.render($('#example-graph'), [{ a: 2, h: 2, k: -5 }], [{ x: 0, y: 3 }, { x: 4, y: 3 }]);
+        graph.render($('#example-graph'), [{ a: 2, h: 2, k: -5 }], [{ x: 0, y: 3, label: 'Y-intercept (0, 3)' }, { x: 4, y: 3 }, { x: 2, y: -5, label: 'Vertex (2, −5)' }]);
         const form = $('[data-exercise="construct"]');
         const area = $('#construction-graph');
         let choosing = 'vertex';
@@ -738,11 +730,21 @@
             const hTerm = !model.h ? 'x' : model.h > 0 ? `(x − ${readable(model.h)})` : `(x + ${readable(-model.h)})`;
             const aTerm = model.a === 1 ? '' : model.a === -1 ? '−' : readable(model.a);
             setText('#construction-equation', valid ? `f(x) = ${aTerm}${hTerm}²${model.k > 0 ? ' + ' + readable(model.k) : model.k < 0 ? ' − ' + readable(-model.k) : ''}` : 'f(x) = a(x − h)² + k');
-            setText('#construct-mode', choosing === 'point' ? 'Select a second point' : valid ? 'Drawing ready. Edit coefficients or start a new drawing.' : 'Select the vertex');
+            setText('#construct-mode', choosing === 'point' ? 'Click the other point on the graph' : choosing === 'done' ? (valid ? 'Model ready. Choose Place vertex or Place other point to edit.' : 'Enter a finite, nonzero leading coefficient.') : 'Click the vertex on the graph');
+            if (second && valid) {
+                const dx = second.x - model.h, dy = second.y - model.k;
+                setText('#construction-reason', `For your selected points, a = (q − k)/(p − h)² = (${readable(second.y)} − (${readable(model.k)}))/(${readable(second.x)} − (${readable(model.h)}))² = ${readable(dy)}/${readable(dx * dx)} = ${readable(model.a)}. This explains how the curve was reconstructed.`);
+            } else if (valid) {
+                setText('#construction-reason', `Your coefficients define a parabola with vertex (${readable(model.h)}, ${readable(model.k)}). Its ${model.a > 0 ? 'minimum' : 'maximum'} is ${readable(model.k)}. Substitute the required second point to test your model.`);
+            } else {
+                setText('#construction-reason', 'Place a vertex and a point away from its axis to see how the coefficient is determined.');
+            }
+            $('#edit-vertex').setAttribute('aria-pressed', String(choosing === 'vertex'));
+            $('#edit-point').setAttribute('aria-pressed', String(choosing === 'point'));
+            $('#edit-point').disabled = !hasVertex;
         }
         function choosePoint(x, y) {
-            if (choosing === 'vertex' && Object.values(getModel()).every(Number.isFinite))
-                return;
+            if (choosing === 'done') return;
             if (choosing === 'vertex') {
                 field('h').value = x;
                 field('k').value = y;
@@ -759,7 +761,7 @@
                 const a = (y - model.k) / (x - model.h) ** 2;
                 field('a').value = a;
                 second = { x, y };
-                choosing = 'vertex';
+                choosing = 'done';
             }
             $$('input', form).forEach(input => input.removeAttribute('aria-invalid'));
             draft['practice:construct'] = values(form);
@@ -769,9 +771,11 @@
         }
         form.addEventListener('input', () => {
             second = null;
-            choosing = 'vertex';
+            choosing = Object.values(getModel()).every(Number.isFinite) ? 'done' : 'vertex';
             draw();
         });
+        $('#edit-vertex').addEventListener('click', () => { choosing = 'vertex'; draw(); });
+        $('#edit-point').addEventListener('click', () => { choosing = 'point'; draw(); });
         $('#clear-construction').addEventListener(
             'click',
             () => {
@@ -785,6 +789,7 @@
                 message($('.feedback', form), '');
                 draw();
             });
+        if (Object.values(getModel()).every(Number.isFinite)) choosing = 'done';
         draw();
     }
     function bindOutline() {
@@ -881,21 +886,53 @@
             review.append(make('p', attempted ? 'No unresolved mistakes in your latest results.' : 'Attempt the lesson exercises to see review suggestions here.'));
     }
     initHeader();
+    if (document.body.dataset.inquiry === 'rates') {
+        if (requestedMode === 'practice') {
+            location.replace('derivative-2-practice.html?mode=practice' + location.hash);
+            return;
+        }
+        window.RatesLesson.mount(api);
+        return;
+    }
+    if (document.body.dataset.inquiry === 'motion') {
+        if (requestedMode === 'practice') {
+            location.replace('derivative-1-practice.html?mode=practice' + location.hash);
+            return;
+        }
+        window.MotionLesson.mount(api);
+        return;
+    }
     if (page === 'lesson' && window.matchMedia('(max-width: 700px)').matches)
         $('.course-outline').open = false;
     if (page === 'lesson') {
         initModules();
         bindPractice();
         bindAssessment();
-        if (lessonId === 'quadratic-1')
+        if (lessonId === 'quadratic-1') {
             bindGraph();
+            window.QuadraticFoundations?.bind();
+        }
         else {
             window.CourseAlgebraUI?.bind();
+            if (lessonId === 'quadratic-2') {
+                window.QuadraticFoundations?.bind();
+                window.CompletingSquare?.bind();
+            }
             window.CourseApplicationsUI?.bind();
-            window.LimitsUI?.bind();
+            window.LimitsStudy?.bind();
+            if (isAnalytical || isVector || isCurved || isPlane) window.QuadraticFoundations?.bind();
+            if (isCurved) window.CurvedUI?.bind();
+            if (isPlane) window.PlaneUI?.bind();
+            if (isVector) window.VectorUI?.bind();
+            if (/^(derivative|integral)-/.test(lessonId)) window.DerivativeStudy?.bind();
+            window.CalculusUI?.bind();
+            if (['quadratic-3','quadratic-4','quadratic-5','quadratic-final'].includes(lessonId)) {
+                window.QuadraticFoundations?.bind();
+                window.QuadraticCourseTools?.bind();
+            }
         }
         bindIntervalEditors();
-        window.MathField?.bind();
+        if (!['quadratic-1', 'quadratic-2'].includes(lessonId)) window.MathField?.bind();
         document.addEventListener('notebook-status', event => applyStatus(event.detail));
         window.CourseNotebookUI?.bind();
         bindOutline();

@@ -17,9 +17,9 @@
                 find('area-label').textContent = shown ? 'x² + 6x + 9' : 'x² + 6x';
                 find('area-result').textContent = shown ? '= (x + 3)²' : '';
             });
-            draw('square-compare', [{ a: 2, h: 1, k: 9, reference: true }, { a: 2, h: 1, k: 7 }], [], { xmin: -3, xmax: 5, ymin: -2, ymax: 16 });
-            draw('square-level', [{ a: 1, h: 3, k: -4 }], [{ x: 0, y: 5 }, { x: 6, y: 5 }], { xmin: -1, xmax: 7, ymin: -6, ymax: 10 });
         }
+        draw('square-compare', [{ a: 2, h: 1, k: 9, reference: true }, { a: 2, h: 1, k: 7 }], [], { xmin: -3, xmax: 5, ymin: -2, ymax: 16 });
+        draw('square-level', [{ a: 1, h: 3, k: -4 }], [{ x: 0, y: 5 }, { x: 6, y: 5 }], { xmin: -1, xmax: 7, ymin: -6, ymax: 10 });
         draw('roots-example', [{ a: 1, h: -1, k: -9 }], [{ x: -4, y: 0 }, { x: 2, y: 0 }], { xmin: -5, xmax: 5, ymin: -12, ymax: 8 });
         const buttons = find('discriminant-buttons');
         if (buttons) {

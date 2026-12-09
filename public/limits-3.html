@@ -3,19 +3,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><title>Calculating limits | Axion</title>
 <link href="assets/course.css" rel="stylesheet"/>
 <link href="assets/math-field.css" rel="stylesheet"/>
 <link href="assets/course-limits.css" rel="stylesheet"/>
 <script defer="" src="assets/course-limits-meta.js"></script>
-<script defer="" src="assets/course-limits-ui.js"></script>
+<script defer="" src="assets/limits-study.js"></script>
 <script defer="" src="assets/expression.js"></script>
 <script defer="" src="assets/math-field.js"></script>
 <script defer="" src="assets/course-notebook-ui.js"></script>
-<script defer="" src="assets/course.js"></script></head>
-<body data-lesson="limits-3" data-page="lesson">
+<script defer="" src="assets/workshop-math.js"></script><script defer="" src="assets/notebook-notation.js"></script><script defer="" src="assets/quadratic-foundations.js"></script><script defer="" src="assets/course.js"></script><link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/><link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="limits-3" data-page="lesson" class="axion-interface">
 <header id="course-header"></header>
-<div class="lesson-shell">
+<div class="lesson-shell ax-learning-shell">
 <aside class="course-sidebar">
 <a class="back-link" href="index.html">← All courses</a>
 <details class="course-outline" open="">
@@ -26,18 +47,13 @@
 <a href="limits-2.html">2. One-sided limits and continuity</a></li>
 <li class="current">
 <a href="#top">3. Calculating limits</a>
-<nav aria-label="Lesson sections" class="lesson-outline">
-<a href="#laws">Substitution and limit laws</a>
-<a href="#factor">The indeterminate form 0/0</a>
-<a href="#rationalize">Rationalising a square root</a>
-<a href="#method">Choose the method before calculating</a>
-<a href="#assessment">Assessment</a></nav></li>
+<nav aria-label="Lesson sections" class="lesson-outline"><a href="#laws">Limit laws and when substitution works</a><a href="#factor">Indeterminate forms and rational cancellation</a><a href="#rationalize">Radicals and complex fractions</a><a href="#method">Limits without direct algebraic simplification</a><a href="#assessment">Assessment</a></nav></li>
 <li>
 <a href="limits-4.html">4. Infinity and asymptotes</a></li>
 <li>
 <a href="limits-final.html">Final assessment</a></li></ol></details>
 <div class="sidebar-progress"><span id="sidebar-status">Loading progress…</span>
-<progress id="lesson-progress" max="5" value="0"></progress>
+<progress id="lesson-progress" max="9" value="0"></progress>
 <small id="sidebar-assessment">Assessment not completed</small></div></aside>
 <main class="lesson-main" id="top">
 <div class="lesson-header">
@@ -45,106 +61,102 @@
 <a href="index.html">Mathematics</a> / Limits and continuity</div>
 <p class="eyebrow">Lesson 3 of 4</p>
 <h1>Calculating limits</h1>
-<p class="lead">Choose a valid algebraic method, simplify expressions without changing the nearby function, and distinguish an indeterminate form from a limit.</p>
+<p class="lead">Choose and justify an algebraic method, from limit laws to factorisation, rationalisation and the squeeze theorem.</p>
 <p class="connection-status" id="connection-status" role="status"></p></div>
-<section class="lesson-section" id="laws">
-<h2>1. Substitution and limit laws</h2>
-<p>If f and g approach finite limits A and B, their sum approaches A + B and their product approaches AB. A quotient approaches A/B provided B ≠ 0. Polynomials are continuous everywhere, so evaluating a polynomial limit usually means direct substitution. Rational functions are continuous wherever their denominator is nonzero.</p>
-<div class="worked">
-<h3>Worked example</h3>
-<div class="equation">lim<sub>x→2</sub> (x² + 3)/(x + 1) = (4 + 3)/3 = 7/3</div>
-<p>The denominator tends to 3, so the quotient law applies. There is no reason to factor or rationalise.</p></div>
-<h3>Which operation is allowed?</h3><div class="math-table-scroll"><table class="lesson-table"><thead><tr><th>Expression</th><th>Limit if f → A and g → B</th></tr></thead><tbody><tr><td>f + g</td><td>A + B</td></tr><tr><td>f − g</td><td>A − B</td></tr><tr><td>fg</td><td>AB</td></tr><tr><td>f/g</td><td>A/B, only if B ≠ 0</td></tr></tbody></table></div><p>Start by substituting the target into the numerator and denominator separately. For example, in (x² − 4)/(x + 3) as x → 1, the numerator approaches −3 and the denominator approaches 4. Since 4 is not zero, the limit is −3/4. We did not need to change the expression.</p><form class="exercise" data-exercise="substitute">
+<div class="definition limit-entry"><h3>Before you start</h3><p>You should be comfortable with one-sided limits, fractions and factoring. First decide whether substitution is valid. When it is not, transform the expression without changing its nearby behaviour.</p><p><strong>Study:</strong> read the explanations and try the examples. <strong>Practice:</strong> solve the problems with your notebook; use the graphs only when they clarify the mathematics.</p></div><section class="lesson-section" id="laws"><h2>1. Limit laws and when substitution works</h2><p>A limit is determined by behaviour near a target. To calculate it efficiently, use the properties of limits rather than repeated sampling. If lim f(x)=L and lim g(x)=M as x → a, the following rules apply when both limits are finite.</p><div class="limit-table-wrap"><table class="lesson-table"><thead><tr><th>Operation</th><th>Result</th><th>Condition</th></tr></thead><tbody><tr><td>Sum or difference: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo>±</mo><mi>g</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>±</mo><mi>M</mi></mrow></math></td><td>Both limits exist</td></tr><tr><td>cf</td><td>cL</td><td>c constant</td></tr><tr><td>fg</td><td>LM</td><td>Both limits exist</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>f</mi></mrow><mrow><mi>g</mi></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>L</mi></mrow><mrow><mi>M</mi></mrow></mfrac></math></td><td>M ≠ 0</td></tr><tr><td>fⁿ</td><td>Lⁿ</td><td>Positive integer n</td></tr><tr><td>√f</td><td>√L</td><td>Real-domain approach; L ≥ 0</td></tr></tbody></table></div><p>These rules justify direct substitution for polynomials, rational functions with a nonzero denominator at the target, and continuous compositions within their domains.</p><div class="worked limit-worked"><h3>Worked example — use a quotient law</h3><div class="equation limit-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder></math><span data-notation="(3x^2-2)/(x+4)"></span></div><div class="equation" data-notation="(3*2^2-2)/(2+4)=10/6"></div><p>The denominator tends to 6, not zero, so the quotient law applies. The result is <span class="limit-inline-math" data-notation="5/3"></span>.</p></div><form class="exercise limit-problem" data-exercise="substitute" id="problem-substitute">
 <div class="exercise-head">
 <h3>1. Use direct substitution</h3><span class="exercise-state"></span></div>
-<p>Compute lim x→−1 of (2x² − x + 3)/(x + 3).</p><div class="task-instructions"><strong>How to answer: </strong>Enter the resulting number or fraction only.</div>
+<p>Evaluate using the quotient law if its condition is satisfied.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>−1</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(2x^2-x+3)/(x+3)"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
-<button class="primary" type="submit">Check answer</button>
+<details class="optional-solution"><summary>Need a hint?</summary><p>First evaluate the denominator.</p></details><button class="primary" type="submit">Check answer</button>
 <p class="feedback" role="status"></p>
-</form></section>
-<section class="lesson-section" id="factor">
-<h2>2. The indeterminate form 0/0</h2>
-<p>Substitution sometimes produces 0/0. This is not a number and does not specify the limit. For example, x/x tends to 1 at zero while x²/x tends to 0; both initially give 0/0. Simplify the expression for nearby nonzero denominators, then evaluate the resulting limit.</p>
-<div class="worked">
-<h3>Worked example</h3>
-<div class="equation">(x² − 5x + 6)/(x − 2) = (x − 2)(x − 3)/(x − 2) = x − 3, x ≠ 2</div>
-<p>The limit at 2 is −1. The condition x ≠ 2 is essential: the original expression is undefined there.</p></div>
-<h3>Why we can cancel here</h3><p>If substitution gives 0/0, first ask whether numerator and denominator share a factor. In a quadratic x² + bx + c, find two numbers whose sum is b and whose product is c. In x² − 5x + 6 these are −2 and −3.</p><div class="equation">(x − 2)(x − 3)/(x − 2) = x − 3   (x ≠ 2)</div><p>We are allowed to cancel x − 2 for nearby x because those inputs are not 2. Taking the limit of x − 3 then gives −1. The original function has a hole at 2, so its value at 2 remains undefined.</p><p>Do not cancel terms in a sum: (x + 2)/x does not simplify to 2. Only a common multiplicative factor can be cancelled. The form 0/0 alone does not tell us that the limit exists.</p><form class="exercise" data-exercise="steps">
+</form>
+
+<form class="exercise limit-problem" data-exercise="reverse-law" id="problem-reverse-law"><div class="exercise-head"><h3>Recover an unknown limit</h3><span class="exercise-state"></span></div><p class="limit-task-level">Apply</p><p>Suppose lim (2f(x) − 3) = 9 as x → 1. Also lim g(x) = −2. Find lim f(x) and lim (f(x)g(x) + 1).</p><div class="fields"><label>Limit of f<input autocomplete="off" maxlength="140" name="f" required="" spellcheck="false"/></label><label>Limit of fg + 1<input autocomplete="off" maxlength="140" name="combined" required="" spellcheck="false"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Isolate f algebraically before applying the laws.</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
+
+</section>
+
+<section class="lesson-section" id="factor"><h2>2. Indeterminate forms and rational cancellation</h2><p>Substitution may give <span class="limit-inline-math" data-notation="0/0"></span>. This is not a number and not a conclusion about the limit. For example <span class="limit-inline-math" data-notation="x/x"></span> → 1, <span class="limit-inline-math" data-notation="x^2/x"></span> → 0, while <span class="limit-inline-math" data-notation="x/x^2=1/x"></span> has no finite limit at zero. The form alone tells us nothing about the outcome.</p><p>For a polynomial numerator and denominator that both vanish, look for a common factor (x − a). Cancel only where the factor is nonzero. Limits depend on the punctured neighbourhood, so this can preserve the limit without restoring the function at a.</p><div class="worked limit-worked"><h3>Worked example — use a factor that vanishes</h3><div class="equation limit-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder></math><span data-notation="(x^2+2x-15)/(x-3)"></span></div><div class="equation" data-notation="(x^2+2x-15)/(x-3)=((x-3)(x+5))/(x-3)"></div><div class="equation" data-notation="x+5"></div><p>For x ≠ 3 the expressions agree. Thus the limit is 3+5=8, but the original function has no value at 3. The conclusion follows from equality throughout a punctured neighbourhood, not from a plot that looks identical.</p></div><div class="worked limit-worked limit-method"><h3>Choose a method from the structure</h3><div class="limit-table-wrap"><table class="lesson-table"><thead><tr><th>After substitution</th><th>Next step</th></tr></thead><tbody><tr><td>Finite numerator, nonzero denominator</td><td>Use the quotient law.</td></tr><tr><td><span class="limit-inline-math" data-notation="0/0"></span> with polynomials</td><td>Factor, then cancel a common nonzero factor near the target.</td></tr><tr><td><span class="limit-inline-math" data-notation="0/0"></span> with a radical difference</td><td>Multiply by the conjugate.</td></tr><tr><td>Nested fractions</td><td>Use a common denominator first.</td></tr><tr><td>Bounded oscillation × a vanishing factor</td><td>Use the squeeze theorem.</td></tr></tbody></table></div><p>These are strategies, not automatic rules. Always check the domain and the hypotheses of the limit law after simplifying.</p></div><form class="exercise limit-problem" data-exercise="steps" id="problem-steps">
 <div class="exercise-head">
-<h3>2. Factor, cancel, evaluate</h3><span class="exercise-state"></span></div>
-<p>Complete each algebraic step for lim x→4 of (x² − 7x + 12)/(x − 4). Type expressions using x, ^ and parentheses.</p><div class="task-instructions"><strong>How to answer: </strong>Write the numerator as a product in step 1; do not include the denominator. In step 2 enter the simplified expression in x. In step 3 enter the numerical limit. Check step tests that line only; Submit solution checks the complete answer.</div>
+<h3>Factor, cancel and evaluate</h3><span class="exercise-state"></span></div>
+<p>Factor the numerator, cancel with the restriction x ≠ 4, then enter the three requested results.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>4</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(x^2-7x+12)/(x-4)"></span></div>
 <div class="fields">
 <label>1. Factor the numerator<input autocomplete="off" maxlength="60" name="factor" placeholder="Expression in x" required="" spellcheck="false"/></label>
 <label>2. Expression after cancellation<input autocomplete="off" maxlength="60" name="simplify" placeholder="Expression in x" required="" spellcheck="false"/></label>
 <label>3. Limit<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
-<div class="limit-activity" data-activity="steps"></div>
-<button class="primary" type="submit">Submit solution</button>
+<details class="optional-solution"><summary>Need a hint?</summary><p>Find two numbers whose sum is −7 and product is 12.</p></details><button class="primary" type="submit">Submit solution</button>
 <p class="feedback" role="status"></p>
-</form></section>
-<section class="lesson-section" id="rationalize">
-<h2>3. Rationalising a square root</h2>
-<p>When a difference of square roots tends to zero, multiplying by its conjugate can remove the troublesome difference. The identity (u − v)(u + v) = u² − v² makes this work. Multiplying both numerator and denominator by the same nonzero expression preserves the quotient.</p>
-<div class="worked">
-<h3>Worked example</h3>
-<div class="equation">(√(x + 9) − 3)/x = (x + 9 − 9)/(x(√(x + 9) + 3))</div>
-<div class="equation">= 1/(√(x + 9) + 3), x ≠ 0</div>
-<p>The limit at zero is 1/6. The conjugate tends to 6 and is nonzero near zero.</p></div>
-<h3>What is a conjugate?</h3><p>For a difference u − v, its conjugate is u + v. Their product is u² − v², because the middle terms cancel. For example, (√(x + 1) − 1)(√(x + 1) + 1) = x.</p><p>In the worked example above, direct substitution makes both the numerator and denominator zero. Multiplying by the conjugate divided by itself changes neither the quotient nor its nearby values. The numerator becomes x, which cancels with the denominator's x for x ≠ 0. Now the denominator approaches 3 + 3 = 6, so substitution is safe and gives 1/6.</p><p>Notice that a conjugate is an expression, not a numerical answer until an input is chosen. The next exercise asks for its value at the target as well as the final limit.</p><form class="exercise" data-exercise="radical">
+</form>
+
+<form class="exercise limit-problem" data-exercise="cubic-factor" id="problem-cubic-factor"><div class="exercise-head"><h3>A higher-degree numerator</h3><span class="exercise-state"></span></div><p class="limit-task-level">Apply</p><p>Calculate the limit <span class="limit-inline-math" data-notation="(x^3-8)/(x-2)"></span> at x = 2. Use the difference-of-cubes identity and give the simplified polynomial valid for x ≠ 2.</p><p class="limit-reason-prompt">Show the factorisation and explicitly state why cancelling is allowed. Record your reasoning in the notebook. The final answers are checked automatically.</p><div class="fields"><label>Simplified polynomial<input autocomplete="off" maxlength="140" name="simplified" required="" spellcheck="false"/></label><label>Limit<input autocomplete="off" maxlength="140" name="limit" required="" spellcheck="false"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Use u³−v³=(u−v)(u²+uv+v²).</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
+
+</section>
+
+<section class="lesson-section" id="rationalize"><h2>3. Radicals and complex fractions</h2><p>A radical difference often hides a factor. The identity (u−v)(u+v)=u²−v² allows us to replace the difference of square roots with an expression in which a vanishing factor becomes visible.</p><div class="worked limit-worked"><h3>Worked example — multiply by the conjugate</h3><div class="equation limit-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span data-notation="(sqrt(x+9)-3)/x"></span></div><div class="equation" data-notation="((sqrt(x+9)-3)(sqrt(x+9)+3))/(x(sqrt(x+9)+3))"></div><div class="equation" data-notation="((x+9)-9)/(x(sqrt(x+9)+3))"></div><div class="equation" data-notation="1/(sqrt(x+9)+3)"></div><p>The multiplier is 1 wherever the conjugate is nonzero. For x close to 0 it is positive. Cancel x only for x ≠ 0; the final denominator tends to 6, so the limit is <span class="limit-inline-math" data-notation="1/6"></span>.</p></div><form class="exercise limit-problem" data-exercise="radical" id="problem-radical">
 <div class="exercise-head">
 <h3>3. Use a conjugate</h3><span class="exercise-state"></span></div>
-<p>Compute lim x→0 of (√(x + 16) − 4)/x. Give the conjugate evaluated at 0 and the limit.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the numerical value of the conjugate at x = 0 in the first field and the final limit in the second. Do not type the conjugate expression itself.</div>
+<p>Rationalise the numerator. Give the conjugate evaluated at zero and the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(sqrt(x+16)-4)/x"></span></div>
 <div class="fields">
 <label>Conjugate at 0<input autocomplete="off" maxlength="60" name="conjugate" required="" spellcheck="false"/></label>
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
-<button class="primary" type="submit">Check answer</button>
+<details class="optional-solution"><summary>Need a hint?</summary><p>Multiply by the corresponding sum of the square roots.</p></details><button class="primary" type="submit">Check answer</button>
 <p class="feedback" role="status"></p>
-</form></section>
-<section class="lesson-section" id="method">
-<h2>4. Choose the method before calculating</h2>
-<p>Start with substitution. If the denominator is nonzero, use the quotient law. For 0/0, look for a common factor, a conjugate, or a common denominator. If only the denominator tends to zero, cancellation is not automatically possible; the function may grow without bound, a topic in the next lesson.</p>
-<div class="worked">
-<h3>Worked example</h3>
-<div class="equation">(1/(x + 1) − 1)/x = (1 − (x + 1))/(x(x + 1)) = −1/(x + 1)</div>
-<p>This limit at zero equals −1. Here a common denominator is more useful than factoring a quadratic.</p></div>
-<h3>Fractions within a fraction</h3><p>When two fractions are subtracted, use a common denominator before attempting cancellation. For example, 1/(x + 1) − 1 = [1 − (x + 1)]/(x + 1) = −x/(x + 1). Dividing this by x gives −1/(x + 1), provided x ≠ 0 and x ≠ −1. Substitution at zero now gives −1.</p><div class="definition"><h3>Choosing a method</h3><ul><li>Nonzero denominator after substitution: substitute directly.</li><li>0/0 with polynomial factors: factor and cancel.</li><li>0/0 with a difference of square roots: try the conjugate.</li><li>0/0 with a difference of fractions: combine the fractions first.</li><li>Nonzero numerator over a denominator approaching zero: examine signs on both sides instead of cancelling.</li></ul></div><form class="exercise" data-exercise="method">
+</form>
+
+<div class="worked limit-worked"><h3>Worked example — combine fractions first</h3><div class="equation limit-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span data-notation="(1/(x+4)-1/4)/x"></span></div><div class="equation" data-notation="((4-(x+4))/(4(x+4)))/x"></div><div class="equation" data-notation="-1/(4(x+4))"></div><p>After combining the numerator fractions, cancel x (for x ≠ 0). The limit is <span class="limit-inline-math" data-notation="-1/16"></span>. This type of difference quotient will reappear in Differential Calculus.</p></div><form class="exercise limit-problem" data-exercise="method" id="problem-method">
 <div class="exercise-head">
 <h3>4. Simplify a complex fraction</h3><span class="exercise-state"></span></div>
-<p>Compute lim x→0 of (1/(x + 2) − 1/2)/x.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the numerical limit only, preferably as an exact fraction.</div>
+<p>Combine the fractions before cancelling.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(1/(x+2)-1/2)/x"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
-<button class="primary" type="submit">Check answer</button>
+<details class="optional-solution"><summary>Need a hint?</summary><p>Combine the two fractions over a common denominator.</p></details><button class="primary" type="submit">Check answer</button>
 <p class="feedback" role="status"></p>
-</form></section>
-<div class="recap limits-recap"><h3>Before the assessment</h3><p>Substitution works for continuous functions. For 0/0, simplify using valid algebra for nearby inputs; keep track of excluded points.</p></div><section class="lesson-section" id="assessment">
+</form>
+
+<form class="exercise limit-problem" data-exercise="difference-quotient" id="problem-difference-quotient"><div class="exercise-head"><h3>Prepare for the derivative</h3><span class="exercise-state"></span></div><p class="limit-task-level">Connect to Calculus</p><p>Let <span class="limit-inline-math" data-notation="f(x)=x^2-3x"></span>. Simplify the difference quotient <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>f</mi><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math> for h ≠ 0, then find its limit as h approaches zero. In the answer field, write the resulting expression using x in place of h.</p><div class="fields"><label>Simplified rule (use x for h)<input autocomplete="off" maxlength="140" name="simplified" required="" spellcheck="false"/></label><label>Limit<input autocomplete="off" maxlength="140" name="limit" required="" spellcheck="false"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Expand (2+h)², subtract f(2), then factor h.</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
+
+</section>
+
+<section class="lesson-section" id="method"><h2>4. Limits without direct algebraic simplification</h2><p>Not every expression can be reduced by factoring. If a function is trapped between two functions approaching the same value, its limit is forced. This method is particularly useful with bounded oscillations.</p><div class="definition"><h3>Squeeze theorem</h3><p>If g(x) ≤ f(x) ≤ h(x) for all x sufficiently close to a (except possibly at a), and both g and h approach L, then f approaches L as well.</p></div><div class="worked limit-worked"><h3>Worked example — a bounded oscillation</h3><p>Consider <span class="limit-inline-math" data-notation="x^2*cos(1/x)"></span> at zero. The cosine may oscillate infinitely often, but −1 ≤ <span class="limit-inline-math" data-notation="cos(1/x)"></span> ≤ 1.</p><div class="equation">−x² ≤ <span class="limit-inline-math" data-notation="x^2*cos(1/x)"></span> ≤ x²</div><p>Multiplication by x² cannot reverse the inequalities because x² ≥ 0. Both outer expressions tend to 0. The squeeze theorem gives the limit 0, even though <span class="limit-inline-math" data-notation="cos(1/x)"></span> alone has no limit at zero.</p></div><div class="worked limit-worked"><h3>Worked example — a standard trigonometric limit</h3><p>Angles are measured in radians. The standard limit of <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>sin</mi><mi>u</mi></mrow><mrow><mi>u</mi></mrow></mfrac></math> as u → 0 is 1 (a geometric proof follows by squeezing it between cos u and 1 for small positive u, and using its even symmetry).</p><div class="equation limit-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span data-notation="sin(5x)/(2x)"></span></div><div class="equation" data-notation="sin(5x)/(2x)=(5/2)*(sin(5x)/(5x))"></div><p>Let u=5x. As x approaches zero, so does u. The limit is (<span class="limit-inline-math" data-notation="5/2"></span>)·1=<span class="limit-inline-math" data-notation="5/2"></span>.</p><p>Another identity is 1−cos u = <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mi>u</mi></mrow></mfrac></math> near zero, which converts some cosine limits into the standard sine limit.</p></div><div class="worked limit-worked limit-method"><h3>Why the standard sine limit is 1</h3><p>For a positive angle u smaller than a right angle in a unit circle, compare the areas of an inscribed triangle, the sector, and a triangle outside the circle.</p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>sin</mi><mi>u</mi><mo>&lt;</mo><mi>u</mi><mo>&lt;</mo><mi>tan</mi><mi>u</mi></mrow></math><p>All quantities are positive. Dividing and taking reciprocals gives</p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>cos</mi><mi>u</mi><mo>&lt;</mo><mfrac><mrow><mi>sin</mi><mi>u</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mo>&lt;</mo><mn>1</mn></mrow></math><p>As u tends to zero from above, cosine and 1 both tend to 1. Squeezing proves the right-hand limit. The ratio is an even function, so the left-hand limit is also 1. This argument uses radians: the area of the sector is <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></div><form class="exercise limit-problem" data-exercise="trig" id="problem-trig"><div class="exercise-head"><h3>Use a standard trigonometric limit</h3><span class="exercise-state"></span></div><p class="limit-task-level">Apply</p><p>Find the limit <span class="limit-inline-math" data-notation="sin(7x)/(3x)"></span> as x → 0, in radians. Then find the limit of <span class="limit-inline-math" data-notation="(1-cos(2x))/x"></span> as x → 0.</p><div class="fields"><label>First limit<input autocomplete="off" maxlength="140" name="first" required="" spellcheck="false"/></label><label>Second limit<input autocomplete="off" maxlength="140" name="second" required="" spellcheck="false"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Introduce u=7x in the first. For the second, use 1−cos²u=sin²u.</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
+
+<div class="limit-reasoning"><h3>Justify a squeezed limit</h3><p>Prove that <span class="limit-inline-math" data-notation="x*sin(1/x)"></span> approaches zero as x approaches zero. Explain why multiplying by x directly would be problematic for negative x.</p><p class="small">Write an argument in your notebook. The explanation is self-assessed, not scored by the server.</p><details><summary>Compare your reasoning</summary><p>Use <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>)</mo><mo>|</mo><mo>≤</mo><mn>1</mn></mrow></math>, hence <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>)</mo><mo>|</mo><mo>≤</mo><mo>|</mo><mi>x</mi><mo>|</mo></mrow></math>. Equivalently, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>)</mo><mo>≤</mo><mo>|</mo><mi>x</mi><mo>|</mo></mrow></math>. Both bounds tend to zero, so the limit is zero. Using x as a multiplier without accounting for its sign can reverse inequalities.</p></details></div></section>
+
+<p class="limit-reading-source small">Further reading: <a href="https://www.pearson.com/en-us/subject-catalog/p/thomas-calculus/P200000007103" rel="noopener" target="_blank">Thomas’ Calculus, Chapter 2</a> · <a href="https://openstax.org/books/calculus-volume-1/pages/2-introduction" rel="noopener" target="_blank">OpenStax Calculus, Chapter 2</a>. Axion examples and exercises are original.</p><div class="recap limits-recap"><h3>Before the assessment</h3><p>Test substitution, then select a valid transformation or theorem. Record any excluded input when simplifying.</p></div><section class="lesson-section" id="assessment">
 <div class="assessment-heading">
 <h2>Lesson assessment</h2>
-<p>Work independently. Enter numbers or exact fractions such as 1/3 unless the question asks for a selection. Fill in every answer, then select Submit assessment. You can revise and submit again after seeing feedback.</p></div>
+<p>Solve these new problems without the worked examples. Use the notebook for your reasoning and enter the requested final results. Submit the assessment, then review any marked errors.</p></div>
 <form id="assessment-form">
 <fieldset data-assessment="polynomial"><legend>Problem 1</legend>
-<p>Find lim x→3 of (x³ − 2x + 1).</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder></math><span class="limit-inline-math" data-notation="x^3-2x+1"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="factor"><legend>Problem 2</legend>
-<p>Find lim x→−2 of (x² − 4)/(x + 2).</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>−2</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(x^2-4)/(x+2)"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="root"><legend>Problem 3</legend>
-<p>Find lim x→0 of (√(x + 25) − 5)/x.</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(sqrt(x+25)-5)/x"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="fraction"><legend>Problem 4</legend>
-<p>Find lim x→0 of (1/(x + 3) − 1/3)/x.</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(1/(x+3)-1/3)/x"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <button class="primary" type="submit">Submit assessment</button>
-<p class="feedback" id="assessment-result" role="status"></p></form></section>
+<p class="feedback" id="assessment-result" role="status"></p></form>
+
+</section>
+
 <div class="lesson-end">
 <p aria-live="polite" id="lesson-completion">Progress is saved automatically.</p>
 <a class="secondary" href="limits-2.html">← Previous lesson</a>
 <a class="primary" href="limits-4.html">Next: Infinity and asymptotes →</a></div></main></div></body></html>
-

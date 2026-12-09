@@ -70,7 +70,7 @@
 }
 .math-fraction {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     font-size: .9em;
     margin: 0 .12em;
@@ -239,3 +239,6 @@
         padding: 4px 10px;
     }
 }
+.math-vector { display:inline-flex; align-items:center; gap:.18em; flex:none; }
+.math-vector > .math-slot { min-width:1em; }
+.math-vector .vector-bracket { font-size:1.3em; }

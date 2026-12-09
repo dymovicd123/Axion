@@ -16,6 +16,24 @@
             },
             "precision": {
                 "delta": 0.04
+            },
+            "nearby-square": {
+                "left": 4.61,
+                "right": 5.41,
+                "limit": 5
+            },
+            "evidence": {
+                "guess": 8,
+                "proved": "no"
+            },
+            "point-change": {
+                "limit": 10,
+                "value": -3,
+                "fill": 10
+            },
+            "linear-proof": {
+                "limit": 11,
+                "delta": 0.03
             }
         },
         "assessment": {
@@ -53,6 +71,25 @@
                 "m2": -2,
                 "b2": 1,
                 "value": 4
+            },
+            "absolute-sides": {
+                "left": -1,
+                "right": 1,
+                "two": "dne"
+            },
+            "two-defects": {
+                "first": "removable",
+                "second": "infinite",
+                "fill": -0.16666666666666666
+            },
+            "two-joins": {
+                "a": 1.5,
+                "b": 2
+            },
+            "ivt": {
+                "a": -4,
+                "b": 5,
+                "root": "yes"
             }
         },
         "assessment": {
@@ -87,6 +124,22 @@
             },
             "method": {
                 "limit": -0.25
+            },
+            "reverse-law": {
+                "f": 6,
+                "combined": -11
+            },
+            "cubic-factor": {
+                "simplified": "x^2+2x+4",
+                "limit": 12
+            },
+            "difference-quotient": {
+                "simplified": "1+x",
+                "limit": 1
+            },
+            "trig": {
+                "first": 2.3333333333333335,
+                "second": 0
             }
         },
         "assessment": {
@@ -122,6 +175,25 @@
                 "A": 4,
                 "h": -2,
                 "k": 3
+            },
+            "double-pole": {
+                "left": "-inf",
+                "right": "-inf",
+                "both": "-inf"
+            },
+            "concentration": {
+                "limit": 12,
+                "threshold": 177
+            },
+            "radical-end": {
+                "positive": 2,
+                "negative": -2
+            },
+            "rational-analysis": {
+                "hole": 1,
+                "vertical": 4,
+                "horizontal": 3,
+                "right": "+inf"
             }
         },
         "assessment": {
@@ -171,6 +243,21 @@
                 "h": -3,
                 "k": -4,
                 "right": "+inf"
+            },
+            "extension-analysis": {
+                "hole": 2.3333333333333335,
+                "vertical": -1,
+                "left": "-inf",
+                "horizontal": 2
+            },
+            "continuity-joins": {
+                "a": 2,
+                "b": 3,
+                "middle": 7
+            },
+            "transfer-quotient": {
+                "coefficient": -1,
+                "limit": -0.0625
             }
         }
     }

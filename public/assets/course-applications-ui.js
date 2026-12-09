@@ -132,7 +132,7 @@
         draw();
     }
     function bind() {
-        bindSigns();
+        if (!window.QuadraticCourseTools) bindSigns();
         const area = find('area-optimum');
         if (area)
             graph.render(area, [{ a: -1, h: 8, k: 64 }], [], undefined, { xmin: 0, xmax: 16, ymin: 0, ymax: 70, xstep: 2, ystep: 10 });

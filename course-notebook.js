@@ -2,6 +2,27 @@ const { parse } = require('./expression');
 const { polynomial, constant, close } = require('./course-algebra');
 const tasks = [
     {
+        id: 'integral-initial-condition', lesson: 'integral-1', section: 'initial',
+        title: 'Notebook: recover a function from its rate', type: 'primitive',
+        start: '6*x^2-4*x+1', at: 1, initialValue: 5,
+        goal: 'Given F′(x) = 6x² − 4x + 1 and F(1) = 5, find F. First write a polynomial primitive using any numerical constant. Then adjust the constant to match the given value.',
+        solution: ['2*x^3-2*x^2+x', '2*x^3-2*x^2+x+4']
+    },
+    {
+        id: 'derivative-quotient', lesson: 'derivative-1', section: 'limit',
+        title: 'Notebook: justify a derivative from the limit', type: 'limit',
+        start: '((2+x)^2-4)/x', at: 0, answer: 4,
+        goal: 'Use x in place of h. Expand, cancel x for x ≠ 0, then evaluate the limit.',
+        solution: ['(4*x+x^2)/x', '4+x']
+    },
+    {
+        id: 'derivative-stationary-roots', lesson: 'derivative-4', section: 'signs',
+        title: 'Notebook: find both stationary inputs', type: 'equation',
+        start: '3*x^2-12=0', roots: [-2, 2],
+        goal: 'Find both roots of the derivative equation. Preserve both possible inputs.',
+        solution: ['x^2-4=0', '(x-2)*(x+2)=0']
+    },
+    {
         id: 'vertex-form',
         lesson: 'quadratic-1',
         section: 'standard-form',
@@ -195,6 +216,27 @@ const tasks = [
         answer: -1 / 9,
         goal: 'Combine fractions, simplify and enter the limit.',
         solution: ['((3-(x+3))/(3(x+3)))/x', '-1/(3(x+3))']
+    },
+    {
+        id: 'limit-first-hole', lesson: 'limits-1', section: 'holes',
+        title: 'Keep the excluded input', type: 'limit',
+        start: '(x^2-49)/(x-7)', at: 7, answer: 14,
+        goal: 'Simplify near x = 7 and evaluate the limit. Keep the original exclusion in a text line.',
+        solution: ['((x-7)(x+7))/(x-7)', 'x+7']
+    },
+    {
+        id: 'limit-radical-conjugate', lesson: 'limits-3', section: 'rationalize',
+        title: 'Rationalise and check each transformation', type: 'limit',
+        start: '(sqrt(x+36)-6)/x', at: 0, answer: 1/12, radical: [36, 1],
+        goal: 'Use the conjugate to remove the zero denominator. Equivalent expressions with the radical √(x+36) are checked algebraically; finish with a form defined at zero.',
+        solution: ['((sqrt(x+36)-6)(sqrt(x+36)+6))/(x(sqrt(x+36)+6))', '1/(sqrt(x+36)+6)']
+    },
+    {
+        id: 'limit-rational-hole', lesson: 'limits-4', section: 'design',
+        title: 'Simplify without losing the original domain', type: 'limit',
+        start: '((x+2)(3x+1))/((x+2)(x-1))', at: -2, answer: 5/3,
+        goal: 'Find the height of the hole at −2. In a text line record the remaining vertical asymptote and explain why the original domain excludes both inputs.',
+        solution: ['(3x+1)/(x-1)', '3+4/(x-1)']
     }
 ];
 function trim(p) {
@@ -275,6 +317,52 @@ function equivalentRational(a, b) {
     const [p, q] = rational(a), [r, s] = rational(b);
     return !zero(q) && !zero(s) && same(mul(p, s), mul(r, q));
 }
+// For a positive linear radicand r(x), represent a+b√r as a pair of polynomials.
+// Products reduce using (√r)^2=r. Cross multiplication checks identities on a
+// punctured neighbourhood, without deciding equivalence from numerical samples.
+function radicalRational(n, r) {
+    const scalar = p => [p, [0]];
+    const one = scalar([1]);
+    const pairZero = p => zero(p[0]) && zero(p[1]);
+    const pairAdd = (a, b, sign = 1) => [add(a[0], b[0], sign), add(a[1], b[1], sign)];
+    const pairMul = (a, b) => [add(mul(a[0], b[0]), mul(mul(a[1], b[1]), r)), add(mul(a[0], b[1]), mul(a[1], b[0]))];
+    function walk(node) {
+        if (node.type === 'unary') {
+            const [p, q] = walk(node.child);
+            return [node.op === '-' ? p.map(a => a.map(v => -v)) : p, q];
+        }
+        if (node.type === 'call' && node.name === 'sqrt') {
+            const arg = polynomial(node.argument);
+            if (same(arg, r)) return [[[0], [1]], one];
+            if (arg.length === 1 && arg[0] >= 0) return [scalar([Math.sqrt(arg[0])]), one];
+            throw Error('Use the original radical or a constant square root. Other variable radicals are not supported by this checker.');
+        }
+        if (node.type !== 'binary') return [scalar(polynomial(node)), one];
+        const [a, b] = walk(node.left);
+        if (node.op === '^') {
+            const exponent = polynomial(node.right);
+            const e = exponent[0];
+            if (exponent.length !== 1 || !Number.isInteger(e) || Math.abs(e) > 6 || (e <= 0 && pairZero(a)))
+                throw Error('Use integer powers from −6 to 6 and avoid a zero denominator.');
+            let p = one, q = one;
+            for (let i = 0; i < Math.abs(e); i++) { p = pairMul(p, a); q = pairMul(q, b); }
+            return e < 0 ? [q, p] : [p, q];
+        }
+        const [c, d] = walk(node.right);
+        if (node.op === '+' || node.op === '-') return [pairAdd(pairMul(a, d), pairMul(c, b), node.op === '-' ? -1 : 1), pairMul(b, d)];
+        if (node.op === '*') return [pairMul(a, c), pairMul(b, d)];
+        if (node.op === '/' && !pairZero(c)) return [pairMul(a, d), pairMul(b, c)];
+        throw Error('Division by an identically zero expression is not allowed.');
+    }
+    const [p, q] = walk(n);
+    if (pairZero(q)) throw Error('The denominator is identically zero.');
+    return { p, q, pairMul };
+}
+function equivalentRadical(a, b, r) {
+    const left = radicalRational(a, r), right = radicalRational(b, r);
+    const p = left.pairMul(left.p, right.q), q = left.pairMul(right.p, left.q);
+    return same(p[0], q[0]) && same(p[1], q[1]);
+}
 function vertexForm(n) {
     function isSquare(node) {
         if (node.type === 'unary')
@@ -330,10 +418,22 @@ function checkRows(task, rows) {
             return { correct: false, message: 'Enter a shorter mathematical expression.' };
         try {
             let ok;
+            if (task.type === 'primitive') {
+                const p = polynomial(expr(value));
+                const derivative = trim(p.slice(1).map((coefficient, i) => coefficient * (i+1)));
+                const target = polynomial(expr(task.start));
+                if (!derivative.length || !same(derivative, target)) {
+                    return { correct: false, message: 'Differentiate this candidate term by term. Its derivative must match the given rate; changing a constant cannot repair a derivative error.' };
+                }
+                const actual = evaluateAt(expr(value), task.at);
+                return { correct: true, message: close(actual, task.initialValue)
+                    ? 'Correct primitive and initial value.'
+                    : `Correct primitive. At x=${task.at}, it has value ${Number(actual.toPrecision(8))}; adjust only the constant to obtain ${task.initialValue}.` };
+            }
             if (task.type === 'equation')
                 ok = proportional(equation(value), equation(task.start));
             else if (task.type === 'limit')
-                ok = equivalentRational(expr(value), expr(task.start));
+                ok = task.radical ? equivalentRadical(expr(value), expr(task.start), task.radical) : equivalentRational(expr(value), expr(task.start));
             else
                 ok = same(polynomial(expr(value)), polynomial(expr(task.start)));
             if (!ok)
@@ -363,7 +463,12 @@ function check(lesson, input) {
         return { steps, complete: false, message: 'Correct the marked lines before submitting your solution.' };
     const last = input.rows.at(-1);
     let complete = false, message = '';
-    if (task.type === 'square') {
+    if (task.type === 'primitive') {
+        const actual = evaluateAt(expr(last), task.at);
+        complete = close(actual, task.initialValue);
+        message = complete ? 'The derivative and initial condition both match.' : 'The primitive has the correct derivative. Adjust its additive constant to satisfy the initial condition.';
+    }
+    else if (task.type === 'square') {
         complete = vertexForm(expr(last));
         message = complete ? 'The final line is in vertex form.' : 'The expression is equivalent, but the final line must be in vertex form.';
     }
@@ -393,4 +498,10 @@ function worked(lesson, id) {
         answer: t.type === 'equation' ? (t.id === 'equation-irrational' ? ['-3-sqrt(7)', '-3+sqrt(7)'] : t.roots.map(String)) : t.type === 'limit' ? String(t.answer) : null
     };
 }
-module.exports = { tasks, check, list, worked };
+// Compare rational expressions algebraically, not by evaluating a finite sample.
+// Domain restrictions are assessed separately by the question.
+function rationalEquivalent(value, expected) {
+    try { return equivalentRational(expr(value), expr(expected)); }
+    catch { return false; }
+}
+module.exports = { tasks, check, list, worked, rationalEquivalent };

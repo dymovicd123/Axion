@@ -1,6 +1,7 @@
 (function () {
     const lesson = document.body.dataset.lesson;
-    const mode = new URLSearchParams(location.search).get('mode') || 'study';
+    const requestedMode = new URLSearchParams(location.search).get('mode') || 'study';
+    const mode = /^(limits|derivative|integral)-/.test(lesson || '') && requestedMode === 'labs' ? 'practice' : requestedMode;
     if (!lesson)
         return;
     const make = (tag, text, cls) => {
@@ -39,11 +40,12 @@
         const problem = make('div', undefined, 'notebook-problem');
         if (task.type === 'limit')
             problem.append(make('span', 'lim x → ' + task.at, 'limit-label'));
+        if (task.type === 'primitive') problem.append(make('span', 'F′(x) = '));
         problem.append(MathField.display(task.start));
         const instructions = make('p', task.goal);
         const guide = make(
             'p',
-            task.type === 'equation' ? 'Write an equivalent equation on each line, including the equals sign. Enter the two roots below.' : 'Write one equivalent expression on each line. Use the buttons in the math field for fractions, powers and roots.',
+            task.type === 'equation' ? 'Write an equivalent equation on each line, including the equals sign. Enter the two roots below.' : task.type === 'primitive' ? 'Write the right-hand expression for F(x) on each line, without F(x)= or +C. The constant may change between valid primitives. Check each line, then check your solution to test the initial condition.' : 'Write one equivalent expression on each line. Use the buttons in the math field for fractions, powers and roots.',
             'small');
         const rows = make('div', undefined, 'notebook-rows'), result = make('p', '', 'feedback');
         result.setAttribute('role', 'status');
@@ -186,7 +188,7 @@
                         state.textContent = 'Solved ✓';
                 }
                 else {
-                    result.textContent = response.steps.every(r => r.correct) ? 'All checked lines are equivalent. Continue or check your final solution.' : 'Review the marked lines.';
+                    result.textContent = response.steps.every(r => r.correct) ? (task.type === 'primitive' ? 'All checked lines have the correct derivative. Continue or check the initial condition.' : 'All checked lines are equivalent. Continue or check your final solution.') : 'Review the marked lines.';
                     result.className = 'feedback ' + (response.steps.every(r => r.correct) ? 'good' : 'bad');
                 }
                 if (response.status)
@@ -248,8 +250,10 @@
                 if (mode === 'labs' || (task.practiceOnly && mode !== 'practice'))
                     continue;
                 const section = document.getElementById(task.section);
-                if (section)
-                    render(task, section);
+                if (section) {
+                    if (((task.type === 'square' && ['quadratic-1', 'quadratic-2'].includes(lesson)) || (task.type === 'equation' && lesson === 'quadratic-3') || (task.type === 'limit' && /^(limits|derivative|integral)-/.test(lesson)) || (task.type === 'equation' && lesson === 'derivative-4')) && window.QuadraticFoundations) window.QuadraticFoundations.mountChecked(task, section);
+                    else render(task, section);
+                }
             }
         }
         catch (e) {

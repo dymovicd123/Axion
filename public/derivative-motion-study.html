@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The missing velocity · Rates and the derivative | Axion</title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/investigation.css" rel="stylesheet"/>
+<script defer="" src="assets/course-calculus-meta.js"></script>
+<script defer="" src="assets/motion-math.js"></script>
+<script defer="" src="assets/motion-graphics.js"></script>
+<script defer="" src="assets/motion-lesson.js"></script>
+<script defer="" src="assets/course.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-inquiry="motion" data-lesson="derivative-1" data-page="lesson" data-supplement="true" class="axion-interface">
+<header id="course-header"></header>
+<main class="investigation">
+<div class="invest-intro">
+<div class="invest-breadcrumb"><a href="index.html">Courses</a><span aria-hidden="true">/</span>Differential calculus</div>
+<h1>The missing velocity</h1>
+<p>A camera records where a cart is. Can you recover how fast it is moving at exactly three seconds?</p>
+<p><strong>Optional exploration:</strong> after studying the derivative definition, compare secant slopes and tangent forecasts in a motion model. This is a local investigation, not an assessed part of the course. <a href="derivative-1.html#limit">Return to the mathematical lesson</a>.</p></div>
+<nav aria-label="Investigation chapters" class="invest-map">
+<a href="#average"><span class="chapter-no">1</span>Read the frames</a>
+<a href="#limit"><span class="chapter-no">2</span>Build a tangent</a>
+<a href="#tangent"><span class="chapter-no">3</span>Test a forecast</a>
+<a href="#assessment"><span class="chapter-no">4</span>Transfer</a>
+</nav>
+<noscript>This investigation needs JavaScript to draw the camera traces and compare your decisions.</noscript>
+<section aria-labelledby="camera-title" class="chapter" data-exercise="average" id="average">
+<h2 id="camera-title" tabindex="-1">What can two frames tell you?</h2>
+<p class="scene-lead">The cart is on a straight rail. These two frames survived the recording.</p>
+<div class="bench">
+<figure class="instrument">
+<figcaption><span>Camera record</span><span class="unit-tag">Position · metres</span></figcaption>
+<div id="camera-graph"></div>
+<div class="instrument-controls" hidden="" id="camera-controls">
+<span class="control-label">Inspect one archived frame</span>
+<div aria-label="Camera time" class="segmented" id="frame-buttons" role="group"></div>
+<div aria-live="polite" class="reading" id="frame-reading"></div>
+</div>
+</figure>
+<div class="decision">
+<h3>Which entry belongs in the log?</h3>
+<div aria-label="Claim supported by the two frames" class="pick-list" data-choices="claim" role="group">
+<button data-value="instant" type="button">The velocity at 3 s was 4 m/s.</button>
+<button data-value="average" type="button">The average over 4 s was 4 m/s.</button>
+<button data-value="steady" type="button">The cart held 4 m/s throughout.</button>
+</div>
+<div class="explanation" id="claim-feedback" role="status"></div>
+<div hidden="" id="trace-decision">
+<h3>Which run matches the extra frame?</h3>
+<div aria-label="Select the matching run" class="split-picks" data-choices="trace" role="group">
+<button data-value="A" type="button">A · steady</button><button data-value="B" type="button">B · gaining speed</button>
+</div>
+<button class="invest-go" data-check="camera" type="button">File my evidence</button>
+</div>
+<p class="verdict" id="camera-feedback" role="status"></p>
+</div>
+</div>
+<div class="derivation" hidden="" id="camera-notes"><h3>What the average measures</h3>
+<p>Displacement is final position minus initial position. Here the cart gained 16 m in 4 s, so the average signed velocity is 16 m ÷ 4 s = 4 m/s. On a position graph, this is the slope of the straight line joining the two frames, called a <strong>secant</strong>. Both runs have the same endpoint secant.</p>
+</div>
+<div class="chapter-foot"><span id="camera-progress"></span><a class="chapter-next" href="#limit">Build a tangent <span aria-hidden="true">→</span></a></div>
+</section>
+<section aria-labelledby="slope-title" class="chapter" data-exercise="secant" hidden="" id="limit">
+<h2 id="slope-title" tabindex="-1">How steep is one instant?</h2>
+<p class="scene-lead">The recovered run follows <var>s</var>(<var>t</var>) = <var>t</var>². Keep the frame at 3 s fixed. Choose an earlier frame and a later one, then bring them closer.</p>
+<div class="bench">
+<figure class="instrument">
+<figcaption><span>Position trace</span><span class="unit-tag">Anchor · (3 s, 9 m)</span></figcaption>
+<div id="slope-graph"></div>
+<div class="legend"><span><i class="trace-key"></i>Cart</span><span><i class="candidate-key"></i>Secant</span><span><i class="proposal-key"></i>Your tangent</span></div>
+<div class="instrument-controls">
+<span class="control-label">Choose a second frame</span>
+<div class="frame-pairs"><div><small>Before 3 s</small><div class="segmented" id="before-buttons"></div></div><div><small>After 3 s</small><div class="segmented" id="after-buttons"></div></div></div>
+<button class="text-control" id="same-frame" type="button">Use the 3 s frame twice</button>
+<p class="reading" id="slope-reading" role="status"></p>
+</div>
+</figure>
+<div class="decision">
+<h3>Compare approach speeds</h3>
+<table class="evidence"><caption class="sr-only">Measured secant slopes in metres per second</caption><thead><tr><th>Gap (s)</th><th>Left (m/s)</th><th>Right (m/s)</th></tr></thead><tbody id="slope-table"></tbody></table>
+<h3>Build your tangent</h3><p>A line through (3, 9) rises by its slope over one second. Tap the graph at the height your line should reach at 4 s, or enter the slope below.</p>
+<label class="measurement" for="slope-value">Predicted slope <span>(m/s)</span></label>
+<input id="slope-value" inputmode="decimal" max="9" min="-6" placeholder="m/s" step="any" type="number"/>
+<button class="invest-go" data-check="tangent" type="button">Test my tangent</button>
+<p class="verdict" id="tangent-feedback" role="status"></p>
+</div>
+</div>
+<div class="derivation" hidden="" id="slope-notes"><h3>Why the slopes meet at exactly 6</h3>
+<p>Let <var>h</var> be the signed time from 3 s to the second frame. The measurement divides the change in position by that time.</p>
+<div class="math-display"><math aria-label="For h different from zero, the secant slope is (3 plus h squared minus 9) divided by h, which simplifies to 6 plus h" display="block"><mfrac><mrow><msup><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac><mo>=</mo><mn>6</mn><mo>+</mo><mi>h</mi></math></div>
+<p>For every nonzero <var>h</var>, the error from 6 is exactly |<var>h</var>|. Shrinking either time gap makes that error as small as we wish. This proves what the measurements suggested. At <var>h</var> = 0 the original quotient is undefined.</p>
+<p class="definition"><strong>The derivative</strong> <var>f′</var>(<var>a</var>) is the common limit of <span class="nobr">[<var>f</var>(<var>a</var> + <var>h</var>) − <var>f</var>(<var>a</var>)] / <var>h</var></span> as <var>h</var> approaches zero from either side. Its value is the slope of the tangent. Here <var>s′</var>(3) = 6 m/s.</p>
+</div>
+<div class="chapter-foot"><a href="#average">← Read the frames</a><a class="chapter-next" href="#tangent">Test a forecast →</a></div>
+</section>
+<section aria-labelledby="forecast-title" class="chapter" data-exercise="predict" hidden="" id="tangent">
+<h2 id="forecast-title" tabindex="-1">When does the camera miss?</h2>
+<p class="scene-lead">At 3 s the cart is at 9 m and moving at 6 m/s. A second camera aims where a cart holding that velocity would be. Its frame extends 10 cm to either side.</p>
+<div class="bench">
+<figure class="instrument"><figcaption><span>Forecast camera</span><span class="unit-tag">Tolerance · ±10 cm</span></figcaption>
+<div id="gate-graph"></div><div class="instrument-controls"><span class="control-label">Time after the 3 s reading</span><div class="segmented" id="horizon-buttons"></div>
+<p class="reading" id="forecast-line"></p><button class="instrument-action" id="expose" type="button">Take this frame</button><p class="reading" id="gate-reading" role="status"></p></div>
+</figure>
+<div class="decision"><h3>Choose the latest usable frame</h3><p>Test a forecast. A frame is usable when the actual cart lands inside the shaded band. Which of the offered times is the last one you can use?</p>
+<table class="evidence"><caption class="sr-only">Camera trials</caption><thead><tr><th>After 3 s</th><th>Miss</th><th>Inside?</th></tr></thead><tbody id="gate-table"></tbody></table>
+<button class="invest-go" data-check="gate" type="button">File the selected frame</button>
+<p class="verdict" id="gate-feedback" role="status"></p>
+</div>
+</div>
+<div class="derivation" hidden="" id="gate-notes"><h3>Why the tangent works nearby</h3>
+<p>The tangent predicts 9 + 6<var>h</var> metres. The actual position is (3 + <var>h</var>)² = 9 + 6<var>h</var> + <var>h</var>². Doubling the forecast time quadruples this cart’s error. For another motion, the error law can be different.</p>
+<p class="definition"><strong>Local linear approximation</strong> uses the current value and its rate together. For a small input change <var>h</var>, <var>f</var>(<var>a</var> + <var>h</var>) ≈ <var>f</var>(<var>a</var>) + <var>f′</var>(<var>a</var>)<var>h</var>.</p></div>
+<div class="chapter-foot"><a href="#limit">← Build a tangent</a><a class="chapter-next" href="#assessment">Try a new trace →</a></div>
+</section>
+<section aria-labelledby="transfer-title" class="chapter" hidden="" id="assessment">
+<h2 id="transfer-title" tabindex="-1">Can you trust a zero reading?</h2>
+<p class="scene-lead">A different cart reverses direction sharply in this idealised trace. Its recorder compares positions equally far before and after 2 s and displays zero.</p>
+<div class="bench">
+<figure class="instrument"><figcaption><span>Turnaround record</span><span class="unit-tag">Position · metres</span></figcaption>
+<div id="turn-graph"></div><div class="instrument-controls"><span class="control-label">Inspect the recorder’s window</span><div class="segmented" id="turn-buttons"></div>
+<button class="text-control" id="turn-width" type="button"></button><p class="reading" id="turn-reading" role="status"></p></div>
+</figure>
+<div class="decision">
+<div data-assessment="rate"><h3>What does the zero measure?</h3><div aria-label="Meaning of the zero reading" class="pick-list" data-choices="reportRate" role="group">
+<button data-value="speed" type="button">Average speed over the window</button><button data-value="mean" type="button">Average signed velocity over the window</button><button data-value="stop" type="button">Time spent at rest</button></div><p class="verdict" id="rate-result" role="status"></p></div>
+<div data-assessment="corner"><h3>What belongs on the instantaneous velocity display at 2 s?</h3>
+<div aria-label="Velocity at the turn" class="split-picks" data-choices="reportCorner" role="group"><button data-value="zero" type="button">0 m/s</button><button data-value="three" type="button">3 m/s</button><button data-value="undefined" type="button">Undefined</button></div>
+<label class="measurement" for="turn-reason">Support your verdict</label><select id="turn-reason"><option value="">Choose your evidence</option><option value="symmetric">Every symmetric window gives zero.</option><option value="opposite">The one-sided slopes approach different values.</option><option value="position">The position itself is positive.</option></select><p class="verdict" id="corner-result" role="status"></p></div>
+</div>
+</div>
+<div class="transfer-card" data-assessment="slope"><div><h3>Try the same reasoning with temperature</h3><p>At 5 min, tea is at 60 °C and its instantaneous rate is −2 °C/min. Predict its temperature a quarter of a minute later. Decide what you can promise from that one reading.</p></div>
+<div><label class="measurement" for="tea-estimate">Temperature at 5.25 min (°C)</label><input id="tea-estimate" inputmode="decimal" step="any" type="number"/>
+<div aria-label="Status of the temperature prediction" class="split-picks" data-choices="certainty" role="group"><button data-value="exact" type="button">Exact reading</button><button data-value="estimate" type="button">Local estimate</button></div><p class="verdict" id="slope-result" role="status"></p></div></div>
+<button class="invest-go" id="submit-report" type="button">Submit my report</button>
+<p class="verdict" id="report-feedback" role="status"></p>
+<div class="chapter-foot"><a href="#tangent">← Test a forecast</a><a class="chapter-next" href="derivative-2.html">Differentiation rules →</a></div>
+</section>
+<footer class="invest-footer"><span id="invest-progress" role="status"></span><a href="derivative-1.html?mode=practice">Return to course practice</a></footer>
+</main>
+</body>
+</html>

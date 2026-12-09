@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Riemann sums and definite integrals | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-calculus-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/derivative-study.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/integral-study.css" rel="stylesheet"/>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+<link rel="stylesheet" href="assets/visual-lessons.css?v=20261209-fix1">
+<script defer src="assets/visual-lessons.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="integral-2" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Integral calculus
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="integral-1.html">
+        1. Antiderivatives and initial conditions
+       </a>
+      </li>
+      <li class="current">
+       <a href="integral-2.html">
+        2. Riemann sums and definite integrals
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#area">
+         From a rate to an accumulated quantity
+        </a>
+        <a href="#rectangles">
+         Approximation and guaranteed bounds
+        </a>
+        <a href="#notation">
+         The definite integral and its properties
+        </a>
+        <a href="#reasoning">
+         Explain the method
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="integral-3.html">
+        3. The fundamental theorem and signed area
+       </a>
+      </li>
+      <li>
+       <a href="integral-4.html">
+        4. Substitution and geometric applications
+       </a>
+      </li>
+      <li>
+       <a href="integral-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="8" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Integral calculus
+     </div>
+     <p class="eyebrow">
+      Lesson 2 of 4
+     </p>
+     <h1>
+      Riemann sums and definite integrals
+     </h1>
+     <p class="lead">
+      Understand how many small contributions form an accumulated quantity.
+     </p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+
+
+    <div class="definition limit-entry">
+     <h3>
+      Before you start
+     </h3>
+     <p>
+      You know how to find primitives. Here integration is introduced independently as accumulation from short contributions, including estimates when a formula is not known.
+     </p>
+     <p>
+      <strong>
+       Study:
+      </strong>
+      follow the explanations and worked examples.
+      <strong>
+       Practice:
+      </strong>
+      use the problem list, write your own mathematical reasoning, and check results. No separate laboratory is required.
+     </p>
+    </div>
+    <section class="lesson-section" id="area">
+     <h2>
+      1. From a rate to an accumulated quantity
+     </h2>
+     <p>
+      Suppose a sensor measures flow in litres per minute. A constant flow of 3 L/min lasting 2 minutes adds 6 L. If the flow changes over time, a single rate times the total duration may be inaccurate. Divide the time interval into short pieces and add the contributions. The units of each contribution are rate × time.
+     </p>
+     <div class="worked limit-worked">
+      <h3>
+       Example — an unequal partition
+      </h3>
+      <p>
+       A rate is 2 on the interval [0,1] and 5 on [1,4]. The two intervals have lengths 1 and 3, so the accumulated quantity is 2·1+5·3=17. If these rates are only measurements at sample points rather than constant values, the same calculation is an approximation.
+      </p>
+     </div>
+     <p>
+      For a partition a=x₀&lt;x₁&lt;…&lt;xₙ=b, each width is Δxᵢ=xᵢ−xᵢ₋₁. Choose a sample cᵢ inside each subinterval. The Riemann sum is:
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <munderover>
+         <mo>
+          ∑
+         </mo>
+         <mrow>
+          <mi>
+           i
+          </mi>
+          <mo>
+           =
+          </mo>
+          <mn>
+           1
+          </mn>
+         </mrow>
+         <mi>
+          n
+         </mi>
+        </munderover>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <msub>
+         <mi>
+          c
+         </mi>
+         <mi>
+          i
+         </mi>
+        </msub>
+        <mo>
+         )
+        </mo>
+        <mi>
+         Δ
+        </mi>
+        <msub>
+         <mi>
+          x
+         </mi>
+         <mi>
+          i
+         </mi>
+        </msub>
+       </mrow>
+      </math>
+     </div>
+     <p>
+      For equal widths, Δx=(b−a)/n. Left, right and midpoint sums use different sample points. Unequal intervals require their own widths.
+     </p>
+     <form class="exercise limit-problem diff-problem" data-exercise="contribution" id="problem-contribution">
+      <div class="exercise-head">
+       <h3>
+        Combine unequal intervals
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        A pump delivers water at the constant rate 3 L/min for the first 2 minutes, then 5 L/min for 3 minutes. Calculate each contribution and the total.
+       </p>
+       <div class="limit-table-wrap">
+        <table class="lesson-table">
+         <thead>
+          <tr>
+           <th scope="col">
+            Interval (min)
+           </th>
+           <th scope="col">
+            Rate (L/min)
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>
+            [0, 2]
+           </td>
+           <td>
+            3
+           </td>
+          </tr>
+          <tr>
+           <td>
+            [2, 5]
+           </td>
+           <td>
+            5
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        First interval (L)
+        <input autocomplete="off" maxlength="60" name="first" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Second interval (L)
+        <input autocomplete="off" maxlength="60" name="second" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Total (L)
+        <input autocomplete="off" maxlength="60" name="total" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         The first width is 2.
+        </li>
+        <li>
+         The second width is 3.
+        </li>
+        <li>
+         Sum the two contributions.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="unequal" id="problem-unequal">
+      <div class="exercise-head">
+       <h3>
+        Estimate from unequal sampling intervals
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        A flow sensor records the rates below. Estimate total inflow from 0 to 5 min using the left endpoints, then the right endpoints. Do not assume equal widths.
+       </p>
+       <div class="limit-table-wrap">
+        <table class="lesson-table">
+         <thead>
+          <tr>
+           <th scope="col">
+            t (min)
+           </th>
+           <th scope="col">
+            0
+           </th>
+           <th scope="col">
+            1
+           </th>
+           <th scope="col">
+            3
+           </th>
+           <th scope="col">
+            5
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>
+            q (L/min)
+           </td>
+           <td>
+            2
+           </td>
+           <td>
+            4
+           </td>
+           <td>
+            5
+           </td>
+           <td>
+            8
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        Left sum (L)
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Right sum (L)
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Multiply 2 by 1, 4 by 2, and 5 by 2.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="rectangles">
+     <h2>
+      2. Approximation and guaranteed bounds
+     </h2>
+     <p>
+      For an increasing function, every left rectangle is at or below the curve and every right rectangle at or above it (for signed integrals as well). The integral lies between the two sums. For a decreasing function the inequalities reverse. For a non-monotone function, endpoint samples alone do not guarantee either bound.
+     </p>
+     <figure class="limit-figure">
+      <svg aria-label="Left rectangles for an increasing curve underestimate the area." role="img" viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+       <path class="int-grid" d="M60.0 24V276">
+       </path>
+       <text text-anchor="middle" x="60.0" y="296">
+        0
+       </text>
+       <path class="int-grid" d="M192.5 24V276">
+       </path>
+       <text text-anchor="middle" x="192.5" y="296">
+        0.5
+       </text>
+       <path class="int-grid" d="M325.0 24V276">
+       </path>
+       <text text-anchor="middle" x="325.0" y="296">
+        1
+       </text>
+       <path class="int-grid" d="M457.5 24V276">
+       </path>
+       <text text-anchor="middle" x="457.5" y="296">
+        1.5
+       </text>
+       <path class="int-grid" d="M590.0 24V276">
+       </path>
+       <text text-anchor="middle" x="590.0" y="296">
+        2
+       </text>
+       <path class="int-grid" d="M60 276.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="280.0">
+        0
+       </text>
+       <path class="int-grid" d="M60 220.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="224.0">
+        1
+       </text>
+       <path class="int-grid" d="M60 164.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="168.0">
+        2
+       </text>
+       <path class="int-grid" d="M60 108.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="112.0">
+        3
+       </text>
+       <path class="int-grid" d="M60 52.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="56.0">
+        4
+       </text>
+       <path class="int-axis" d="M60 276.0H590">
+       </path>
+       <path class="int-axis" d="M60.0 24V276">
+       </path>
+       <rect class="int-rect low" height="0.0" width="132.5" x="60.0" y="276.0">
+       </rect>
+       <rect class="int-rect low" height="14.0" width="132.5" x="192.5" y="262.0">
+       </rect>
+       <rect class="int-rect low" height="56.0" width="132.5" x="325.0" y="220.0">
+       </rect>
+       <rect class="int-rect low" height="126.0" width="132.5" x="457.5" y="150.0">
+       </rect>
+       <polyline class="int-curve" points="60.00,276.00 62.65,275.99 65.30,275.98 67.95,275.95 70.60,275.91 73.25,275.86 75.90,275.80 78.55,275.73 81.20,275.64 83.85,275.55 86.50,275.44 89.15,275.32 91.80,275.19 94.45,275.05 97.10,274.90 99.75,274.74 102.40,274.57 105.05,274.38 107.70,274.19 110.35,273.98 113.00,273.76 115.65,273.53 118.30,273.29 120.95,273.04 123.60,272.77 126.25,272.50 128.90,272.21 131.55,271.92 134.20,271.61 136.85,271.29 139.50,270.96 142.15,270.62 144.80,270.27 147.45,269.90 150.10,269.53 152.75,269.14 155.40,268.74 158.05,268.33 160.70,267.91 163.35,267.48 166.00,267.04 168.65,266.59 171.30,266.12 173.95,265.65 176.60,265.16 179.25,264.66 181.90,264.15 184.55,263.63 187.20,263.10 189.85,262.55 192.50,262.00 195.15,261.43 197.80,260.86 200.45,260.27 203.10,259.67 205.75,259.06 208.40,258.44 211.05,257.81 213.70,257.16 216.35,256.51 219.00,255.84 221.65,255.16 224.30,254.47 226.95,253.77 229.60,253.06 232.25,252.34 234.90,251.61 237.55,250.86 240.20,250.11 242.85,249.34 245.50,248.56 248.15,247.77 250.80,246.97 253.45,246.16 256.10,245.33 258.75,244.50 261.40,243.65 264.05,242.80 266.70,241.93 269.35,241.05 272.00,240.16 274.65,239.26 277.30,238.35 279.95,237.42 282.60,236.49 285.25,235.54 287.90,234.58 290.55,233.61 293.20,232.63 295.85,231.64 298.50,230.64 301.15,229.63 303.80,228.60 306.45,227.57 309.10,226.52 311.75,225.46 314.40,224.39 317.05,223.31 319.70,222.22 322.35,221.11 325.00,220.00 327.65,218.87 330.30,217.74 332.95,216.59 335.60,215.43 338.25,214.26 340.90,213.08 343.55,211.89 346.20,210.68 348.85,209.47 351.50,208.24 354.15,207.00 356.80,205.75 359.45,204.49 362.10,203.22 364.75,201.94 367.40,200.65 370.05,199.34 372.70,198.03 375.35,196.70 378.00,195.36 380.65,194.01 383.30,192.65 385.95,191.28 388.60,189.89 391.25,188.50 393.90,187.09 396.55,185.68 399.20,184.25 401.85,182.81 404.50,181.36 407.15,179.90 409.80,178.43 412.45,176.94 415.10,175.45 417.75,173.94 420.40,172.42 423.05,170.89 425.70,169.35 428.35,167.80 431.00,166.24 433.65,164.67 436.30,163.08 438.95,161.49 441.60,159.88 444.25,158.26 446.90,156.63 449.55,154.99 452.20,153.34 454.85,151.67 457.50,150.00 460.15,148.31 462.80,146.62 465.45,144.91 468.10,143.19 470.75,141.46 473.40,139.72 476.05,137.97 478.70,136.20 481.35,134.43 484.00,132.64 486.65,130.84 489.30,129.03 491.95,127.21 494.60,125.38 497.25,123.54 499.90,121.69 502.55,119.82 505.20,117.95 507.85,116.06 510.50,114.16 513.15,112.25 515.80,110.33 518.45,108.40 521.10,106.45 523.75,104.50 526.40,102.53 529.05,100.56 531.70,98.57 534.35,96.57 537.00,94.56 539.65,92.54 542.30,90.51 544.95,88.46 547.60,86.41 550.25,84.34 552.90,82.26 555.55,80.17 558.20,78.07 560.85,75.96 563.50,73.84 566.15,71.71 568.80,69.56 571.45,67.41 574.10,65.24 576.75,63.06 579.40,60.87 582.05,58.67 584.70,56.46 587.35,54.23 590.00,52.00">
+       </polyline>
+       <text text-anchor="end" x="590" y="315">
+        x
+       </text>
+       <text x="60" y="15">
+        y
+       </text>
+      </svg>
+      <figcaption>
+       Left rectangles for an increasing curve underestimate the area.
+      </figcaption>
+     </figure>
+     <div class="worked limit-worked">
+      <h3>
+       Example — prove a bound without knowing the integral
+      </h3>
+      <p>
+       For
+       <span class="limit-inline-math" data-notation="f(x)=x^2">
+        f(x)=x^2
+       </span>
+       on [0, 2], each of n equal intervals has width 2/n. Subtract the left sum from the right sum. Every interior sample cancels, leaving only the endpoints:
+      </p>
+      <div class="equation">
+       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+         <msub>
+          <mi>
+           R
+          </mi>
+          <mi>
+           n
+          </mi>
+         </msub>
+         <mo>
+          −
+         </mo>
+         <msub>
+          <mi>
+           L
+          </mi>
+          <mi>
+           n
+          </mi>
+         </msub>
+         <mo>
+          =
+         </mo>
+         <mfrac>
+          <mn>
+           2
+          </mn>
+          <mi>
+           n
+          </mi>
+         </mfrac>
+         <mo>
+          (
+         </mo>
+         <mn>
+          4
+         </mn>
+         <mo>
+          −
+         </mo>
+         <mn>
+          0
+         </mn>
+         <mo>
+          )
+         </mo>
+         <mo>
+          =
+         </mo>
+         <mfrac>
+          <mn>
+           8
+          </mn>
+          <mi>
+           n
+          </mi>
+         </mfrac>
+        </mrow>
+       </math>
+      </div>
+      <p>
+       This telescoping difference bounds the error of either estimate. With n=16 the difference is 1/2. To guarantee a gap at most 0.1, choose n≥80. A midpoint sum may be more accurate, but without further assumptions it does not furnish the same bound.
+      </p>
+     </div>
+     
+<details class="visual-lesson" data-visual-lesson="riemann" id="visual-explanation" open>
+<summary><span class="visual-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span class="visual-heading"><strong>Video explanation: Riemann sums and guaranteed bounds</strong><small>Visual explanation · 55 seconds · 5 chapters</small></span></summary>
+<div class="visual-body"><p>See why the gap between upper and lower sums provides a guarantee of accuracy. Pause, replay or jump to any chapter. This video is optional and has no audio.</p>
+<video controls playsinline preload="metadata" poster="videos/visual-riemann.jpg" aria-label="Riemann sums and guaranteed bounds"><source src="videos/visual-riemann.mp4" type="video/mp4"/>Your browser cannot play this video. Read the transcript below.</video>
+<p class="visual-media-fallback" role="status" hidden>Video could not be played. <a href="videos/visual-riemann.mp4" target="_blank" rel="noopener">Open the MP4 directly</a> or read the explanation below.</p>
+<div class="visual-chapters" aria-label="Video chapters"><button type="button" data-start="0.00">0:00 · Bracket the area</button><button type="button" data-start="11.25">0:11 · Refine the partition</button><button type="button" data-start="22.50">0:22 · Explain why the gap shrinks</button><button type="button" data-start="33.75">0:33 · Guarantee the accuracy</button><button type="button" data-start="45.00">0:45 · Pass to the limit</button></div>
+<details class="visual-transcript"><summary>Read the explanation</summary><ol><li><strong>Bracket the area.</strong> For the increasing function x² on [0, 2], left rectangles are below the curve and right rectangles cover it. The green area underestimates; adding the gold strips overestimates.</li><li><strong>Refine the partition.</strong> Double the number of equal intervals. Each width is now 2/8. The uncertainty shrinks. The true area remains between the two estimates.</li><li><strong>Explain why the gap shrinks.</strong> The difference telescopes: Δx times the last height minus the first. For x² this is 8/n. With n = 16, the gap is 0.5.</li><li><strong>Guarantee the accuracy.</strong> With 32 intervals the gap is 0.25. To make the gap less than 0.01, choose n greater than 800. The bound is a guarantee, not a guess from a picture.</li><li><strong>Pass to the limit.</strong> The lower and upper sums converge to the same number. The exact integral can be evaluated using an antiderivative. The definite integral is the common limiting value.</li></ol></details></div></details>
+<form class="exercise limit-problem diff-problem" data-exercise="rectangles" id="problem-rectangles">
+      <div class="exercise-head">
+       <h3>
+        Bracket the true accumulated amount
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        For f(x) = x² on [0, 2], calculate the left and right Riemann sums using two equal subintervals. Then find the smallest positive integer n for which the right-minus-left gap is at most 1. Use the bound from the worked example.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        Left sum, n=2
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Right sum, n=2
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Smallest positive integer n
+        <input autocomplete="off" maxlength="60" name="n" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Use sample points 0 and 1 and width 1.
+        </li>
+        <li>
+         Use sample points 1 and 2 and width 1.
+        </li>
+        <li>
+         The gap for this increasing curve is (f(2)−f(0))·2/n=8/n.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="midpoint" id="problem-midpoint">
+      <div class="exercise-head">
+       <h3>
+        Estimate with midpoint samples
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        Approximate the integral with three midpoint rectangles of equal width. Find the width and the estimate.
+       </p>
+       <div class="equation limit-display">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+         <mrow>
+          <msubsup>
+           <mo>
+            ∫
+           </mo>
+           <mrow>
+            <mtext>
+             0
+            </mtext>
+           </mrow>
+           <mrow>
+            <mtext>
+             3
+            </mtext>
+           </mrow>
+          </msubsup>
+          <mrow>
+           <msup>
+            <mi>
+             x
+            </mi>
+            <mn>
+             2
+            </mn>
+           </msup>
+          </mrow>
+          <mi mathvariant="normal">
+           d
+          </mi>
+          <mi>
+           x
+          </mi>
+         </mrow>
+        </math>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        Width Δx
+        <input autocomplete="off" maxlength="60" name="width" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Midpoint sum
+        <input autocomplete="off" maxlength="60" name="sum" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Divide the interval length by three.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="guarantee" id="problem-guarantee">
+      <div class="exercise-head">
+       <h3>
+        Choose a guaranteed accuracy
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Challenge
+      </p>
+      <div class="integral-task">
+       <p>
+        A continuous increasing function on [1, 5] has f(1)=2 and f(5)=10. For n equal subintervals, find the smallest positive integer n for which the right-minus-left gap is at most 0.25.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        Minimum n
+        <input autocomplete="off" maxlength="60" name="n" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        The gap is (5−1)(10−2)/n. Solve the resulting inequality.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="notation">
+     <h2>
+      3. The definite integral and its properties
+     </h2>
+     <p>
+      For a continuous function on a closed interval, the Riemann sums approach a unique number as the largest width tends to zero, independently of the sample points. This number is the definite integral. The signed contribution below the horizontal axis is negative, because the height of the rectangle is negative.
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         x
+        </mi>
+        <mo>
+         =
+        </mo>
+        <munder>
+         <mi>
+          lim
+         </mi>
+         <mrow>
+          <mi>
+           n
+          </mi>
+          <mo>
+           →
+          </mo>
+          <mi>
+           ∞
+          </mi>
+         </mrow>
+        </munder>
+        <munderover>
+         <mo>
+          ∑
+         </mo>
+         <mrow>
+          <mi>
+           i
+          </mi>
+          <mo>
+           =
+          </mo>
+          <mn>
+           1
+          </mn>
+         </mrow>
+         <mi>
+          n
+         </mi>
+        </munderover>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <msub>
+         <mi>
+          c
+         </mi>
+         <mi>
+          i
+         </mi>
+        </msub>
+        <mo>
+         )
+        </mo>
+        <mi>
+         Δ
+        </mi>
+        <mi>
+         x
+        </mi>
+       </mrow>
+      </math>
+     </div>
+     <p>
+      The displayed limit uses equal subintervals. For a general partition, the maximum width must approach zero. The result is a number, not a family of functions: no +C appears in the value of a definite integral.
+     </p>
+     <div class="worked limit-worked">
+      <h3>
+       Example — signed area and additivity
+      </h3>
+      <p>
+       A graph forms a triangle of area 6 above the axis and another of area 2 below it. The signed integral is 6−2=4, while the geometric area is 8. Reversing the bounds gives −4. Splitting at the shared endpoint and adding the integrals gives the original integral. Multiplying the integrand by a constant multiplies the integral by that constant.
+      </p>
+     </div>
+     <p>
+      These properties hold for integrable functions; continuity is a sufficient condition, not a necessary one. A function with a finite number of jump discontinuities can still be integrable.
+     </p>
+     <div class="worked limit-worked">
+      <h3>
+       Example — obtain the exact integral from a sequence of sums
+      </h3>
+      <p>
+       Find the integral of
+       <span class="limit-inline-math" data-notation="f(x)=2x+1">
+        f(x)=2x+1
+       </span>
+       on [0, 1] without using an antiderivative. Use n equal intervals, width 1/n, and right endpoints xᵢ=i/n.
+      </p>
+      <div class="equation">
+       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+         <msub>
+          <mi>
+           R
+          </mi>
+          <mi>
+           n
+          </mi>
+         </msub>
+         <mo>
+          =
+         </mo>
+         <munderover>
+          <mo>
+           ∑
+          </mo>
+          <mrow>
+           <mi>
+            i
+           </mi>
+           <mo>
+            =
+           </mo>
+           <mn>
+            1
+           </mn>
+          </mrow>
+          <mi>
+           n
+          </mi>
+         </munderover>
+         <mo>
+          (
+         </mo>
+         <mfrac>
+          <mrow>
+           <mn>
+            2
+           </mn>
+           <mi>
+            i
+           </mi>
+          </mrow>
+          <mi>
+           n
+          </mi>
+         </mfrac>
+         <mo>
+          +
+         </mo>
+         <mn>
+          1
+         </mn>
+         <mo>
+          )
+         </mo>
+         <mfrac>
+          <mn>
+           1
+          </mn>
+          <mi>
+           n
+          </mi>
+         </mfrac>
+        </mrow>
+       </math>
+      </div>
+      <p>
+       Distribute the width across the terms. The sum of the first n integers is n(n+1)/2, and the sum of n ones is n.
+      </p>
+      <div class="equation">
+       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+         <msub>
+          <mi>
+           R
+          </mi>
+          <mi>
+           n
+          </mi>
+         </msub>
+         <mo>
+          =
+         </mo>
+         <mfrac>
+          <mn>
+           2
+          </mn>
+          <msup>
+           <mi>
+            n
+           </mi>
+           <mn>
+            2
+           </mn>
+          </msup>
+         </mfrac>
+         <mo>
+          ·
+         </mo>
+         <mfrac>
+          <mrow>
+           <mi>
+            n
+           </mi>
+           <mo>
+            (
+           </mo>
+           <mi>
+            n
+           </mi>
+           <mo>
+            +
+           </mo>
+           <mn>
+            1
+           </mn>
+           <mo>
+            )
+           </mo>
+          </mrow>
+          <mn>
+           2
+          </mn>
+         </mfrac>
+         <mo>
+          +
+         </mo>
+         <mfrac>
+          <mi>
+           n
+          </mi>
+          <mi>
+           n
+          </mi>
+         </mfrac>
+         <mo>
+          =
+         </mo>
+         <mn>
+          2
+         </mn>
+         <mo>
+          +
+         </mo>
+         <mfrac>
+          <mn>
+           1
+          </mn>
+          <mi>
+           n
+          </mi>
+         </mfrac>
+        </mrow>
+       </math>
+      </div>
+      <p>
+       As n tends to infinity, 1/n tends to zero. The limiting sum is 2. The rectangles approach an exact integral; we have not yet used the Fundamental Theorem. A trapezoid with parallel sides of lengths 1 and 3 and width 1 independently confirms that area.
+      </p>
+     </div>
+     <form class="exercise limit-problem diff-problem" data-exercise="notation" id="problem-notation">
+      <div class="exercise-head">
+       <h3>
+        Interpret a definite integral
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        Evaluate the constant integral geometrically. Then reverse the limits.
+       </p>
+       <div class="equation limit-display">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+         <mrow>
+          <msubsup>
+           <mo>
+            ∫
+           </mo>
+           <mrow>
+            <mtext>
+             2
+            </mtext>
+           </mrow>
+           <mrow>
+            <mtext>
+             7
+            </mtext>
+           </mrow>
+          </msubsup>
+          <mrow>
+           <mn>
+            4
+           </mn>
+          </mrow>
+          <mi mathvariant="normal">
+           d
+          </mi>
+          <mi>
+           x
+          </mi>
+         </mrow>
+        </math>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        Forward integral
+        <input autocomplete="off" maxlength="60" name="forward" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Reversed integral
+        <input autocomplete="off" maxlength="60" name="reverse" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Height 4 times width 5.
+        </li>
+        <li>
+         Reversing the bounds negates the signed integral.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="geometric" id="problem-geometric">
+      <div class="exercise-head">
+       <h3>
+        Read the signed integral from a graph
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        The graph is made of straight segments joining (0,0), (2,4), (4,0), (6,−2). Find the positive area, the magnitude of the negative area, and the signed integral from 0 to 6.
+       </p>
+      </div>
+      <figure class="limit-figure limit-task-graph">
+       <svg aria-label="Piecewise-linear graph; coordinates are given in the question." role="img" viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+        <path class="int-grid" d="M60.0 24V276">
+        </path>
+        <text text-anchor="middle" x="60.0" y="296">
+         0
+        </text>
+        <path class="int-grid" d="M148.33333333333331 24V276">
+        </path>
+        <text text-anchor="middle" x="148.33333333333331" y="296">
+         1
+        </text>
+        <path class="int-grid" d="M236.66666666666666 24V276">
+        </path>
+        <text text-anchor="middle" x="236.66666666666666" y="296">
+         2
+        </text>
+        <path class="int-grid" d="M325.0 24V276">
+        </path>
+        <text text-anchor="middle" x="325.0" y="296">
+         3
+        </text>
+        <path class="int-grid" d="M413.3333333333333 24V276">
+        </path>
+        <text text-anchor="middle" x="413.3333333333333" y="296">
+         4
+        </text>
+        <path class="int-grid" d="M501.6666666666667 24V276">
+        </path>
+        <text text-anchor="middle" x="501.6666666666667" y="296">
+         5
+        </text>
+        <path class="int-grid" d="M590.0 24V276">
+        </path>
+        <text text-anchor="middle" x="590.0" y="296">
+         6
+        </text>
+        <path class="int-grid" d="M60 244.5H590">
+        </path>
+        <text text-anchor="end" x="50" y="248.5">
+         -2
+        </text>
+        <path class="int-grid" d="M60 181.5H590">
+        </path>
+        <text text-anchor="end" x="50" y="185.5">
+         0
+        </text>
+        <path class="int-grid" d="M60 118.5H590">
+        </path>
+        <text text-anchor="end" x="50" y="122.5">
+         2
+        </text>
+        <path class="int-grid" d="M60 55.5H590">
+        </path>
+        <text text-anchor="end" x="50" y="59.5">
+         4
+        </text>
+        <path class="int-axis" d="M60 181.5H590">
+        </path>
+        <path class="int-axis" d="M60.0 24V276">
+        </path>
+        <polygon class="int-fill positive" points="60.00,181.50 64.42,178.35 68.83,175.20 73.25,172.05 77.67,168.90 82.08,165.75 86.50,162.60 90.92,159.45 95.33,156.30 99.75,153.15 104.17,150.00 108.58,146.85 113.00,143.70 117.42,140.55 121.83,137.40 126.25,134.25 130.67,131.10 135.08,127.95 139.50,124.80 143.92,121.65 148.33,118.50 152.75,115.35 157.17,112.20 161.58,109.05 166.00,105.90 170.42,102.75 174.83,99.60 179.25,96.45 183.67,93.30 188.08,90.15 192.50,87.00 196.92,83.85 201.33,80.70 205.75,77.55 210.17,74.40 214.58,71.25 219.00,68.10 223.42,64.95 227.83,61.80 232.25,58.65 236.67,55.50 241.08,58.65 245.50,61.80 249.92,64.95 254.33,68.10 258.75,71.25 263.17,74.40 267.58,77.55 272.00,80.70 276.42,83.85 280.83,87.00 285.25,90.15 289.67,93.30 294.08,96.45 298.50,99.60 302.92,102.75 307.33,105.90 311.75,109.05 316.17,112.20 320.58,115.35 325.00,118.50 329.42,121.65 333.83,124.80 338.25,127.95 342.67,131.10 347.08,134.25 351.50,137.40 355.92,140.55 360.33,143.70 364.75,146.85 369.17,150.00 373.58,153.15 378.00,156.30 382.42,159.45 386.83,162.60 391.25,165.75 395.67,168.90 400.08,172.05 404.50,175.20 408.92,178.35 413.33,181.50 413.33,181.50 408.92,181.50 404.50,181.50 400.08,181.50 395.67,181.50 391.25,181.50 386.83,181.50 382.42,181.50 378.00,181.50 373.58,181.50 369.17,181.50 364.75,181.50 360.33,181.50 355.92,181.50 351.50,181.50 347.08,181.50 342.67,181.50 338.25,181.50 333.83,181.50 329.42,181.50 325.00,181.50 320.58,181.50 316.17,181.50 311.75,181.50 307.33,181.50 302.92,181.50 298.50,181.50 294.08,181.50 289.67,181.50 285.25,181.50 280.83,181.50 276.42,181.50 272.00,181.50 267.58,181.50 263.17,181.50 258.75,181.50 254.33,181.50 249.92,181.50 245.50,181.50 241.08,181.50 236.67,181.50 232.25,181.50 227.83,181.50 223.42,181.50 219.00,181.50 214.58,181.50 210.17,181.50 205.75,181.50 201.33,181.50 196.92,181.50 192.50,181.50 188.08,181.50 183.67,181.50 179.25,181.50 174.83,181.50 170.42,181.50 166.00,181.50 161.58,181.50 157.17,181.50 152.75,181.50 148.33,181.50 143.92,181.50 139.50,181.50 135.08,181.50 130.67,181.50 126.25,181.50 121.83,181.50 117.42,181.50 113.00,181.50 108.58,181.50 104.17,181.50 99.75,181.50 95.33,181.50 90.92,181.50 86.50,181.50 82.08,181.50 77.67,181.50 73.25,181.50 68.83,181.50 64.42,181.50 60.00,181.50">
+        </polygon>
+        <polygon class="int-fill negative" points="413.33,181.50 415.54,182.29 417.75,183.07 419.96,183.86 422.17,184.65 424.38,185.44 426.58,186.23 428.79,187.01 431.00,187.80 433.21,188.59 435.42,189.38 437.62,190.16 439.83,190.95 442.04,191.74 444.25,192.52 446.46,193.31 448.67,194.10 450.87,194.89 453.08,195.68 455.29,196.46 457.50,197.25 459.71,198.04 461.92,198.82 464.13,199.61 466.33,200.40 468.54,201.19 470.75,201.98 472.96,202.76 475.17,203.55 477.38,204.34 479.58,205.12 481.79,205.91 484.00,206.70 486.21,207.49 488.42,208.27 490.62,209.06 492.83,209.85 495.04,210.64 497.25,211.43 499.46,212.21 501.67,213.00 503.88,213.79 506.08,214.57 508.29,215.36 510.50,216.15 512.71,216.94 514.92,217.73 517.12,218.51 519.33,219.30 521.54,220.09 523.75,220.88 525.96,221.66 528.17,222.45 530.38,223.24 532.58,224.02 534.79,224.81 537.00,225.60 539.21,226.39 541.42,227.18 543.62,227.96 545.83,228.75 548.04,229.54 550.25,230.32 552.46,231.11 554.67,231.90 556.88,232.69 559.08,233.48 561.29,234.26 563.50,235.05 565.71,235.84 567.92,236.62 570.12,237.41 572.33,238.20 574.54,238.99 576.75,239.77 578.96,240.56 581.17,241.35 583.38,242.14 585.58,242.93 587.79,243.71 590.00,244.50 590.00,181.50 587.79,181.50 585.58,181.50 583.38,181.50 581.17,181.50 578.96,181.50 576.75,181.50 574.54,181.50 572.33,181.50 570.12,181.50 567.92,181.50 565.71,181.50 563.50,181.50 561.29,181.50 559.08,181.50 556.88,181.50 554.67,181.50 552.46,181.50 550.25,181.50 548.04,181.50 545.83,181.50 543.62,181.50 541.42,181.50 539.21,181.50 537.00,181.50 534.79,181.50 532.58,181.50 530.38,181.50 528.17,181.50 525.96,181.50 523.75,181.50 521.54,181.50 519.33,181.50 517.12,181.50 514.92,181.50 512.71,181.50 510.50,181.50 508.29,181.50 506.08,181.50 503.88,181.50 501.67,181.50 499.46,181.50 497.25,181.50 495.04,181.50 492.83,181.50 490.62,181.50 488.42,181.50 486.21,181.50 484.00,181.50 481.79,181.50 479.58,181.50 477.38,181.50 475.17,181.50 472.96,181.50 470.75,181.50 468.54,181.50 466.33,181.50 464.13,181.50 461.92,181.50 459.71,181.50 457.50,181.50 455.29,181.50 453.08,181.50 450.87,181.50 448.67,181.50 446.46,181.50 444.25,181.50 442.04,181.50 439.83,181.50 437.62,181.50 435.42,181.50 433.21,181.50 431.00,181.50 428.79,181.50 426.58,181.50 424.38,181.50 422.17,181.50 419.96,181.50 417.75,181.50 415.54,181.50 413.33,181.50">
+        </polygon>
+        <polyline class="int-curve" points="60.00,181.50 62.65,179.61 65.30,177.72 67.95,175.83 70.60,173.94 73.25,172.05 75.90,170.16 78.55,168.27 81.20,166.38 83.85,164.49 86.50,162.60 89.15,160.71 91.80,158.82 94.45,156.93 97.10,155.04 99.75,153.15 102.40,151.26 105.05,149.37 107.70,147.48 110.35,145.59 113.00,143.70 115.65,141.81 118.30,139.92 120.95,138.03 123.60,136.14 126.25,134.25 128.90,132.36 131.55,130.47 134.20,128.58 136.85,126.69 139.50,124.80 142.15,122.91 144.80,121.02 147.45,119.13 150.10,117.24 152.75,115.35 155.40,113.46 158.05,111.57 160.70,109.68 163.35,107.79 166.00,105.90 168.65,104.01 171.30,102.12 173.95,100.23 176.60,98.34 179.25,96.45 181.90,94.56 184.55,92.67 187.20,90.78 189.85,88.89 192.50,87.00 195.15,85.11 197.80,83.22 200.45,81.33 203.10,79.44 205.75,77.55 208.40,75.66 211.05,73.77 213.70,71.88 216.35,69.99 219.00,68.10 221.65,66.21 224.30,64.32 226.95,62.43 229.60,60.54 232.25,58.65 234.90,56.76 237.55,56.13 240.20,58.02 242.85,59.91 245.50,61.80 248.15,63.69 250.80,65.58 253.45,67.47 256.10,69.36 258.75,71.25 261.40,73.14 264.05,75.03 266.70,76.92 269.35,78.81 272.00,80.70 274.65,82.59 277.30,84.48 279.95,86.37 282.60,88.26 285.25,90.15 287.90,92.04 290.55,93.93 293.20,95.82 295.85,97.71 298.50,99.60 301.15,101.49 303.80,103.38 306.45,105.27 309.10,107.16 311.75,109.05 314.40,110.94 317.05,112.83 319.70,114.72 322.35,116.61 325.00,118.50 327.65,120.39 330.30,122.28 332.95,124.17 335.60,126.06 338.25,127.95 340.90,129.84 343.55,131.73 346.20,133.62 348.85,135.51 351.50,137.40 354.15,139.29 356.80,141.18 359.45,143.07 362.10,144.96 364.75,146.85 367.40,148.74 370.05,150.63 372.70,152.52 375.35,154.41 378.00,156.30 380.65,158.19 383.30,160.08 385.95,161.97 388.60,163.86 391.25,165.75 393.90,167.64 396.55,169.53 399.20,171.42 401.85,173.31 404.50,175.20 407.15,177.09 409.80,178.98 412.45,180.87 415.10,182.13 417.75,183.07 420.40,184.02 423.05,184.97 425.70,185.91 428.35,186.85 431.00,187.80 433.65,188.75 436.30,189.69 438.95,190.63 441.60,191.58 444.25,192.52 446.90,193.47 449.55,194.41 452.20,195.36 454.85,196.30 457.50,197.25 460.15,198.20 462.80,199.14 465.45,200.09 468.10,201.03 470.75,201.98 473.40,202.92 476.05,203.87 478.70,204.81 481.35,205.75 484.00,206.70 486.65,207.65 489.30,208.59 491.95,209.53 494.60,210.48 497.25,211.43 499.90,212.37 502.55,213.31 505.20,214.26 507.85,215.21 510.50,216.15 513.15,217.09 515.80,218.04 518.45,218.99 521.10,219.93 523.75,220.88 526.40,221.82 529.05,222.76 531.70,223.71 534.35,224.66 537.00,225.60 539.65,226.54 542.30,227.49 544.95,228.44 547.60,229.38 550.25,230.32 552.90,231.27 555.55,232.22 558.20,233.16 560.85,234.10 563.50,235.05 566.15,236.00 568.80,236.94 571.45,237.88 574.10,238.83 576.75,239.77 579.40,240.72 582.05,241.66 584.70,242.61 587.35,243.55 590.00,244.50">
+        </polyline>
+        <text text-anchor="end" x="590" y="315">
+         x
+        </text>
+        <text x="60" y="15">
+         y
+        </text>
+       </svg>
+       <figcaption>
+        Piecewise-linear graph; coordinates are given in the question.
+       </figcaption>
+      </figure>
+      <div class="fields">
+       <label>
+        Positive area
+        <input autocomplete="off" maxlength="60" name="positive" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Magnitude below axis
+        <input autocomplete="off" maxlength="60" name="negative" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Signed integral
+        <input autocomplete="off" maxlength="60" name="integral" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        The first triangle has base 4 and height 4.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="properties" id="problem-properties">
+      <div class="exercise-head">
+       <h3>
+        Use additivity without a formula
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        You know that the integral of f from 1 to 4 is 7, and from 4 to 6 is −2. Find the integral from 1 to 6, from 6 to 1, and the integral of 3f from 1 to 6.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        Integral from 1 to 6
+        <input autocomplete="off" maxlength="60" name="sum" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Integral from 6 to 1
+        <input autocomplete="off" maxlength="60" name="reverse" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Integral of 3f
+        <input autocomplete="off" maxlength="60" name="scaled" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Add adjacent signed integrals.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="reasoning">
+     <h2>
+      Explain the method
+     </h2>
+     <div class="limit-reasoning">
+      <p>
+       Why is a midpoint estimate not automatically an upper or lower bound?
+      </p>
+      <p class="small">
+       Write your reasoning in the notebook before comparing with the explanation. This is a self-check, not an automatically graded proof.
+      </p>
+      <details class="optional-solution">
+       <summary>
+        Compare with a reasoned answer
+       </summary>
+       <p>
+        For a general function the midpoint height need not be its maximum or minimum on a subinterval. Even for monotone functions the midpoint height lies between endpoints; convexity or other information is needed to establish its error direction.
+       </p>
+      </details>
+     </div>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Assessment
+      </h2>
+      <p>
+       Solve these problems independently. Exact fractions and equivalent supported algebraic expressions are accepted. Use the notebook for your working, then submit the assessment.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="sum">
+       <legend>
+        Problem 1 — Midpoint sum
+       </legend>
+       <div class="integral-task">
+        For
+        <span class="limit-inline-math" data-notation="f(x)=2x">
+         f(x)=2x
+        </span>
+        on [0,4] with n=2, calculate the midpoint sum.
+       </div>
+       <div class="fields">
+        <label>
+         Sum
+         <input autocomplete="off" maxlength="60" name="answer" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="bound">
+       <legend>
+        Problem 2 — Compare approximations
+       </legend>
+       <p>
+        For positive decreasing f, which endpoint sum overestimates?
+       </p>
+       <div class="fields">
+        <label>
+         Overestimate
+         <select name="choice" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="left">
+           Left
+          </option>
+          <option value="right">
+           Right
+          </option>
+         </select>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="width">
+       <legend>
+        Problem 3 — Partition
+       </legend>
+       <p>
+        Split [1,7] into 12 equal subintervals. Find Δx.
+       </p>
+       <div class="fields">
+        <label>
+         Width
+         <input autocomplete="off" maxlength="60" name="width" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="nonuniform">
+       <legend>
+        Nonuniform Riemann sum
+       </legend>
+       <div class="integral-task">
+        <p>
+         The partition is 0, 2, 3, 6. Use right endpoints for
+         <span class="limit-inline-math" data-notation="f(x)=x+1">
+          f(x)=x+1
+         </span>
+         .
+        </p>
+       </div>
+       <div class="fields">
+        <label>
+         Right sum
+         <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="integral-3.html">
+      Next: The fundamental theorem and signed area →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

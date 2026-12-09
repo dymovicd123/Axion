@@ -2,13 +2,34 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Profile | Axion</title>
         <link rel="stylesheet" href="assets/course.css">
         <script defer src="assets/profile.js">
         </script>
-    </head>
-    <body>
+    <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+    <body class="axion-interface">
         <header class="site-header">
             <div class="header-inner account-header">
                 <a class="brand" href="index.html"><span class="brand-mark">A</span>Axion</a>

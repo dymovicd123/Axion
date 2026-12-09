@@ -9,6 +9,16 @@ const completing = {
         balance: square(['h', 'k'], [4, -9], 'x² − 8x + 7 = (x − 4)² − 16 + 7 = (x − 4)² − 9.', 'Half the linear coefficient is −4. Remember to subtract the square you add.'),
         leading: square(['a', 'h', 'k'], [3, 2, -7], '3x² − 12x + 5 = 3(x² − 4x) + 5 = 3(x − 2)² − 12 + 5.', 'Factor out 3 from the x² and x terms first. The correction inside the brackets is also multiplied by 3.'),
         rewrite: square(['expression'], [poly([6, 4, -2])], '−2(x − 1)² + 8 = −2(x² − 2x + 1) + 8 = −2x² + 4x + 6.', 'Expand the square, distribute the negative coefficient to all three terms, then combine constants.'),
+        repair: {
+            keys: ['difference', 'expression'],
+            answer: [-18, { type: 'vertex', coefficients: [-13, 12, -2] }],
+            feedback: 'The proposed rule is 18 units too low: −2(x − 3)² − 13 expands to −2x² + 12x − 31. The corrected rule is −2(x − 3)² + 5. The two graphs then coincide.',
+            hint: 'Expand the proposed rule. The first two coefficients already match; only its constant needs to change.',
+            fieldHints: {
+                difference: 'Calculate proposed g(0) minus original f(0). Keep the sign: the proposed parabola is below the original.',
+                expression: 'Enter an equivalent completed-square expression, not the original expanded polynomial. Factor −2 out first and distribute it to the correction term.'
+            }
+        },
         minimum: square(
             ['a', 'h', 'k', 'other'],
             [2, -3, -13, -1],
@@ -23,6 +33,10 @@ const completing = {
         level: square(['a', 'h', 'k', 'other'], [4, 2, -3, 3], '4x² − 16x + 13 = 4(x − 2)² − 3. The reflection of x = 1 across x = 2 is x = 3.')
     }
 };
+Object.assign(completing.practice.identity, { fieldHints: { half: 'The middle coefficient is twice p, so solve 2p = 10.', missing: 'Square the half-coefficient, rather than the original coefficient.' } });
+Object.assign(completing.practice.balance, { fieldHints: { h: 'The completed square is (x − 4)². Which x makes it zero?', k: 'After adding 16 inside the expression, subtract 16 to keep the original value.' } });
+Object.assign(completing.practice.leading, { fieldHints: { a: 'The leading coefficient is unchanged.', h: 'Factor 3 from the first two terms, then halve −4.', k: 'The correction −4 inside the brackets is multiplied by 3 before adding 5.' } });
+Object.assign(completing.practice.minimum, { fieldHints: { a: 'The x² coefficient stays 2.', h: 'After factoring 2, the middle coefficient is 6. The bracket is x + 3.', k: 'The correction −9 is multiplied by 2; then add 5.', other: 'Reflect x = −5 in the axis x = −3; the reflected point is the same distance on the other side.' } });
 const equations = {
     id: 'quadratic-3',
     title: 'Quadratic equations',

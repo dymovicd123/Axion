@@ -47,7 +47,7 @@ function polynomial(node) {
 }
 
 function ast(value) {
-    return parse(String(value).replace(/²/g, '^2').replace(/³/g, '^3').replace(/√\s*(\d+(?:\.\d+)?)/g, 'sqrt($1)').replace(/,/g, '.'));
+    return parse(String(value).replace(/²/g, '^2').replace(/³/g, '^3').replace(/√\s*\(/g, 'sqrt(').replace(/√\s*(\d+(?:\.\d+)?)/g, 'sqrt($1)').replace(/,/g, '.'));
 }
 
 function constant(value) {
@@ -106,4 +106,21 @@ function equivalent(value, coefficients, factored = false, expanded = false) {
     } catch { return false; }
 }
 
-module.exports = { equivalent, constant, close, polynomial };
+function vertexEquivalent(value, coefficients) {
+    try {
+        const n = ast(value);
+        const p = polynomial(n);
+        if (p.length !== coefficients.length || !p.every((v, i) => close(v, coefficients[i]))) return false;
+        const scalar = node => polynomial(node).length === 1;
+        function square(node) {
+            if (node.type === 'unary') return square(node.child);
+            if (node.type !== 'binary') return false;
+            if (node.op === '*') return (scalar(node.left) && square(node.right)) || (scalar(node.right) && square(node.left));
+            if (node.op === '/') return scalar(node.right) && square(node.left);
+            return node.op === '^' && polynomial(node.left).length === 2 && close(constantNode(node.right), 2);
+        }
+        return square(n) || (n.type === 'binary' && ['+', '-'].includes(n.op) && ((square(n.left) && scalar(n.right)) || (scalar(n.left) && square(n.right))));
+    } catch { return false; }
+}
+
+module.exports = { equivalent, vertexEquivalent, constant, close, polynomial };

@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Antiderivatives and initial conditions | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-calculus-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/derivative-study.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/integral-study.css" rel="stylesheet"/>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="integral-1" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Integral calculus
+     </summary>
+     <ol class="outline-lessons">
+      <li class="current">
+       <a href="integral-1.html">
+        1. Antiderivatives and initial conditions
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#reverse">
+         Recovering a function from its derivative
+        </a>
+        <a href="#sum">
+         Rules and their limits
+        </a>
+        <a href="#initial">
+         Initial conditions and motion
+        </a>
+        <a href="#reasoning">
+         Explain the method
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="integral-2.html">
+        2. Riemann sums and definite integrals
+       </a>
+      </li>
+      <li>
+       <a href="integral-3.html">
+        3. The fundamental theorem and signed area
+       </a>
+      </li>
+      <li>
+       <a href="integral-4.html">
+        4. Substitution and geometric applications
+       </a>
+      </li>
+      <li>
+       <a href="integral-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="8" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Integral calculus
+     </div>
+     <p class="eyebrow">
+      Lesson 1 of 4
+     </p>
+     <h1>
+      Antiderivatives and initial conditions
+     </h1>
+     <p class="lead">
+      Reverse differentiation to reconstruct a quantity from its rate.
+     </p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+    <div class="definition limit-entry">
+     <h3>
+      Before you start
+     </h3>
+     <p>
+      Review the derivative rules from Differential Calculus. This lesson reverses differentiation: recover a function from its rate, then use a known value to fix the constant.
+     </p>
+     <p>
+      <strong>
+       Study:
+      </strong>
+      follow the explanations and worked examples.
+      <strong>
+       Practice:
+      </strong>
+      use the problem list, write your own mathematical reasoning, and check results. No separate laboratory is required.
+     </p>
+    </div>
+    <section class="lesson-section" id="reverse">
+     <h2>
+      1. Recovering a function from its derivative
+     </h2>
+     <p>
+      Differential calculus asks for the slope of a known function. Integration reverses this question: what function could have produced a given slope? If a car travels with a known velocity, we want its position, not another derivative. A function F is an antiderivative (primitive) of f on an interval if F′(x)=f(x) throughout that interval.
+     </p>
+     <div class="equation" data-notation="F(x)=x^3">
+      F(x)=x^3
+     </div>
+     <p>
+      The derivative is
+      <span class="limit-inline-math" data-notation="3x^2">
+       3x^2
+      </span>
+      . Adding 4, −10 or any other constant to F does not change its slope. Conversely, if two differentiable functions have equal derivatives on an interval, their difference has derivative zero. By the Mean Value Theorem their difference is constant on that interval.
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <mo>
+         ∫
+        </mo>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         x
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mi>
+         F
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mo>
+         +
+        </mo>
+        <mi>
+         C
+        </mi>
+       </mrow>
+      </math>
+     </div>
+     <p>
+      The integral symbol names the family of antiderivatives; dx identifies the variable, and C is an arbitrary constant. An indefinite integral is not a numerical area.
+     </p>
+     <figure class="limit-figure">
+      <svg aria-label="The blue and dashed orange curves differ by a constant. Their slopes at each x are identical." role="img" viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+       <path class="int-grid" d="M60.0 24V276">
+       </path>
+       <text text-anchor="middle" x="60.0" y="296">
+        -2
+       </text>
+       <path class="int-grid" d="M192.5 24V276">
+       </path>
+       <text text-anchor="middle" x="192.5" y="296">
+        -1
+       </text>
+       <path class="int-grid" d="M325.0 24V276">
+       </path>
+       <text text-anchor="middle" x="325.0" y="296">
+        0
+       </text>
+       <path class="int-grid" d="M457.5 24V276">
+       </path>
+       <text text-anchor="middle" x="457.5" y="296">
+        1
+       </text>
+       <path class="int-grid" d="M590.0 24V276">
+       </path>
+       <text text-anchor="middle" x="590.0" y="296">
+        2
+       </text>
+       <path class="int-grid" d="M60 276.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="280.0">
+        -2
+       </text>
+       <path class="int-grid" d="M60 220.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="224.0">
+        0
+       </text>
+       <path class="int-grid" d="M60 164.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="168.0">
+        2
+       </text>
+       <path class="int-grid" d="M60 108.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="112.0">
+        4
+       </text>
+       <path class="int-grid" d="M60 52.0H590">
+       </path>
+       <text text-anchor="end" x="50" y="56.0">
+        6
+       </text>
+       <path class="int-axis" d="M60 220.0H590">
+       </path>
+       <path class="int-axis" d="M325.0 24V276">
+       </path>
+       <polyline class="int-curve" points="60.00,108.00 62.65,110.23 65.30,112.44 67.95,114.62 70.60,116.78 73.25,118.92 75.90,121.04 78.55,123.13 81.20,125.20 83.85,127.25 86.50,129.28 89.15,131.28 91.80,133.27 94.45,135.23 97.10,137.16 99.75,139.08 102.40,140.97 105.05,142.84 107.70,144.69 110.35,146.52 113.00,148.32 115.65,150.10 118.30,151.86 120.95,153.60 123.60,155.31 126.25,157.00 128.90,158.67 131.55,160.32 134.20,161.94 136.85,163.54 139.50,165.12 142.15,166.68 144.80,168.21 147.45,169.72 150.10,171.21 152.75,172.68 155.40,174.12 158.05,175.55 160.70,176.95 163.35,178.32 166.00,179.68 168.65,181.01 171.30,182.32 173.95,183.61 176.60,184.88 179.25,186.12 181.90,187.34 184.55,188.54 187.20,189.72 189.85,190.87 192.50,192.00 195.15,193.11 197.80,194.20 200.45,195.26 203.10,196.30 205.75,197.32 208.40,198.32 211.05,199.29 213.70,200.24 216.35,201.17 219.00,202.08 221.65,202.96 224.30,203.83 226.95,204.67 229.60,205.48 232.25,206.28 234.90,207.05 237.55,207.80 240.20,208.53 242.85,209.24 245.50,209.92 248.15,210.58 250.80,211.22 253.45,211.84 256.10,212.43 258.75,213.00 261.40,213.55 264.05,214.08 266.70,214.58 269.35,215.06 272.00,215.52 274.65,215.96 277.30,216.37 279.95,216.76 282.60,217.13 285.25,217.48 287.90,217.80 290.55,218.11 293.20,218.39 295.85,218.64 298.50,218.88 301.15,219.09 303.80,219.28 306.45,219.45 309.10,219.60 311.75,219.72 314.40,219.82 317.05,219.90 319.70,219.96 322.35,219.99 325.00,220.00 327.65,219.99 330.30,219.96 332.95,219.90 335.60,219.82 338.25,219.72 340.90,219.60 343.55,219.45 346.20,219.28 348.85,219.09 351.50,218.88 354.15,218.64 356.80,218.39 359.45,218.11 362.10,217.80 364.75,217.48 367.40,217.13 370.05,216.76 372.70,216.37 375.35,215.96 378.00,215.52 380.65,215.06 383.30,214.58 385.95,214.08 388.60,213.55 391.25,213.00 393.90,212.43 396.55,211.84 399.20,211.22 401.85,210.58 404.50,209.92 407.15,209.24 409.80,208.53 412.45,207.80 415.10,207.05 417.75,206.28 420.40,205.48 423.05,204.67 425.70,203.83 428.35,202.96 431.00,202.08 433.65,201.17 436.30,200.24 438.95,199.29 441.60,198.32 444.25,197.32 446.90,196.30 449.55,195.26 452.20,194.20 454.85,193.11 457.50,192.00 460.15,190.87 462.80,189.72 465.45,188.54 468.10,187.34 470.75,186.12 473.40,184.88 476.05,183.61 478.70,182.32 481.35,181.01 484.00,179.68 486.65,178.32 489.30,176.95 491.95,175.55 494.60,174.12 497.25,172.68 499.90,171.21 502.55,169.72 505.20,168.21 507.85,166.68 510.50,165.12 513.15,163.54 515.80,161.94 518.45,160.32 521.10,158.67 523.75,157.00 526.40,155.31 529.05,153.60 531.70,151.86 534.35,150.10 537.00,148.32 539.65,146.52 542.30,144.69 544.95,142.84 547.60,140.97 550.25,139.08 552.90,137.16 555.55,135.23 558.20,133.27 560.85,131.28 563.50,129.28 566.15,127.25 568.80,125.20 571.45,123.13 574.10,121.04 576.75,118.92 579.40,116.78 582.05,114.62 584.70,112.44 587.35,110.23 590.00,108.00">
+       </polyline>
+       <polyline class="int-other" points="60.00,52.00 62.65,54.23 65.30,56.44 67.95,58.62 70.60,60.78 73.25,62.92 75.90,65.04 78.55,67.13 81.20,69.20 83.85,71.25 86.50,73.28 89.15,75.28 91.80,77.27 94.45,79.23 97.10,81.16 99.75,83.08 102.40,84.97 105.05,86.84 107.70,88.69 110.35,90.52 113.00,92.32 115.65,94.10 118.30,95.86 120.95,97.60 123.60,99.31 126.25,101.00 128.90,102.67 131.55,104.32 134.20,105.94 136.85,107.54 139.50,109.12 142.15,110.68 144.80,112.21 147.45,113.72 150.10,115.21 152.75,116.68 155.40,118.12 158.05,119.55 160.70,120.95 163.35,122.32 166.00,123.68 168.65,125.01 171.30,126.32 173.95,127.61 176.60,128.88 179.25,130.12 181.90,131.34 184.55,132.54 187.20,133.72 189.85,134.87 192.50,136.00 195.15,137.11 197.80,138.20 200.45,139.26 203.10,140.30 205.75,141.32 208.40,142.32 211.05,143.29 213.70,144.24 216.35,145.17 219.00,146.08 221.65,146.96 224.30,147.83 226.95,148.67 229.60,149.48 232.25,150.28 234.90,151.05 237.55,151.80 240.20,152.53 242.85,153.24 245.50,153.92 248.15,154.58 250.80,155.22 253.45,155.84 256.10,156.43 258.75,157.00 261.40,157.55 264.05,158.08 266.70,158.58 269.35,159.06 272.00,159.52 274.65,159.96 277.30,160.37 279.95,160.76 282.60,161.13 285.25,161.48 287.90,161.80 290.55,162.11 293.20,162.39 295.85,162.64 298.50,162.88 301.15,163.09 303.80,163.28 306.45,163.45 309.10,163.60 311.75,163.72 314.40,163.82 317.05,163.90 319.70,163.96 322.35,163.99 325.00,164.00 327.65,163.99 330.30,163.96 332.95,163.90 335.60,163.82 338.25,163.72 340.90,163.60 343.55,163.45 346.20,163.28 348.85,163.09 351.50,162.88 354.15,162.64 356.80,162.39 359.45,162.11 362.10,161.80 364.75,161.48 367.40,161.13 370.05,160.76 372.70,160.37 375.35,159.96 378.00,159.52 380.65,159.06 383.30,158.58 385.95,158.08 388.60,157.55 391.25,157.00 393.90,156.43 396.55,155.84 399.20,155.22 401.85,154.58 404.50,153.92 407.15,153.24 409.80,152.53 412.45,151.80 415.10,151.05 417.75,150.28 420.40,149.48 423.05,148.67 425.70,147.83 428.35,146.96 431.00,146.08 433.65,145.17 436.30,144.24 438.95,143.29 441.60,142.32 444.25,141.32 446.90,140.30 449.55,139.26 452.20,138.20 454.85,137.11 457.50,136.00 460.15,134.87 462.80,133.72 465.45,132.54 468.10,131.34 470.75,130.12 473.40,128.88 476.05,127.61 478.70,126.32 481.35,125.01 484.00,123.68 486.65,122.32 489.30,120.95 491.95,119.55 494.60,118.12 497.25,116.68 499.90,115.21 502.55,113.72 505.20,112.21 507.85,110.68 510.50,109.12 513.15,107.54 515.80,105.94 518.45,104.32 521.10,102.67 523.75,101.00 526.40,99.31 529.05,97.60 531.70,95.86 534.35,94.10 537.00,92.32 539.65,90.52 542.30,88.69 544.95,86.84 547.60,84.97 550.25,83.08 552.90,81.16 555.55,79.23 558.20,77.27 560.85,75.28 563.50,73.28 566.15,71.25 568.80,69.20 571.45,67.13 574.10,65.04 576.75,62.92 579.40,60.78 582.05,58.62 584.70,56.44 587.35,54.23 590.00,52.00">
+       </polyline>
+       <text text-anchor="end" x="590" y="315">
+        x
+       </text>
+       <text x="60" y="15">
+        y
+       </text>
+      </svg>
+      <figcaption>
+       The blue and dashed orange curves differ by a constant. Their slopes at each x are identical.
+      </figcaption>
+     </figure>
+     <div class="worked limit-worked">
+      <h3>
+       Example — determine the constant
+      </h3>
+      <p>
+       If
+       <span class="limit-inline-math">
+        F′(x) = 2x
+       </span>
+       and F(2)=7, first find
+       <span class="limit-inline-math">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+         <mrow>
+          <mi>
+           F
+          </mi>
+          <mo>
+           (
+          </mo>
+          <mi>
+           x
+          </mi>
+          <mo>
+           )
+          </mo>
+          <mo>
+           =
+          </mo>
+          <msup>
+           <mi>
+            x
+           </mi>
+           <mn>
+            2
+           </mn>
+          </msup>
+          <mo>
+           +
+          </mo>
+          <mi>
+           C
+          </mi>
+         </mrow>
+        </math>
+       </span>
+       . Then 4+C=7, so C=3. Differentiate the result and check the known value.
+      </p>
+     </div>
+     <form class="exercise limit-problem diff-problem" data-exercise="reverse" id="problem-reverse">
+      <div class="exercise-head">
+       <h3>
+        Reverse a power
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        Find one antiderivative of
+        <span class="limit-inline-math" data-notation="8x^3">
+         8x^3
+        </span>
+        . Choose the member of the family with
+        <span class="limit-inline-math" data-notation="F(0)=0">
+         F(0)=0
+        </span>
+        .
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        F(x), with F(0)=0
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Increase the power to 4 and divide 8 by 4.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="family" id="problem-family">
+      <div class="exercise-head">
+       <h3>
+        Recover a family of primitives
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        The slope of a curve is
+        <span class="limit-inline-math" data-notation="2x-5">
+         2x-5
+        </span>
+        everywhere. Find the unique member passing through (3, 4). Then find its height at x = 0.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        F(x)
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        F(0)
+        <input autocomplete="off" maxlength="60" name="height" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Integrate each term, then use F(3)=4.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="verify" id="problem-verify">
+      <div class="exercise-head">
+       <h3>
+        Detect an incorrect primitive
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        A student claims
+        <span class="limit-inline-math" data-notation="G(x)=3x^4-2x^2">
+         G(x)=3x^4-2x^2
+        </span>
+        is a primitive of
+        <span class="limit-inline-math" data-notation="12x^3-2x">
+         12x^3-2x
+        </span>
+        . Find G′ and the corrected primitive with zero constant.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        G′(x)
+        <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Corrected primitive
+        <input autocomplete="off" maxlength="60" name="primitive" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Differentiate the proposed result.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="sum">
+     <h2>
+      2. Rules and their limits
+     </h2>
+     <p>
+      For a real exponent n≠−1, wherever the power is defined and differentiable, the reverse power rule follows directly from differentiation: increasing the exponent by one and dividing by that new exponent undoes the derivative.
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <mo>
+         ∫
+        </mo>
+        <msup>
+         <mi>
+          x
+         </mi>
+         <mi>
+          n
+         </mi>
+        </msup>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         x
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mfrac>
+         <msup>
+          <mi>
+           x
+          </mi>
+          <mrow>
+           <mi>
+            n
+           </mi>
+           <mo>
+            +
+           </mo>
+           <mn>
+            1
+           </mn>
+          </mrow>
+         </msup>
+         <mrow>
+          <mi>
+           n
+          </mi>
+          <mo>
+           +
+          </mo>
+          <mn>
+           1
+          </mn>
+         </mrow>
+        </mfrac>
+        <mo>
+         +
+        </mo>
+        <mi>
+         C
+        </mi>
+       </mrow>
+      </math>
+     </div>
+     <p>
+      The exception n=−1 is essential: division by zero is impossible. On intervals not crossing zero the primitive of 1/x is ln|x|. Linearity permits a sum of terms to be integrated term by term; there is no corresponding general rule for a product or quotient.
+     </p>
+     <div class="limit-table-wrap">
+      <table class="lesson-table">
+       <thead>
+        <tr>
+         <th scope="col">
+          Integrand
+         </th>
+         <th scope="col">
+          One primitive
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          <span class="limit-inline-math" data-notation="1">
+           1
+          </span>
+         </td>
+         <td>
+          <span class="limit-inline-math" data-notation="x">
+           x
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <span class="limit-inline-math" data-notation="1/x">
+           1/x
+          </span>
+         </td>
+         <td>
+          <span>
+           ln|x|
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <span class="limit-inline-math" data-notation="cos(x)">
+           cos(x)
+          </span>
+         </td>
+         <td>
+          <span class="limit-inline-math" data-notation="sin(x)">
+           sin(x)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <span class="limit-inline-math" data-notation="sin(x)">
+           sin(x)
+          </span>
+         </td>
+         <td>
+          <span class="limit-inline-math" data-notation="-cos(x)">
+           -cos(x)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <span class="limit-inline-math" data-notation="exp(x)">
+           exp(x)
+          </span>
+         </td>
+         <td>
+          <span class="limit-inline-math" data-notation="exp(x)">
+           exp(x)
+          </span>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="worked limit-worked">
+      <h3>
+       Example — reverse the power rule term by term
+      </h3>
+      <p>
+       Integrate
+       <span class="limit-inline-math" data-notation="6x^2-4x+5">
+        6x^2-4x+5
+       </span>
+       .
+      </p>
+      <div class="equation">
+       <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+         <mn>
+          2
+         </mn>
+         <msup>
+          <mi>
+           x
+          </mi>
+          <mn>
+           3
+          </mn>
+         </msup>
+         <mo>
+          −
+         </mo>
+         <mn>
+          2
+         </mn>
+         <msup>
+          <mi>
+           x
+          </mi>
+          <mn>
+           2
+          </mn>
+         </msup>
+         <mo>
+          +
+         </mo>
+         <mn>
+          5
+         </mn>
+         <mi>
+          x
+         </mi>
+         <mo>
+          +
+         </mo>
+         <mi>
+          C
+         </mi>
+        </mrow>
+       </math>
+      </div>
+      <p>
+       Check by differentiation:
+       <span class="limit-inline-math" data-notation="6x^2-4x+5">
+        6x^2-4x+5
+       </span>
+       . For negative powers keep the domain: the primitive of
+       <span class="limit-inline-math" data-notation="4/x^2">
+        4/x^2
+       </span>
+       is
+       <span class="limit-inline-math" data-notation="-4/x">
+        -4/x
+       </span>
+       on either side of zero, with potentially different constants on disconnected intervals.
+      </p>
+     </div>
+     <form class="exercise limit-problem diff-problem" data-exercise="sum" id="problem-sum">
+      <div class="exercise-head">
+       <h3>
+        Check by differentiation
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        Find
+        <span class="limit-inline-math" data-notation="F(x)">
+         F(x)
+        </span>
+        satisfying
+        <span class="limit-inline-math" data-notation="6x^2+8x-3">
+         6x^2+8x-3
+        </span>
+        as its derivative and
+        <span class="limit-inline-math" data-notation="F(0)=0">
+         F(0)=0
+        </span>
+        . Differentiate your result to check.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        F(x)
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Integrate 6x², 8x, and −3 separately.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="negative-power" id="problem-negative-power">
+      <div class="exercise-head">
+       <h3>
+        Integrate a reciprocal power
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        On x &gt; 0, find a primitive of
+        <span class="limit-inline-math" data-notation="6/x^3">
+         6/x^3
+        </span>
+        such that
+        <span class="limit-inline-math" data-notation="F(1)=0">
+         F(1)=0
+        </span>
+        .
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        F(x)
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Rewrite as 6x⁻³. The power rule gives −3x⁻² plus a constant.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="trig-value" id="problem-trig-value">
+      <div class="exercise-head">
+       <h3>
+        Use an elementary antiderivative
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        Suppose
+        <span class="limit-inline-math" data-notation="F(x)">
+         F(x)
+        </span>
+        is a primitive of
+        <span class="limit-inline-math" data-notation="4cos(x)-2sin(x)">
+         4cos(x)-2sin(x)
+        </span>
+        with
+        <span class="limit-inline-math" data-notation="F(0)=3">
+         F(0)=3
+        </span>
+        . Use the derivative table to find F at π/2. Angles are in radians.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        Constant C in 4 sin x + 2 cos x + C
+        <input autocomplete="off" maxlength="60" name="constant" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        F(π/2)
+        <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        At zero, sin is zero and cos is one.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="initial">
+     <h2>
+      3. Initial conditions and motion
+     </h2>
+     <p>
+      An initial condition selects a particular function from the family. If the rate is velocity, integrating once gives position. If the rate is acceleration, integrate twice: once for velocity, once for position. Each integration introduces its own constant.
+     </p>
+     <div class="worked limit-worked">
+      <h3>
+       Example — two initial conditions
+      </h3>
+      <p>
+       An object has acceleration
+       <span class="limit-inline-math" data-notation="a(t)=2t">
+        a(t)=2t
+       </span>
+       , velocity v(0)=3 and position s(0)=1. Integrating gives
+       <span class="limit-inline-math" data-notation="v(t)=t^2+3">
+        v(t)=t^2+3
+       </span>
+       . Integrating again gives:
+      </p>
+      <div class="equation" data-notation="s(t)=t^3/3+3t+1">
+       s(t)=t^3/3+3t+1
+      </div>
+      <p>
+       Differentiate twice to recover the acceleration. The first initial condition fixes the constant in v; the second fixes the constant in s. A position is not a displacement: displacement over an interval is the difference of positions.
+      </p>
+     </div>
+     <p>
+      When a word problem asks for total distance, knowing position alone is not enough if the direction changes. That distinction will be developed in Lesson 3.
+     </p>
+     <form class="exercise limit-problem diff-problem" data-exercise="initial" id="problem-initial">
+      <div class="exercise-head">
+       <h3>
+        Reconstruct position
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        Use x as time. The velocity is
+        <span class="limit-inline-math" data-notation="v(x)=6x-2">
+         v(x)=6x-2
+        </span>
+        and the position at x = 2 is 9. Find the position function.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        s(x)
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         First integrate, then use s(2)=9 to solve for C.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="motion-two" id="problem-motion-two">
+      <div class="exercise-head">
+       <h3>
+        Recover velocity and position from acceleration
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Challenge
+      </p>
+      <div class="integral-task">
+       <p>
+        An object has acceleration 6t, initial velocity −2 m/s, and initial position 5 m. Find velocity and position (use x in both answer formulas), then find the displacement at t = 2.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        v(x)
+        <input autocomplete="off" maxlength="60" name="velocity" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        s(x)
+        <input autocomplete="off" maxlength="60" name="position" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Displacement (m)
+        <input autocomplete="off" maxlength="60" name="change" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Integrate acceleration and use v(0)=−2.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="reasoning">
+     <h2>
+      Explain the method
+     </h2>
+     <div class="limit-reasoning">
+      <p>
+       Why can two primitives differ on disconnected domains?
+      </p>
+      <p class="small">
+       Write your reasoning in the notebook before comparing with the explanation. This is a self-check, not an automatically graded proof.
+      </p>
+      <details class="optional-solution">
+       <summary>
+        Compare with a reasoned answer
+       </summary>
+       <p>
+        A derivative of zero implies a constant only on each connected interval. For 1/x, independent constants may occur on x&lt;0 and x&gt;0.
+       </p>
+      </details>
+     </div>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Assessment
+      </h2>
+      <p>
+       Solve these problems independently. Exact fractions and equivalent supported algebraic expressions are accepted. Use the notebook for your working, then submit the assessment.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="primitive">
+       <legend>
+        Problem 1 — Polynomial primitive
+       </legend>
+       <div class="integral-task">
+        Find F with derivative
+        <span class="limit-inline-math" data-notation="12x^3-6x">
+         12x^3-6x
+        </span>
+        and
+        <span class="limit-inline-math" data-notation="F(0)=0">
+         F(0)=0
+        </span>
+        .
+       </div>
+       <div class="fields">
+        <label>
+         F(x)
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="initial">
+       <legend>
+        Problem 2 — Initial condition
+       </legend>
+       <div class="integral-task">
+        If the derivative of F is
+        <span class="limit-inline-math" data-notation="2x+3">
+         2x+3
+        </span>
+        and
+        <span class="limit-inline-math" data-notation="F(1)=8">
+         F(1)=8
+        </span>
+        , find F.
+       </div>
+       <div class="fields">
+        <label>
+         F(x)
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="constant">
+       <legend>
+        Problem 3 — Family of primitives
+       </legend>
+       <p>
+        Two functions have identical derivatives on an interval. How can their values differ?
+       </p>
+       <div class="fields">
+        <label>
+         Difference
+         <select name="choice" required="">
+          <option value="">
+           Choose
+          </option>
+          <option value="constant">
+           By a constant
+          </option>
+          <option value="scale">
+           By a varying scale factor
+          </option>
+          <option value="none">
+           They must be identical
+          </option>
+         </select>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="reciprocal">
+       <legend>
+        Primitive of a negative power
+       </legend>
+       <div class="integral-task">
+        <p>
+         On x&gt;0 find F with derivative
+         <span class="limit-inline-math" data-notation="4/x^2">
+          4/x^2
+         </span>
+         and F(2)=0.
+        </p>
+       </div>
+       <div class="fields">
+        <label>
+         F(x)
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="integral-2.html">
+      Next: Riemann sums and definite integrals →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

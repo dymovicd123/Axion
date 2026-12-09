@@ -15,7 +15,7 @@
             const h = document.createElement('h2');
             h.textContent = (kind === 'graph' ? 'Graph' : 'Algebra') + ' Workshop';
             const p = document.createElement('p');
-            p.textContent = `${done.size}/6 tasks solved`;
+            p.textContent = `${done.size}/${groups[kind].length} tasks solved`;
             const list = document.createElement('ol');
             list.className = 'syllabus-list';
             groups[kind].forEach((id, i) => {

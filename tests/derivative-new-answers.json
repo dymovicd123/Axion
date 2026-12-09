@@ -1,0 +1,143 @@
+{
+  "derivative-1": {
+    "practice": {
+      "secant-line": {
+        "slope": 2,
+        "line": "2x+1"
+      },
+      "definition-cubic": {
+        "simplified": "12+6x+x^2",
+        "derivative": 12
+      },
+      "graph-corner": {
+        "left": 2,
+        "right": -1,
+        "exists": "no"
+      },
+      "piecewise-join": {
+        "a": 2,
+        "b": -1
+      },
+      "tangent-equation": {
+        "height": -2,
+        "line": "x-4"
+      }
+    },
+    "assessment": {}
+  },
+  "derivative-2": {
+    "practice": {
+      "negative-power": {
+        "expression": "-6/x^3",
+        "slope": -0.75
+      },
+      "unknown-coefficients": {
+        "a": 2,
+        "b": 1,
+        "value": 14
+      },
+      "trig-slope": {
+        "zero": 2,
+        "halfpi": 3
+      },
+      "slope-graph": {
+        "ab": 2,
+        "bc": 0,
+        "cd": -1,
+        "corner": "no"
+      },
+      "speed-direction": {
+        "turn": 2,
+        "velocity": -2,
+        "speed": 2,
+        "increasing": "no"
+      }
+    },
+    "assessment": {}
+  },
+  "derivative-3": {
+    "practice": {
+      "product-table": {
+        "product": 7,
+        "quotient": "-23/4"
+      },
+      "quotient-formula": {
+        "derivative": "(2x(x-1)-(x^2+1))/(x-1)^2",
+        "slope": -1,
+        "excluded": 1
+      },
+      "nested-product": {
+        "derivative": "2x(2x+1)^3+6x^2(2x+1)^2",
+        "slope": 108
+      },
+      "elementary-composition": {
+        "log": 1,
+        "exp": 2,
+        "root": 0.25
+      },
+      "implicit-tangent": {
+        "slope": -2,
+        "line": "9-2x"
+      }
+    },
+    "assessment": {}
+  },
+  "derivative-4": {
+    "practice": {
+      "read-derivative": {
+        "left": -1,
+        "right": 2,
+        "leftType": "minimum",
+        "rightType": "maximum",
+        "increase": "(-1,2)"
+      },
+      "inflection-analysis": {
+        "second": "12x^2-12",
+        "left": -1,
+        "right": 1,
+        "interval": "(-1,1)"
+      },
+      "rectangle-optimum": {
+        "area": "x(24-2x)",
+        "x": 6,
+        "max": 72
+      },
+      "mean-value": {
+        "average": 9,
+        "c": "sqrt(3)"
+      },
+      "complete-curve": {
+        "derivative": "3x^2-6x",
+        "left": 0,
+        "right": 2,
+        "max": 0,
+        "min": -4,
+        "inflection": 1
+      }
+    },
+    "assessment": {}
+  },
+  "derivative-final": {
+    "practice": {},
+    "assessment": {
+      "definition": {
+        "quotient": "x+10",
+        "slope": 10
+      },
+      "rational": {
+        "derivative": "-7/(x-2)^2",
+        "slope": -7
+      },
+      "implicit": {
+        "slope": -0.25,
+        "line": "5/2-x/4"
+      },
+      "graph-analysis": {
+        "left": -2,
+        "right": 1,
+        "type": "minimum",
+        "decrease": "(-2,1)"
+      }
+    }
+  }
+}

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Rates and the derivative | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<script defer="" src="assets/course-calculus-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/derivative-study.js"></script><script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+<link rel="stylesheet" href="assets/visual-lessons.css?v=20261209-fix1">
+<script defer src="assets/visual-lessons.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="derivative-1" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Differential calculus
+     </summary>
+<ol class="outline-lessons">
+<li class="current">
+<a href="derivative-1.html">
+        1. Rates and the derivative
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#average">
+         Average rate of change
+        </a>
+<a href="#limit">
+         The derivative as a limit
+        </a>
+<a href="#differentiability">
+         Where derivatives exist
+        </a>
+<a href="#tangent">
+         Tangent lines and local predictions
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="derivative-2.html">
+        2. Differentiation rules
+       </a>
+</li>
+<li>
+<a href="derivative-3.html">
+        3. Product, quotient and chain rules
+       </a>
+</li>
+<li>
+<a href="derivative-4.html">
+        4. Shape, extrema and optimisation
+       </a>
+</li>
+<li>
+<a href="derivative-final.html">
+        Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="9" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main" id="top">
+<div class="lesson-header">
+<div class="breadcrumb">
+<a href="index.html">
+       Mathematics
+      </a>
+      / Differential calculus
+     </div>
+<p class="eyebrow">
+      Lesson 1 of 4
+     </p>
+<h1>
+      Rates and the derivative
+     </h1>
+<p class="lead">
+      Understand rates, the limiting slope, differentiability and tangent-line predictions.
+     </p>
+<p class="connection-status" id="connection-status" role="status">
+</p>
+</div>
+
+
+<div class="definition limit-entry">
+<h3>
+      Before you start
+     </h3>
+<p>
+      You should know function values, graph coordinates and the meaning of a limit. Read the definition before using rules. Use a notebook to derive expressions, and read the graphs as evidence rather than substitutes for algebra.
+     </p>
+<p>
+<strong>
+       Study:
+      </strong>
+      read the explanations and examples in order.
+      <strong>
+       Practice:
+      </strong>
+      use the problem list, record your mathematical work in the notebook, and check the requested results. No investigation is required.
+     </p>
+</div>
+<section class="lesson-section" id="average">
+<h2>
+      1. Average rate of change
+     </h2>
+<p>
+      A function relates two quantities. In a motion model, position is the output and time is the input. A change in position is a
+      <strong>
+       signed displacement
+      </strong>
+      , not total distance. Dividing by elapsed time tells us the average velocity. The same calculation measures how steep a secant line is between two points of any graph.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+         m
+        </mi>
+<mo>
+         =
+        </mo>
+<mfrac>
+<mrow>
+<mrow>
+<mi>
+            f
+           </mi>
+<mo>
+            (
+           </mo>
+<mi>
+            b
+           </mi>
+<mo>
+            )
+           </mo>
+</mrow>
+<mo>
+           −
+          </mo>
+<mrow>
+<mi>
+            f
+           </mi>
+<mo>
+            (
+           </mo>
+<mi>
+            a
+           </mi>
+<mo>
+            )
+           </mo>
+</mrow>
+</mrow>
+<mrow>
+<mi>
+           b
+          </mi>
+<mo>
+           −
+          </mo>
+<mi>
+           a
+          </mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+<p>
+      Here a and b are different inputs. The numerator is the vertical change and the denominator is the horizontal change. If position is measured in metres and time in seconds, the units are m/s. The slope is positive for an increasing change, negative for a decreasing change, and zero when the endpoints have the same height.
+     </p>
+<figure class="limit-figure">
+<svg aria-label="Secant through (1,1) and (3,9)" role="img" viewbox="0 0 600 315">
+<title>
+        Secant through (1,1) and (3,9)
+       </title>
+<defs>
+<clippath id="diff-clip-1">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-axis" x1="56.00" x2="56.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="56.00" y="292.00">
+        0
+       </text>
+<line class="limit-grid" x1="185.50" x2="185.50" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="185.50" y="292.00">
+        1
+       </text>
+<line class="limit-grid" x1="315.00" x2="315.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="315.00" y="292.00">
+        2
+       </text>
+<line class="limit-grid" x1="444.50" x2="444.50" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="444.50" y="292.00">
+        3
+       </text>
+<line class="limit-grid" x1="574.00" x2="574.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="574.00" y="292.00">
+        4
+       </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="274.00" y2="274.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="278.00">
+        0
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="211.00" y2="211.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="215.00">
+        4
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="148.00" y2="148.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="152.00">
+        8
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="85.00" y2="85.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="89.00">
+        12
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="22.00" y2="22.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="26.00">
+        16
+       </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+        time (s)
+       </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+        position (m)
+       </text>
+<g clip-path="url(#diff-clip-1)">
+<line class="limit-guide" x1="185.50" x2="444.50" y1="258.25" y2="258.25">
+</line>
+<line class="limit-guide" x1="444.50" x2="444.50" y1="258.25" y2="132.25">
+</line>
+<path class="limit-curve" d="M56.00 274.00 L59.24 273.99 L62.48 273.96 L65.71 273.91 L68.95 273.84 L72.19 273.75 L75.42 273.65 L78.66 273.52 L81.90 273.37 L85.14 273.20 L88.38 273.02 L91.61 272.81 L94.85 272.58 L98.09 272.34 L101.32 272.07 L104.56 271.79 L107.80 271.48 L111.04 271.16 L114.28 270.81 L117.51 270.45 L120.75 270.06 L123.99 269.66 L127.23 269.24 L130.46 268.79 L133.70 268.33 L136.94 267.85 L140.18 267.35 L143.41 266.82 L146.65 266.28 L149.89 265.72 L153.12 265.14 L156.36 264.54 L159.60 263.92 L162.84 263.28 L166.07 262.62 L169.31 261.94 L172.55 261.24 L175.79 260.52 L179.02 259.79 L182.26 259.03 L185.50 258.25 L188.74 257.45 L191.97 256.64 L195.21 255.80 L198.45 254.94 L201.69 254.07 L204.92 253.17 L208.16 252.26 L211.40 251.32 L214.64 250.37 L217.88 249.39 L221.11 248.40 L224.35 247.38 L227.59 246.35 L230.83 245.30 L234.06 244.22 L237.30 243.13 L240.54 242.02 L243.78 240.89 L247.01 239.73 L250.25 238.56 L253.49 237.37 L256.73 236.16 L259.96 234.93 L263.20 233.68 L266.44 232.41 L269.67 231.12 L272.91 229.81 L276.15 228.48 L279.39 227.13 L282.62 225.77 L285.86 224.38 L289.10 222.97 L292.34 221.54 L295.58 220.10 L298.81 218.63 L302.05 217.14 L305.29 215.64 L308.52 214.11 L311.76 212.57 L315.00 211.00 L318.24 209.42 L321.47 207.81 L324.71 206.19 L327.95 204.54 L331.19 202.88 L334.43 201.20 L337.66 199.49 L340.90 197.77 L344.14 196.03 L347.38 194.27 L350.61 192.48 L353.85 190.68 L357.09 188.86 L360.32 187.02 L363.56 185.16 L366.80 183.28 L370.04 181.38 L373.28 179.46 L376.51 177.52 L379.75 175.56 L382.99 173.58 L386.22 171.59 L389.46 169.57 L392.70 167.53 L395.94 165.47 L399.18 163.40 L402.41 161.30 L405.65 159.18 L408.89 157.05 L412.12 154.89 L415.36 152.72 L418.60 150.52 L421.84 148.31 L425.07 146.07 L428.31 143.82 L431.55 141.54 L434.79 139.25 L438.03 136.94 L441.26 134.60 L444.50 132.25 L447.74 129.88 L450.97 127.49 L454.21 125.07 L457.45 122.64 L460.69 120.19 L463.93 117.72 L467.16 115.23 L470.40 112.72 L473.64 110.19 L476.88 107.64 L480.11 105.07 L483.35 102.48 L486.59 99.87 L489.82 97.25 L493.06 94.60 L496.30 91.93 L499.54 89.24 L502.78 86.54 L506.01 83.81 L509.25 81.06 L512.49 78.30 L515.72 75.51 L518.96 72.71 L522.20 69.88 L525.44 67.04 L528.67 64.17 L531.91 61.29 L535.15 58.38 L538.39 55.46 L541.62 52.52 L544.86 49.55 L548.10 46.57 L551.34 43.57 L554.58 40.55 L557.81 37.50 L561.05 34.44 L564.29 31.36 L567.53 28.26 L570.76 25.14 L574.00 22.00">
+</path>
+<path class="diff-comparison" d="M185.50 258.25 L187.12 257.46 L188.74 256.68 L190.36 255.89 L191.97 255.10 L193.59 254.31 L195.21 253.53 L196.83 252.74 L198.45 251.95 L200.07 251.16 L201.69 250.38 L203.31 249.59 L204.92 248.80 L206.54 248.01 L208.16 247.22 L209.78 246.44 L211.40 245.65 L213.02 244.86 L214.64 244.07 L216.26 243.29 L217.88 242.50 L219.49 241.71 L221.11 240.93 L222.73 240.14 L224.35 239.35 L225.97 238.56 L227.59 237.78 L229.21 236.99 L230.83 236.20 L232.44 235.41 L234.06 234.62 L235.68 233.84 L237.30 233.05 L238.92 232.26 L240.54 231.47 L242.16 230.69 L243.78 229.90 L245.39 229.11 L247.01 228.32 L248.63 227.54 L250.25 226.75 L251.87 225.96 L253.49 225.18 L255.11 224.39 L256.73 223.60 L258.34 222.81 L259.96 222.03 L261.58 221.24 L263.20 220.45 L264.82 219.66 L266.44 218.88 L268.06 218.09 L269.67 217.30 L271.29 216.51 L272.91 215.72 L274.53 214.94 L276.15 214.15 L277.77 213.36 L279.39 212.57 L281.01 211.79 L282.62 211.00 L284.24 210.21 L285.86 209.43 L287.48 208.64 L289.10 207.85 L290.72 207.06 L292.34 206.28 L293.96 205.49 L295.58 204.70 L297.19 203.91 L298.81 203.12 L300.43 202.34 L302.05 201.55 L303.67 200.76 L305.29 199.97 L306.91 199.19 L308.52 198.40 L310.14 197.61 L311.76 196.82 L313.38 196.04 L315.00 195.25 L316.62 194.46 L318.24 193.68 L319.86 192.89 L321.47 192.10 L323.09 191.31 L324.71 190.52 L326.33 189.74 L327.95 188.95 L329.57 188.16 L331.19 187.38 L332.81 186.59 L334.43 185.80 L336.04 185.01 L337.66 184.23 L339.28 183.44 L340.90 182.65 L342.52 181.86 L344.14 181.07 L345.76 180.29 L347.38 179.50 L348.99 178.71 L350.61 177.93 L352.23 177.14 L353.85 176.35 L355.47 175.56 L357.09 174.77 L358.71 173.99 L360.32 173.20 L361.94 172.41 L363.56 171.62 L365.18 170.84 L366.80 170.05 L368.42 169.26 L370.04 168.48 L371.66 167.69 L373.28 166.90 L374.89 166.11 L376.51 165.32 L378.13 164.54 L379.75 163.75 L381.37 162.96 L382.99 162.18 L384.61 161.39 L386.22 160.60 L387.84 159.81 L389.46 159.02 L391.08 158.24 L392.70 157.45 L394.32 156.66 L395.94 155.88 L397.56 155.09 L399.18 154.30 L400.79 153.51 L402.41 152.73 L404.03 151.94 L405.65 151.15 L407.27 150.36 L408.89 149.57 L410.51 148.79 L412.12 148.00 L413.74 147.21 L415.36 146.43 L416.98 145.64 L418.60 144.85 L420.22 144.06 L421.84 143.27 L423.46 142.49 L425.07 141.70 L426.69 140.91 L428.31 140.12 L429.93 139.34 L431.55 138.55 L433.17 137.76 L434.79 136.98 L436.41 136.19 L438.03 135.40 L439.64 134.61 L441.26 133.82 L442.88 133.04 L444.50 132.25">
+</path>
+<circle class="limit-closed" cx="185.50" cy="258.25" r="4.5">
+</circle>
+<circle class="limit-closed" cx="444.50" cy="132.25" r="4.5">
+</circle>
+</g>
+<text class="limit-point-label" text-anchor="start" x="192.50" y="248.25">
+        A
+       </text>
+<text class="limit-point-label" text-anchor="start" x="451.50" y="122.25">
+        B
+       </text>
+</svg>
+<figcaption>
+       The secant joins two positions. Its rise is 8 m and its run is 2 s. The curve need not follow the secant between those points.
+      </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+       Example — displacement is not distance
+      </h3>
+<p>
+       Let the position be
+       <span class="limit-inline-math" data-notation="x^2">
+</span>
+       metres at time x seconds. Between x = 1 and x = 3:
+      </p>
+<div class="equation" data-notation="3^2-1^2=8">
+</div>
+<div class="equation" data-notation="(9-1)/(3-1)=4">
+</div>
+<p>
+       The average velocity is 4 m/s. This says nothing yet about its velocity at any particular instant. A linear position function with the same two endpoint values would have the same average velocity.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="average" id="problem-average">
+<div class="exercise-head">
+<h3>
+        Displacement and average velocity
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       A moving object has position
+       <span class="limit-inline-math" data-notation="2x^2+1">
+</span>
+       metres at time x seconds. Find its displacement and average velocity on the interval [1, 3].
+      </p>
+<div class="fields">
+<label>
+        Displacement (m)
+        <input autocomplete="off" maxlength="60" name="change" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Average velocity (m/s)
+        <input autocomplete="off" maxlength="60" name="rate" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Compute s(3) − s(1), not s(3). Divide the displacement by 3 − 1.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="secant-line" id="problem-secant-line">
+<div class="exercise-head">
+<h3>
+        Recover a secant equation
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       The graph of
+       <span class="limit-inline-math" data-notation="x^2-2">
+</span>
+       passes through A(−1, −1) and B(3, 7). Find the slope of AB and the right-hand expression of its line y = mx + b.
+      </p>
+<div class="fields">
+<label>
+        Slope
+        <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Line: y =
+        <input autocomplete="off" maxlength="60" name="line" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Divide the rise 8 by the run 4.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="limit">
+<h2>
+      2. The derivative as a limit
+     </h2>
+<p>
+      To ask for an instantaneous rate at input a, keep that point fixed and use a second point at a + h. The secant slope is defined for h ≠ 0. A derivative exists when these slopes tend to the same finite number as h approaches zero from either side.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mrow>
+<mi>
+          f′
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          a
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+<mo>
+         =
+        </mo>
+<munder>
+<mi>
+          lim
+         </mi>
+<mrow>
+<mi>
+           h
+          </mi>
+<mo>
+           →
+          </mo>
+<mn>
+           0
+          </mn>
+</mrow>
+</munder>
+<mfrac>
+<mrow>
+<mrow>
+<mi>
+            f
+           </mi>
+<mo>
+            (
+           </mo>
+<mi>
+            a+h
+           </mi>
+<mo>
+            )
+           </mo>
+</mrow>
+<mo>
+           −
+          </mo>
+<mrow>
+<mi>
+            f
+           </mi>
+<mo>
+            (
+           </mo>
+<mi>
+            a
+           </mi>
+<mo>
+            )
+           </mo>
+</mrow>
+</mrow>
+<mi>
+          h
+         </mi>
+</mfrac>
+</mrow>
+</math>
+</div><p>There are two equivalent forms of the definition: use the increment h, or take a second input x approaching a. In the second form the denominator is x − a, and the numerator is the change from the fixed base value f(a). Both express the slope of the same secant.</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f′</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math></div>
+<p>
+      The notation f′(a) denotes a number. If we let a vary, we obtain a new function f′(x). A tangent is not defined by the number of intersections with the curve; it is the line with the limiting secant slope through the point.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — derive the slope, do not substitute h = 0
+      </h3>
+<p>
+       For
+       <span class="limit-inline-math" data-notation="x^2">
+</span>
+       at x = 2, expand the difference quotient first.
+      </p>
+<div class="equation" data-notation="((2+x)^2-4)/x=(4x+x^2)/x">
+</div>
+<div class="equation" data-notation="(4x+x^2)/x=4+x">
+</div>
+<p>
+       In these displayed steps x stands for the nonzero increment h. The equality holds for h ≠ 0. The limit is 4, because the remaining h tends to zero. For an arbitrary base input a, the same expansion gives <span class="limit-inline-math" data-notation="2a+h"></span>, so the derivative function is 2a.
+      </p>
+</div>
+
+<details class="visual-lesson" data-visual-lesson="derivative" id="visual-explanation" open>
+<summary><span class="visual-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span class="visual-heading"><strong>Video explanation: From secant to derivative</strong><small>Visual explanation · 60 seconds · 6 chapters</small></span></summary>
+<div class="visual-body"><p>Follow the secant from either side and derive the tangent slope algebraically. Pause, replay or jump to any chapter. This video is optional and has no audio.</p>
+<video controls playsinline preload="metadata" poster="videos/visual-derivative.jpg" aria-label="From secant to derivative"><source src="videos/visual-derivative.mp4" type="video/mp4"/>Your browser cannot play this video. Read the transcript below.</video>
+<p class="visual-media-fallback" role="status" hidden>Video could not be played. <a href="videos/visual-derivative.mp4" target="_blank" rel="noopener">Open the MP4 directly</a> or read the explanation below.</p>
+<div class="visual-chapters" aria-label="Video chapters"><button type="button" data-start="0.00">0:00 · Measure a secant</button><button type="button" data-start="10.25">0:10 · Move B closer</button><button type="button" data-start="20.50">0:20 · Approach from the left</button><button type="button" data-start="30.75">0:30 · Simplify before taking the limit</button><button type="button" data-start="41.00">0:41 · Take the limit</button><button type="button" data-start="51.25">0:51 · Write the tangent equation</button></div>
+<details class="visual-transcript"><summary>Read the explanation</summary><ol><li><strong>Measure a secant.</strong> At A the input is 2. At B the input is 3. The rise is 9 − 4 and the run is 3 − 2. A secant measures an average rate.</li><li><strong>Move B closer.</strong> Set h = 0.5, so B is at 2.5. The slope changes to 4.5, not 5. The slope depends on the separation h.</li><li><strong>Approach from the left.</strong> With h = −0.25, the run is negative. Divide the negative rise by the negative run. Both sides must approach the same slope.</li><li><strong>Simplify before taking the limit.</strong> Expand (2 + h)² − 4 to get 4h + h². Factor out h and cancel it only when h is nonzero. The simplified rule holds for every h ≠ 0.</li><li><strong>Take the limit.</strong> As h approaches zero, the slope approaches 4. The limiting line passes through A. The derivative is the limiting slope, not a secant with h = 0.</li><li><strong>Write the tangent equation.</strong> A line with slope 4 through (2, 4) gives a local linear prediction. The tangent is a local approximation, not the entire curve.</li></ol></details></div></details>
+<form class="exercise limit-problem diff-problem" data-exercise="secant" id="problem-secant">
+<div class="exercise-head">
+<h3>
+        Compare secants with a tangent
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       Position is s(x) = x² metres, where x is time in seconds. At x = 3, compute the secant slopes for increments h = 0.1 and h = −0.1, the instantaneous velocity, and the slope for h = −0.02. Derive the slope rule in the notebook before substituting.
+      </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mfrac>
+<mrow>
+<msup>
+<mrow>
+<mo>
+             (
+            </mo>
+<mn>
+             3
+            </mn>
+<mo>
+             +
+            </mo>
+<mi>
+             h
+            </mi>
+<mo>
+             )
+            </mo>
+</mrow>
+<mn>
+            2
+           </mn>
+</msup>
+<mo>
+           −
+          </mo>
+<mn>
+           9
+          </mn>
+</mrow>
+<mi>
+          h
+         </mi>
+</mfrac>
+</math>
+</div>
+<div class="fields">
+<label>
+        Slope at h = 0.1
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Slope at h = −0.1
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Instantaneous velocity
+        <input autocomplete="off" maxlength="60" name="instant" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Predicted slope at h = −0.02
+        <input autocomplete="off" maxlength="60" name="unmeasured" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use (s(3.1) − s(3))/0.1. Keep the negative denominator: (s(2.9) − s(3))/(−0.1). Expand (3+h)² and simplify before taking h to zero. Substitute h=−0.02 into your simplified difference quotient.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="definition-cubic" id="problem-definition-cubic">
+<div class="exercise-head">
+<h3>
+        Derive a derivative at a point
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       Use the limit definition to find the derivative of
+       <span class="limit-inline-math" data-notation="x^3">
+</span>
+       at x = 2. In the first field use x to represent the nonzero increment h, not the original input. Write the simplified difference quotient, then take its limit.
+      </p>
+<div class="fields">
+<label>
+        Simplified quotient (in x)
+        <input autocomplete="off" maxlength="60" name="simplified" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Derivative at 2
+        <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Expand (2+h)³, subtract 8, then divide all remaining terms by h.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="differentiability">
+<h2>
+      3. Where derivatives exist
+     </h2>
+<p>
+      Differentiability is stronger than continuity. If the difference quotient has a finite limit at a, the function is continuous there: the change f(a+h) − f(a) is h times the quotient, and tends to zero. The converse is false.
+     </p>
+<figure class="limit-figure">
+<svg aria-label="A corner at the origin" role="img" viewbox="0 0 600 315">
+<title>
+        A corner at the origin
+       </title>
+<defs>
+<clippath id="diff-clip-2">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="56.00" x2="56.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="56.00" y="292.00">
+        −3
+       </text>
+<line class="limit-grid" x1="142.33" x2="142.33" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="142.33" y="292.00">
+        −2
+       </text>
+<line class="limit-grid" x1="228.67" x2="228.67" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="228.67" y="292.00">
+        −1
+       </text>
+<line class="limit-axis" x1="315.00" x2="315.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="315.00" y="292.00">
+        0
+       </text>
+<line class="limit-grid" x1="401.33" x2="401.33" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="401.33" y="292.00">
+        1
+       </text>
+<line class="limit-grid" x1="487.67" x2="487.67" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="487.67" y="292.00">
+        2
+       </text>
+<line class="limit-grid" x1="574.00" x2="574.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="574.00" y="292.00">
+        3
+       </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="218.00" y2="218.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="222.00">
+        0
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="162.00" y2="162.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="166.00">
+        1
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="106.00" y2="106.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="110.00">
+        2
+       </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="50.00" y2="50.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="54.00">
+        3
+       </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+        x
+       </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+        y
+       </text>
+<g clip-path="url(#diff-clip-2)">
+<path class="limit-curve" d="M56.00 50.00 L57.62 51.05 L59.24 52.10 L60.86 53.15 L62.48 54.20 L64.09 55.25 L65.71 56.30 L67.33 57.35 L68.95 58.40 L70.57 59.45 L72.19 60.50 L73.81 61.55 L75.43 62.60 L77.04 63.65 L78.66 64.70 L80.28 65.75 L81.90 66.80 L83.52 67.85 L85.14 68.90 L86.76 69.95 L88.38 71.00 L89.99 72.05 L91.61 73.10 L93.23 74.15 L94.85 75.20 L96.47 76.25 L98.09 77.30 L99.71 78.35 L101.32 79.40 L102.94 80.45 L104.56 81.50 L106.18 82.55 L107.80 83.60 L109.42 84.65 L111.04 85.70 L112.66 86.75 L114.27 87.80 L115.89 88.85 L117.51 89.90 L119.13 90.95 L120.75 92.00 L122.37 93.05 L123.99 94.10 L125.61 95.15 L127.23 96.20 L128.84 97.25 L130.46 98.30 L132.08 99.35 L133.70 100.40 L135.32 101.45 L136.94 102.50 L138.56 103.55 L140.18 104.60 L141.79 105.65 L143.41 106.70 L145.03 107.75 L146.65 108.80 L148.27 109.85 L149.89 110.90 L151.51 111.95 L153.12 113.00 L154.74 114.05 L156.36 115.10 L157.98 116.15 L159.60 117.20 L161.22 118.25 L162.84 119.30 L164.46 120.35 L166.07 121.40 L167.69 122.45 L169.31 123.50 L170.93 124.55 L172.55 125.60 L174.17 126.65 L175.79 127.70 L177.41 128.75 L179.03 129.80 L180.64 130.85 L182.26 131.90 L183.88 132.95 L185.50 134.00 L187.12 135.05 L188.74 136.10 L190.36 137.15 L191.97 138.20 L193.59 139.25 L195.21 140.30 L196.83 141.35 L198.45 142.40 L200.07 143.45 L201.69 144.50 L203.31 145.55 L204.93 146.60 L206.54 147.65 L208.16 148.70 L209.78 149.75 L211.40 150.80 L213.02 151.85 L214.64 152.90 L216.26 153.95 L217.88 155.00 L219.49 156.05 L221.11 157.10 L222.73 158.15 L224.35 159.20 L225.97 160.25 L227.59 161.30 L229.21 162.35 L230.82 163.40 L232.44 164.45 L234.06 165.50 L235.68 166.55 L237.30 167.60 L238.92 168.65 L240.54 169.70 L242.16 170.75 L243.78 171.80 L245.39 172.85 L247.01 173.90 L248.63 174.95 L250.25 176.00 L251.87 177.05 L253.49 178.10 L255.11 179.15 L256.73 180.20 L258.34 181.25 L259.96 182.30 L261.58 183.35 L263.20 184.40 L264.82 185.45 L266.44 186.50 L268.06 187.55 L269.68 188.60 L271.29 189.65 L272.91 190.70 L274.53 191.75 L276.15 192.80 L277.77 193.85 L279.39 194.90 L281.01 195.95 L282.62 197.00 L284.24 198.05 L285.86 199.10 L287.48 200.15 L289.10 201.20 L290.72 202.25 L292.34 203.30 L293.96 204.35 L295.57 205.40 L297.19 206.45 L298.81 207.50 L300.43 208.55 L302.05 209.60 L303.67 210.65 L305.29 211.70 L306.91 212.75 L308.52 213.80 L310.14 214.85 L311.76 215.90 L313.38 216.95 L315.00 218.00">
+</path>
+<path class="limit-curve" d="M315.00 218.00 L316.62 216.95 L318.24 215.90 L319.86 214.85 L321.48 213.80 L323.09 212.75 L324.71 211.70 L326.33 210.65 L327.95 209.60 L329.57 208.55 L331.19 207.50 L332.81 206.45 L334.43 205.40 L336.04 204.35 L337.66 203.30 L339.28 202.25 L340.90 201.20 L342.52 200.15 L344.14 199.10 L345.76 198.05 L347.38 197.00 L348.99 195.95 L350.61 194.90 L352.23 193.85 L353.85 192.80 L355.47 191.75 L357.09 190.70 L358.71 189.65 L360.32 188.60 L361.94 187.55 L363.56 186.50 L365.18 185.45 L366.80 184.40 L368.42 183.35 L370.04 182.30 L371.66 181.25 L373.27 180.20 L374.89 179.15 L376.51 178.10 L378.13 177.05 L379.75 176.00 L381.37 174.95 L382.99 173.90 L384.61 172.85 L386.23 171.80 L387.84 170.75 L389.46 169.70 L391.08 168.65 L392.70 167.60 L394.32 166.55 L395.94 165.50 L397.56 164.45 L399.18 163.40 L400.79 162.35 L402.41 161.30 L404.03 160.25 L405.65 159.20 L407.27 158.15 L408.89 157.10 L410.51 156.05 L412.12 155.00 L413.74 153.95 L415.36 152.90 L416.98 151.85 L418.60 150.80 L420.22 149.75 L421.84 148.70 L423.46 147.65 L425.07 146.60 L426.69 145.55 L428.31 144.50 L429.93 143.45 L431.55 142.40 L433.17 141.35 L434.79 140.30 L436.41 139.25 L438.02 138.20 L439.64 137.15 L441.26 136.10 L442.88 135.05 L444.50 134.00 L446.12 132.95 L447.74 131.90 L449.36 130.85 L450.98 129.80 L452.59 128.75 L454.21 127.70 L455.83 126.65 L457.45 125.60 L459.07 124.55 L460.69 123.50 L462.31 122.45 L463.93 121.40 L465.54 120.35 L467.16 119.30 L468.78 118.25 L470.40 117.20 L472.02 116.15 L473.64 115.10 L475.26 114.05 L476.88 113.00 L478.49 111.95 L480.11 110.90 L481.73 109.85 L483.35 108.80 L484.97 107.75 L486.59 106.70 L488.21 105.65 L489.82 104.60 L491.44 103.55 L493.06 102.50 L494.68 101.45 L496.30 100.40 L497.92 99.35 L499.54 98.30 L501.16 97.25 L502.77 96.20 L504.39 95.15 L506.01 94.10 L507.63 93.05 L509.25 92.00 L510.87 90.95 L512.49 89.90 L514.11 88.85 L515.73 87.80 L517.34 86.75 L518.96 85.70 L520.58 84.65 L522.20 83.60 L523.82 82.55 L525.44 81.50 L527.06 80.45 L528.67 79.40 L530.29 78.35 L531.91 77.30 L533.53 76.25 L535.15 75.20 L536.77 74.15 L538.39 73.10 L540.01 72.05 L541.62 71.00 L543.24 69.95 L544.86 68.90 L546.48 67.85 L548.10 66.80 L549.72 65.75 L551.34 64.70 L552.96 63.65 L554.58 62.60 L556.19 61.55 L557.81 60.50 L559.43 59.45 L561.05 58.40 L562.67 57.35 L564.29 56.30 L565.91 55.25 L567.52 54.20 L569.14 53.15 L570.76 52.10 L572.38 51.05 L574.00 50.00">
+</path>
+<circle class="limit-closed" cx="315.00" cy="218.00" r="4.5">
+</circle>
+</g>
+<text class="limit-point-label" text-anchor="start" x="322.00" y="208.00">
+        corner
+       </text>
+</svg>
+<figcaption>
+       For |x| the left secant slope is −1 and the right secant slope is +1. They cannot define a single derivative.
+      </figcaption>
+</figure>
+<p>
+      A discontinuity, a corner, a cusp, or a vertical tangent can prevent the existence of a finite derivative. Use the one-sided difference quotients, not just the visual appearance.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — a continuous function without a derivative
+      </h3>
+<p>
+       For f(x) = |x|, the quotient at zero is <span class="limit-inline-math" data-notation="abs(h)/h"></span>. When h is positive it equals 1; when h is negative it equals −1. Although f is continuous, the two limits differ. Thus f′(0) does not exist.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="graph-corner" id="problem-graph-corner">
+<div class="exercise-head">
+<h3>
+        Read slopes from a graph
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Reasoning
+      </p>
+<p>
+       The figure shows two straight pieces of a continuous function. Determine the derivative at x = −1 and x = 1, and decide whether a derivative exists at x = 0.
+      </p>
+<figure class="limit-figure limit-task-graph">
+<svg aria-label="Two linear branches meeting at (0,1)" role="img" viewbox="0 0 600 315">
+<title>
+         Two linear branches meeting at (0,1)
+        </title>
+<defs>
+<clippath id="diff-clip-3">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="56.00" x2="56.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="56.00" y="292.00">
+         −3
+        </text>
+<line class="limit-grid" x1="142.33" x2="142.33" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="142.33" y="292.00">
+         −2
+        </text>
+<line class="limit-grid" x1="228.67" x2="228.67" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="228.67" y="292.00">
+         −1
+        </text>
+<line class="limit-axis" x1="315.00" x2="315.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="315.00" y="292.00">
+         0
+        </text>
+<line class="limit-grid" x1="401.33" x2="401.33" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="401.33" y="292.00">
+         1
+        </text>
+<line class="limit-grid" x1="487.67" x2="487.67" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="487.67" y="292.00">
+         2
+        </text>
+<line class="limit-grid" x1="574.00" x2="574.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="574.00" y="292.00">
+         3
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="274.00" y2="274.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="278.00">
+         −3
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="211.00" y2="211.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="215.00">
+         −1
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="148.00" y2="148.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="152.00">
+         1
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="85.00" y2="85.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="89.00">
+         3
+        </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="22.00" y2="22.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="26.00">
+         5
+        </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+         x
+        </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+         y
+        </text>
+<g clip-path="url(#diff-clip-3)">
+<path class="limit-curve" d="M142.33 274.00 L143.41 273.21 L144.49 272.43 L145.57 271.64 L146.65 270.85 L147.73 270.06 L148.81 269.27 L149.89 268.49 L150.97 267.70 L152.05 266.91 L153.12 266.12 L154.20 265.34 L155.28 264.55 L156.36 263.76 L157.44 262.98 L158.52 262.19 L159.60 261.40 L160.68 260.61 L161.76 259.82 L162.84 259.04 L163.92 258.25 L165.00 257.46 L166.07 256.68 L167.15 255.89 L168.23 255.10 L169.31 254.31 L170.39 253.53 L171.47 252.74 L172.55 251.95 L173.63 251.16 L174.71 250.38 L175.79 249.59 L176.87 248.80 L177.95 248.01 L179.03 247.22 L180.10 246.44 L181.18 245.65 L182.26 244.86 L183.34 244.07 L184.42 243.29 L185.50 242.50 L186.58 241.71 L187.66 240.93 L188.74 240.14 L189.82 239.35 L190.90 238.56 L191.97 237.78 L193.05 236.99 L194.13 236.20 L195.21 235.41 L196.29 234.62 L197.37 233.84 L198.45 233.05 L199.53 232.26 L200.61 231.47 L201.69 230.69 L202.77 229.90 L203.85 229.11 L204.93 228.32 L206.00 227.54 L207.08 226.75 L208.16 225.96 L209.24 225.18 L210.32 224.39 L211.40 223.60 L212.48 222.81 L213.56 222.03 L214.64 221.24 L215.72 220.45 L216.80 219.66 L217.88 218.88 L218.95 218.09 L220.03 217.30 L221.11 216.51 L222.19 215.72 L223.27 214.94 L224.35 214.15 L225.43 213.36 L226.51 212.57 L227.59 211.79 L228.67 211.00 L229.75 210.21 L230.82 209.43 L231.90 208.64 L232.98 207.85 L234.06 207.06 L235.14 206.28 L236.22 205.49 L237.30 204.70 L238.38 203.91 L239.46 203.12 L240.54 202.34 L241.62 201.55 L242.70 200.76 L243.78 199.97 L244.85 199.19 L245.93 198.40 L247.01 197.61 L248.09 196.82 L249.17 196.04 L250.25 195.25 L251.33 194.46 L252.41 193.68 L253.49 192.89 L254.57 192.10 L255.65 191.31 L256.73 190.53 L257.80 189.74 L258.88 188.95 L259.96 188.16 L261.04 187.38 L262.12 186.59 L263.20 185.80 L264.28 185.01 L265.36 184.22 L266.44 183.44 L267.52 182.65 L268.60 181.86 L269.68 181.07 L270.75 180.29 L271.83 179.50 L272.91 178.71 L273.99 177.93 L275.07 177.14 L276.15 176.35 L277.23 175.56 L278.31 174.78 L279.39 173.99 L280.47 173.20 L281.55 172.41 L282.62 171.62 L283.70 170.84 L284.78 170.05 L285.86 169.26 L286.94 168.47 L288.02 167.69 L289.10 166.90 L290.18 166.11 L291.26 165.32 L292.34 164.54 L293.42 163.75 L294.50 162.96 L295.57 162.18 L296.65 161.39 L297.73 160.60 L298.81 159.81 L299.89 159.03 L300.97 158.24 L302.05 157.45 L303.13 156.66 L304.21 155.88 L305.29 155.09 L306.37 154.30 L307.45 153.51 L308.52 152.72 L309.60 151.94 L310.68 151.15 L311.76 150.36 L312.84 149.57 L313.92 148.79 L315.00 148.00">
+</path>
+<path class="limit-curve" d="M315.00 148.00 L316.62 148.59 L318.24 149.18 L319.86 149.77 L321.48 150.36 L323.09 150.95 L324.71 151.54 L326.33 152.13 L327.95 152.72 L329.57 153.32 L331.19 153.91 L332.81 154.50 L334.43 155.09 L336.04 155.68 L337.66 156.27 L339.28 156.86 L340.90 157.45 L342.52 158.04 L344.14 158.63 L345.76 159.22 L347.38 159.81 L348.99 160.40 L350.61 160.99 L352.23 161.58 L353.85 162.18 L355.47 162.77 L357.09 163.36 L358.71 163.95 L360.32 164.54 L361.94 165.13 L363.56 165.72 L365.18 166.31 L366.80 166.90 L368.42 167.49 L370.04 168.08 L371.66 168.67 L373.27 169.26 L374.89 169.85 L376.51 170.44 L378.13 171.03 L379.75 171.62 L381.37 172.22 L382.99 172.81 L384.61 173.40 L386.23 173.99 L387.84 174.58 L389.46 175.17 L391.08 175.76 L392.70 176.35 L394.32 176.94 L395.94 177.53 L397.56 178.12 L399.18 178.71 L400.79 179.30 L402.41 179.89 L404.03 180.48 L405.65 181.07 L407.27 181.67 L408.89 182.26 L410.51 182.85 L412.12 183.44 L413.74 184.03 L415.36 184.62 L416.98 185.21 L418.60 185.80 L420.22 186.39 L421.84 186.98 L423.46 187.57 L425.07 188.16 L426.69 188.75 L428.31 189.34 L429.93 189.93 L431.55 190.53 L433.17 191.12 L434.79 191.71 L436.41 192.30 L438.02 192.89 L439.64 193.48 L441.26 194.07 L442.88 194.66 L444.50 195.25 L446.12 195.84 L447.74 196.43 L449.36 197.02 L450.98 197.61 L452.59 198.20 L454.21 198.79 L455.83 199.38 L457.45 199.97 L459.07 200.57 L460.69 201.16 L462.31 201.75 L463.93 202.34 L465.54 202.93 L467.16 203.52 L468.78 204.11 L470.40 204.70 L472.02 205.29 L473.64 205.88 L475.26 206.47 L476.88 207.06 L478.49 207.65 L480.11 208.24 L481.73 208.83 L483.35 209.43 L484.97 210.02 L486.59 210.61 L488.21 211.20 L489.82 211.79 L491.44 212.38 L493.06 212.97 L494.68 213.56 L496.30 214.15 L497.92 214.74 L499.54 215.33 L501.16 215.92 L502.77 216.51 L504.39 217.10 L506.01 217.69 L507.63 218.28 L509.25 218.88 L510.87 219.47 L512.49 220.06 L514.11 220.65 L515.73 221.24 L517.34 221.83 L518.96 222.42 L520.58 223.01 L522.20 223.60 L523.82 224.19 L525.44 224.78 L527.06 225.37 L528.67 225.96 L530.29 226.55 L531.91 227.14 L533.53 227.73 L535.15 228.32 L536.77 228.92 L538.39 229.51 L540.01 230.10 L541.62 230.69 L543.24 231.28 L544.86 231.87 L546.48 232.46 L548.10 233.05 L549.72 233.64 L551.34 234.23 L552.96 234.82 L554.58 235.41 L556.19 236.00 L557.81 236.59 L559.43 237.18 L561.05 237.78 L562.67 238.37 L564.29 238.96 L565.91 239.55 L567.52 240.14 L569.14 240.73 L570.76 241.32 L572.38 241.91 L574.00 242.50">
+</path>
+<circle class="limit-closed" cx="142.33" cy="274.00" r="4.5">
+</circle>
+<circle class="limit-closed" cx="315.00" cy="148.00" r="4.5">
+</circle>
+<circle class="limit-closed" cx="487.67" cy="211.00" r="4.5">
+</circle>
+</g>
+<text class="limit-point-label" text-anchor="start" x="149.33" y="264.00">
+         A
+        </text>
+<text class="limit-point-label" text-anchor="start" x="322.00" y="138.00">
+         B
+        </text>
+<text class="limit-point-label" text-anchor="start" x="494.67" y="201.00">
+         C
+        </text>
+</svg>
+<figcaption>
+        Each labelled point lies on a straight segment. Compute rise over run on each side of the joining point.
+       </figcaption>
+</figure>
+<div class="fields">
+<label>
+        Derivative at −1
+        <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Derivative at 1
+        <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Derivative at 0 exists?
+        <select name="exists" required="">
+<option value="">
+          Choose…
+         </option>
+<option value="yes">
+          Yes
+         </option>
+<option value="no">
+          No
+         </option>
+</select>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use the slope of AB.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="piecewise-join" id="problem-piecewise-join">
+<div class="exercise-head">
+<h3>
+        Match two slopes at a join
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Challenge
+      </p>
+<p>
+       Define f(x) = x² for x ≤ 1 and f(x) = ax + b for x &gt; 1. Find a and b so that f is continuous AND differentiable at x = 1. Use the difference quotient for x² at 1, or the result from the earlier example.
+      </p>
+<div class="fields">
+<label>
+        Coefficient a
+        <input autocomplete="off" maxlength="60" name="a" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Coefficient b
+        <input autocomplete="off" maxlength="60" name="b" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        The line slope must equal the left derivative 2.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="tangent">
+<h2>
+      4. Tangent lines and local predictions
+     </h2>
+<p>
+      Once the derivative at a is known, the tangent is the line through (a,f(a)) with slope f′(a). This is a direct application of the point-slope equation from coordinate geometry.
+     </p>
+<div class="equation limit-display">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+         y
+        </mi>
+<mo>
+         −
+        </mo>
+<mrow>
+<mi>
+          f
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          a
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+<mo>
+         =
+        </mo>
+<mrow>
+<mi>
+          f′
+         </mi>
+<mo>
+          (
+         </mo>
+<mi>
+          a
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+<mrow>
+<mo>
+          (
+         </mo>
+<mi>
+          x
+         </mi>
+<mo>
+          −
+         </mo>
+<mi>
+          a
+         </mi>
+<mo>
+          )
+         </mo>
+</mrow>
+</mrow>
+</math>
+</div>
+<p>
+      Near a, the tangent gives the linear approximation L(x). The approximation error is the difference between f(x) and L(x); the derivative does not promise accuracy far from a.
+     </p>
+<div class="worked limit-worked">
+<h3>
+       Example — compare a prediction with the actual value
+      </h3>
+<p>
+       For f(x) = x² at a = 2, the tangent has slope 4 and passes through (2,4).
+      </p>
+<div class="equation" data-notation="4+4(x-2)=4x-4">
+</div>
+<p>
+       At x = 2.1 the tangent predicts 4.4, whereas the true value is 4.41. The error is 0.01. At x = 3 the error grows to 1. This is a local prediction, not an identity.
+      </p>
+</div>
+<form class="exercise limit-problem diff-problem" data-exercise="predict" id="problem-predict">
+<div class="exercise-head">
+<h3>
+        Estimate a nearby value
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<p>
+       At x = 2 a function has f(2) = 7 and f′(2) = −4. Use its tangent line to estimate f(2.25).
+      </p>
+<div class="fields">
+<label>
+        Estimated output
+        <input autocomplete="off" maxlength="60" name="estimate" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Add the signed change (−4)(0.25) to 7.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem diff-problem" data-exercise="tangent-equation" id="problem-tangent-equation">
+<div class="exercise-head">
+<h3>
+        Find a tangent from a slope
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Apply
+      </p>
+<p>
+       The curve
+       <span class="limit-inline-math" data-notation="x^2-3x">
+</span>
+       has derivative 2x − 3. Find the height and the tangent equation at x = 2. Enter the right-hand expression of y.
+      </p>
+<div class="fields">
+<label>
+        Height at x = 2
+        <input autocomplete="off" maxlength="60" name="height" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Tangent: y =
+        <input autocomplete="off" maxlength="60" name="line" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Evaluate the original function.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<article class="limit-reasoning">
+<h3>
+       Explain the limit of a tangent prediction
+      </h3>
+<p>
+       Can two functions have the same value and the same derivative at a point but different values nearby? Give an example and explain.
+      </p>
+<details class="optional-solution">
+<summary>
+        Compare your reasoning
+       </summary>
+<p>
+        Yes. At x=0, both f(x)=x and g(x)=x+x² have value 0 and derivative 1, but differ at every nonzero x. A tangent captures the first-order behaviour only.
+       </p>
+</details>
+</article>
+<div class="definition diff-optional">
+<h3>
+       Optional visual investigation — The missing velocity
+      </h3>
+<p>
+       Use the camera model to compare motions that share the same endpoints, estimate a tangent from secants and test the error of a forecast. These observations illustrate the mathematics above. The activity is not required for progress and does not replace the written problems.
+      </p>
+<a class="secondary" href="derivative-motion-study.html">
+       Open the motion investigation →
+      </a>
+</div>
+</section>
+<section class="lesson-section" id="assessment">
+<div class="assessment-heading">
+<h2>
+       Assessment
+      </h2>
+<p>
+       Work independently. Each problem has a notebook for your reasoning. Enter the requested expression, number or interval, then submit the assessment. You may revise after feedback.
+      </p>
+</div>
+<form id="assessment-form">
+<fieldset data-assessment="rate">
+<legend>
+        Average rate
+       </legend>
+<p>
+        Find the average rate of change of
+        <span class="limit-inline-math" data-notation="x^2-1">
+</span>
+        on [2,4].
+       </p>
+<div class="fields">
+<label>
+         Average rate
+         <input autocomplete="off" maxlength="60" name="rate" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="slope">
+<legend>
+        Derivative from the definition
+       </legend>
+<p>
+        For f(x) = x² at x = 1, simplify the difference quotient and evaluate the limit. Use x in place of h in the simplified expression.
+       </p>
+<div class="equation" data-notation="((1+x)^2-1)/x">
+</div>
+<div class="fields">
+<label>
+         Simplified expression (variable x)
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Limit
+         <input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="corner">
+<legend>
+        One-sided slopes
+       </legend>
+<p>
+        The left-hand slope is −2 and the right-hand slope is +2 at x = 0. Does the derivative exist?
+       </p>
+<div class="fields">
+<label>
+         Derivative
+         <select name="answer" required="">
+<option value="">
+           Choose
+          </option>
+<option value="yes">
+           Exists
+          </option>
+<option value="no">
+           Does not exist
+          </option>
+</select>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="derivative-2.html">
+      Next: Differentiation rules →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

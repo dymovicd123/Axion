@@ -1,3 +1,5 @@
+.catalog-entry { display: inline-flex; gap: .55em; align-items: center; margin: .5rem 0 .2rem; padding: .55rem .9rem; background: var(--accent); color: var(--on-accent); font-weight: 600; border-radius: 6px; text-decoration: none; }
+.catalog-entry:visited { color: var(--on-accent); }
 :root {
     color-scheme: light;
     --background: #f5f6f8;

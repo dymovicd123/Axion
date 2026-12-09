@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   The fundamental theorem and signed area | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <script defer="" src="assets/course-calculus-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/derivative-study.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/integral-study.css" rel="stylesheet"/>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="integral-3" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Integral calculus
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="integral-1.html">
+        1. Antiderivatives and initial conditions
+       </a>
+      </li>
+      <li>
+       <a href="integral-2.html">
+        2. Riemann sums and definite integrals
+       </a>
+      </li>
+      <li class="current">
+       <a href="integral-3.html">
+        3. The fundamental theorem and signed area
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#theorem">
+         The Fundamental Theorem of Calculus
+        </a>
+        <a href="#signed">
+         Signed change, distance and geometric area
+        </a>
+        <a href="#accumulation">
+         Accumulation functions and moving endpoints
+        </a>
+        <a href="#reasoning">
+         Explain the method
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="integral-4.html">
+        4. Substitution and geometric applications
+       </a>
+      </li>
+      <li>
+       <a href="integral-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="8" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main" id="top">
+    <div class="lesson-header">
+     <div class="breadcrumb">
+      <a href="index.html">
+       Mathematics
+      </a>
+      / Integral calculus
+     </div>
+     <p class="eyebrow">
+      Lesson 3 of 4
+     </p>
+     <h1>
+      The fundamental theorem and signed area
+     </h1>
+     <p class="lead">
+      Connect rates, antiderivatives and definite integrals.
+     </p>
+     <p class="connection-status" id="connection-status" role="status">
+     </p>
+    </div>
+    <div class="definition limit-entry">
+     <h3>
+      Before you start
+     </h3>
+     <p>
+      Review Riemann sums and antiderivatives. This lesson connects them, distinguishes displacement from distance, and introduces average values and accumulation functions.
+     </p>
+     <p>
+      <strong>
+       Study:
+      </strong>
+      follow the explanations and worked examples.
+      <strong>
+       Practice:
+      </strong>
+      use the problem list, write your own mathematical reasoning, and check results. No separate laboratory is required.
+     </p>
+    </div>
+    <section class="lesson-section" id="theorem">
+     <h2>
+      1. The Fundamental Theorem of Calculus
+     </h2>
+     <p>
+      The previous lesson defined integration using sums. That definition does not require an antiderivative. The Fundamental Theorem connects these two ideas and turns many difficult sums into a simple subtraction.
+     </p>
+     <p>
+      If f is continuous, the accumulated integral A(x) from a to x has derivative f(x). To see why, consider the change in A when x increases by h. It is the integral of f over the short interval from x to x+h. Dividing by h gives the average height on that interval. By continuity this approaches f(x) as h approaches zero.
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <mfrac>
+         <mi>
+          d
+         </mi>
+         <mrow>
+          <mi>
+           d
+          </mi>
+          <mi>
+           x
+          </mi>
+         </mrow>
+        </mfrac>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          x
+         </mi>
+        </msubsup>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         t
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         t
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+       </mrow>
+      </math>
+     </div>
+     <p>
+      If F is any antiderivative of f on [a,b], then A and F differ by a constant. Since A(a)=0, we have A(x)=F(x)−F(a). Evaluating at b gives the evaluation rule:
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         x
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mi>
+         F
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         b
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mo>
+         −
+        </mo>
+        <mi>
+         F
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         a
+        </mi>
+        <mo>
+         )
+        </mo>
+       </mrow>
+      </math>
+     </div>
+     <div class="worked limit-worked">
+      <h3>
+       Example — evaluate both endpoints
+      </h3>
+      <p>
+       Evaluate the integral:
+      </p>
+      <div class="equation limit-display">
+       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+         <msubsup>
+          <mo>
+           ∫
+          </mo>
+          <mrow>
+           <mtext>
+            -2
+           </mtext>
+          </mrow>
+          <mrow>
+           <mtext>
+            1
+           </mtext>
+          </mrow>
+         </msubsup>
+         <mrow>
+          <mn>
+           2
+          </mn>
+          <mi>
+           x
+          </mi>
+          <mo>
+           +
+          </mo>
+          <mn>
+           1
+          </mn>
+         </mrow>
+         <mi mathvariant="normal">
+          d
+         </mi>
+         <mi>
+          x
+         </mi>
+        </mrow>
+       </math>
+      </div>
+      <p>
+       A primitive is
+       <span class="limit-inline-math" data-notation="F(x)=x^2+x">
+        F(x)=x^2+x
+       </span>
+       . F(1)=2, F(−2)=2, so the integral is zero. The constant cancels in F(b)−F(a). A zero signed integral does not imply the integrand is zero.
+      </p>
+     </div>
+     <p>
+      The average value of f on [a,b] is the integral divided by b−a. For continuous f, some point in the interval has that value (by the intermediate value theorem).
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <msub>
+         <mi>
+          f
+         </mi>
+         <mi>
+          avg
+         </mi>
+        </msub>
+        <mo>
+         =
+        </mo>
+        <mfrac>
+         <mn>
+          1
+         </mn>
+         <mrow>
+          <mi>
+           b
+          </mi>
+          <mo>
+           −
+          </mo>
+          <mi>
+           a
+          </mi>
+         </mrow>
+        </mfrac>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         x
+        </mi>
+       </mrow>
+      </math>
+     </div>
+     <form class="exercise limit-problem diff-problem" data-exercise="theorem" id="problem-theorem">
+      <div class="exercise-head">
+       <h3>
+        Evaluate exactly
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        Write a primitive with C = 0, then evaluate the definite integral.
+       </p>
+       <div class="equation limit-display">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+         <mrow>
+          <msubsup>
+           <mo>
+            ∫
+           </mo>
+           <mrow>
+            <mtext>
+             1
+            </mtext>
+           </mrow>
+           <mrow>
+            <mtext>
+             2
+            </mtext>
+           </mrow>
+          </msubsup>
+          <mrow>
+           <mn>
+            3
+           </mn>
+           <msup>
+            <mi>
+             x
+            </mi>
+            <mn>
+             2
+            </mn>
+           </msup>
+           <mo>
+            +
+           </mo>
+           <mn>
+            2
+           </mn>
+          </mrow>
+          <mi mathvariant="normal">
+           d
+          </mi>
+          <mi>
+           x
+          </mi>
+         </mrow>
+        </math>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        F(x)
+        <input autocomplete="off" maxlength="60" name="primitive" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Definite integral
+        <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Integrate each term.
+        </li>
+        <li>
+         Evaluate F(2) − F(1).
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="bounds" id="problem-bounds">
+      <div class="exercise-head">
+       <h3>
+        Evaluate a polynomial across zero
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        Use the fundamental theorem to evaluate:
+       </p>
+       <div class="equation limit-display">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+         <mrow>
+          <msubsup>
+           <mo>
+            ∫
+           </mo>
+           <mrow>
+            <mtext>
+             -1
+            </mtext>
+           </mrow>
+           <mrow>
+            <mtext>
+             2
+            </mtext>
+           </mrow>
+          </msubsup>
+          <mrow>
+           <mrow>
+            <msup>
+             <mi>
+              x
+             </mi>
+             <mn>
+              2
+             </mn>
+            </msup>
+            <mo>
+             −
+            </mo>
+            <mn>
+             2
+            </mn>
+           </mrow>
+          </mrow>
+          <mi mathvariant="normal">
+           d
+          </mi>
+          <mi>
+           x
+          </mi>
+         </mrow>
+        </math>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        Integral
+        <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Use x³/3−2x at both endpoints, including the negative lower bound.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="average-value" id="problem-average-value">
+      <div class="exercise-head">
+       <h3>
+        Find average temperature and a matching instant
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        The temperature is
+        <span class="limit-inline-math" data-notation="T(t)=t^2+10">
+         T(t)=t^2+10
+        </span>
+        °C on [0, 3]. Find the average temperature and a time when the temperature equals that average.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        Average (°C)
+        <input autocomplete="off" maxlength="60" name="average" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Time (s)
+        <input autocomplete="off" maxlength="60" name="time" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Integrate then divide by 3.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="signed">
+     <h2>
+      2. Signed change, distance and geometric area
+     </h2>
+     <p>
+      For velocity v, the integral gives displacement (final position minus initial position). Distance is the integral of speed |v|, not of v. To evaluate distance, find all zeros of v inside the interval and split into sign-constant pieces. A zero without a sign change need not reverse direction.
+     </p>
+     <figure class="limit-figure">
+      <svg aria-label="Negative and positive contributions have different signs." role="img" viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+       <path class="int-grid" d="M60.0 24V276">
+       </path>
+       <text text-anchor="middle" x="60.0" y="296">
+        0
+       </text>
+       <path class="int-grid" d="M236.66666666666666 24V276">
+       </path>
+       <text text-anchor="middle" x="236.66666666666666" y="296">
+        1
+       </text>
+       <path class="int-grid" d="M413.3333333333333 24V276">
+       </path>
+       <text text-anchor="middle" x="413.3333333333333" y="296">
+        2
+       </text>
+       <path class="int-grid" d="M590.0 24V276">
+       </path>
+       <text text-anchor="middle" x="590.0" y="296">
+        3
+       </text>
+       <path class="int-grid" d="M60 244.5H590">
+       </path>
+       <text text-anchor="end" x="50" y="248.5">
+        -1
+       </text>
+       <path class="int-grid" d="M60 181.5H590">
+       </path>
+       <text text-anchor="end" x="50" y="185.5">
+        0
+       </text>
+       <path class="int-grid" d="M60 118.5H590">
+       </path>
+       <text text-anchor="end" x="50" y="122.5">
+        1
+       </text>
+       <path class="int-grid" d="M60 55.5H590">
+       </path>
+       <text text-anchor="end" x="50" y="59.5">
+        2
+       </text>
+       <path class="int-axis" d="M60 181.5H590">
+       </path>
+       <path class="int-axis" d="M60.0 24V276">
+       </path>
+       <polygon class="int-fill negative" points="60.00,244.50 62.21,243.71 64.42,242.93 66.62,242.14 68.83,241.35 71.04,240.56 73.25,239.77 75.46,238.99 77.67,238.20 79.88,237.41 82.08,236.62 84.29,235.84 86.50,235.05 88.71,234.26 90.92,233.48 93.12,232.69 95.33,231.90 97.54,231.11 99.75,230.32 101.96,229.54 104.17,228.75 106.38,227.96 108.58,227.18 110.79,226.39 113.00,225.60 115.21,224.81 117.42,224.02 119.62,223.24 121.83,222.45 124.04,221.66 126.25,220.88 128.46,220.09 130.67,219.30 132.88,218.51 135.08,217.73 137.29,216.94 139.50,216.15 141.71,215.36 143.92,214.57 146.12,213.79 148.33,213.00 150.54,212.21 152.75,211.43 154.96,210.64 157.17,209.85 159.38,209.06 161.58,208.27 163.79,207.49 166.00,206.70 168.21,205.91 170.42,205.12 172.62,204.34 174.83,203.55 177.04,202.76 179.25,201.98 181.46,201.19 183.67,200.40 185.88,199.61 188.08,198.82 190.29,198.04 192.50,197.25 194.71,196.46 196.92,195.68 199.12,194.89 201.33,194.10 203.54,193.31 205.75,192.52 207.96,191.74 210.17,190.95 212.38,190.16 214.58,189.38 216.79,188.59 219.00,187.80 221.21,187.01 223.42,186.23 225.62,185.44 227.83,184.65 230.04,183.86 232.25,183.07 234.46,182.29 236.67,181.50 236.67,181.50 234.46,181.50 232.25,181.50 230.04,181.50 227.83,181.50 225.62,181.50 223.42,181.50 221.21,181.50 219.00,181.50 216.79,181.50 214.58,181.50 212.38,181.50 210.17,181.50 207.96,181.50 205.75,181.50 203.54,181.50 201.33,181.50 199.12,181.50 196.92,181.50 194.71,181.50 192.50,181.50 190.29,181.50 188.08,181.50 185.88,181.50 183.67,181.50 181.46,181.50 179.25,181.50 177.04,181.50 174.83,181.50 172.62,181.50 170.42,181.50 168.21,181.50 166.00,181.50 163.79,181.50 161.58,181.50 159.38,181.50 157.17,181.50 154.96,181.50 152.75,181.50 150.54,181.50 148.33,181.50 146.12,181.50 143.92,181.50 141.71,181.50 139.50,181.50 137.29,181.50 135.08,181.50 132.88,181.50 130.67,181.50 128.46,181.50 126.25,181.50 124.04,181.50 121.83,181.50 119.62,181.50 117.42,181.50 115.21,181.50 113.00,181.50 110.79,181.50 108.58,181.50 106.38,181.50 104.17,181.50 101.96,181.50 99.75,181.50 97.54,181.50 95.33,181.50 93.12,181.50 90.92,181.50 88.71,181.50 86.50,181.50 84.29,181.50 82.08,181.50 79.88,181.50 77.67,181.50 75.46,181.50 73.25,181.50 71.04,181.50 68.83,181.50 66.62,181.50 64.42,181.50 62.21,181.50 60.00,181.50">
+       </polygon>
+       <polygon class="int-fill positive" points="236.67,181.50 241.08,179.93 245.50,178.35 249.92,176.77 254.33,175.20 258.75,173.62 263.17,172.05 267.58,170.48 272.00,168.90 276.42,167.32 280.83,165.75 285.25,164.18 289.67,162.60 294.08,161.02 298.50,159.45 302.92,157.88 307.33,156.30 311.75,154.73 316.17,153.15 320.58,151.57 325.00,150.00 329.42,148.43 333.83,146.85 338.25,145.28 342.67,143.70 347.08,142.12 351.50,140.55 355.92,138.97 360.33,137.40 364.75,135.82 369.17,134.25 373.58,132.68 378.00,131.10 382.42,129.53 386.83,127.95 391.25,126.38 395.67,124.80 400.08,123.22 404.50,121.65 408.92,120.07 413.33,118.50 417.75,116.93 422.17,115.35 426.58,113.77 431.00,112.20 435.42,110.62 439.83,109.05 444.25,107.48 448.67,105.90 453.08,104.32 457.50,102.75 461.92,101.18 466.33,99.60 470.75,98.02 475.17,96.45 479.58,94.88 484.00,93.30 488.42,91.73 492.83,90.15 497.25,88.57 501.67,87.00 506.08,85.43 510.50,83.85 514.92,82.27 519.33,80.70 523.75,79.12 528.17,77.55 532.58,75.98 537.00,74.40 541.42,72.82 545.83,71.25 550.25,69.68 554.67,68.10 559.08,66.52 563.50,64.95 567.92,63.38 572.33,61.80 576.75,60.23 581.17,58.65 585.58,57.07 590.00,55.50 590.00,181.50 585.58,181.50 581.17,181.50 576.75,181.50 572.33,181.50 567.92,181.50 563.50,181.50 559.08,181.50 554.67,181.50 550.25,181.50 545.83,181.50 541.42,181.50 537.00,181.50 532.58,181.50 528.17,181.50 523.75,181.50 519.33,181.50 514.92,181.50 510.50,181.50 506.08,181.50 501.67,181.50 497.25,181.50 492.83,181.50 488.42,181.50 484.00,181.50 479.58,181.50 475.17,181.50 470.75,181.50 466.33,181.50 461.92,181.50 457.50,181.50 453.08,181.50 448.67,181.50 444.25,181.50 439.83,181.50 435.42,181.50 431.00,181.50 426.58,181.50 422.17,181.50 417.75,181.50 413.33,181.50 408.92,181.50 404.50,181.50 400.08,181.50 395.67,181.50 391.25,181.50 386.83,181.50 382.42,181.50 378.00,181.50 373.58,181.50 369.17,181.50 364.75,181.50 360.33,181.50 355.92,181.50 351.50,181.50 347.08,181.50 342.67,181.50 338.25,181.50 333.83,181.50 329.42,181.50 325.00,181.50 320.58,181.50 316.17,181.50 311.75,181.50 307.33,181.50 302.92,181.50 298.50,181.50 294.08,181.50 289.67,181.50 285.25,181.50 280.83,181.50 276.42,181.50 272.00,181.50 267.58,181.50 263.17,181.50 258.75,181.50 254.33,181.50 249.92,181.50 245.50,181.50 241.08,181.50 236.67,181.50">
+       </polygon>
+       <polyline class="int-curve" points="60.00,244.50 62.65,243.55 65.30,242.61 67.95,241.66 70.60,240.72 73.25,239.77 75.90,238.83 78.55,237.88 81.20,236.94 83.85,236.00 86.50,235.05 89.15,234.10 91.80,233.16 94.45,232.21 97.10,231.27 99.75,230.32 102.40,229.38 105.05,228.44 107.70,227.49 110.35,226.54 113.00,225.60 115.65,224.66 118.30,223.71 120.95,222.77 123.60,221.82 126.25,220.88 128.90,219.93 131.55,218.98 134.20,218.04 136.85,217.09 139.50,216.15 142.15,215.21 144.80,214.26 147.45,213.31 150.10,212.37 152.75,211.43 155.40,210.48 158.05,209.53 160.70,208.59 163.35,207.65 166.00,206.70 168.65,205.75 171.30,204.81 173.95,203.87 176.60,202.92 179.25,201.98 181.90,201.03 184.55,200.09 187.20,199.14 189.85,198.20 192.50,197.25 195.15,196.30 197.80,195.36 200.45,194.41 203.10,193.47 205.75,192.52 208.40,191.58 211.05,190.63 213.70,189.69 216.35,188.75 219.00,187.80 221.65,186.85 224.30,185.91 226.95,184.97 229.60,184.02 232.25,183.07 234.90,182.13 237.55,181.19 240.20,180.24 242.85,179.29 245.50,178.35 248.15,177.41 250.80,176.46 253.45,175.52 256.10,174.57 258.75,173.62 261.40,172.68 264.05,171.73 266.70,170.79 269.35,169.84 272.00,168.90 274.65,167.96 277.30,167.01 279.95,166.06 282.60,165.12 285.25,164.18 287.90,163.23 290.55,162.29 293.20,161.34 295.85,160.40 298.50,159.45 301.15,158.50 303.80,157.56 306.45,156.62 309.10,155.67 311.75,154.73 314.40,153.78 317.05,152.84 319.70,151.89 322.35,150.94 325.00,150.00 327.65,149.06 330.30,148.11 332.95,147.17 335.60,146.22 338.25,145.28 340.90,144.33 343.55,143.38 346.20,142.44 348.85,141.50 351.50,140.55 354.15,139.61 356.80,138.66 359.45,137.71 362.10,136.77 364.75,135.82 367.40,134.88 370.05,133.94 372.70,132.99 375.35,132.05 378.00,131.10 380.65,130.16 383.30,129.21 385.95,128.26 388.60,127.32 391.25,126.38 393.90,125.43 396.55,124.48 399.20,123.54 401.85,122.59 404.50,121.65 407.15,120.70 409.80,119.76 412.45,118.81 415.10,117.87 417.75,116.93 420.40,115.98 423.05,115.03 425.70,114.09 428.35,113.14 431.00,112.20 433.65,111.25 436.30,110.31 438.95,109.36 441.60,108.42 444.25,107.48 446.90,106.53 449.55,105.58 452.20,104.64 454.85,103.70 457.50,102.75 460.15,101.80 462.80,100.86 465.45,99.92 468.10,98.97 470.75,98.02 473.40,97.08 476.05,96.14 478.70,95.19 481.35,94.25 484.00,93.30 486.65,92.36 489.30,91.41 491.95,90.47 494.60,89.52 497.25,88.57 499.90,87.63 502.55,86.69 505.20,85.74 507.85,84.79 510.50,83.85 513.15,82.91 515.80,81.96 518.45,81.01 521.10,80.07 523.75,79.12 526.40,78.18 529.05,77.24 531.70,76.29 534.35,75.34 537.00,74.40 539.65,73.46 542.30,72.51 544.95,71.56 547.60,70.62 550.25,69.68 552.90,68.73 555.55,67.78 558.20,66.84 560.85,65.90 563.50,64.95 566.15,64.00 568.80,63.06 571.45,62.12 574.10,61.17 576.75,60.23 579.40,59.28 582.05,58.33 584.70,57.39 587.35,56.45 590.00,55.50">
+       </polyline>
+       <text text-anchor="end" x="590" y="315">
+        Time
+       </text>
+       <text x="60" y="15">
+        Velocity
+       </text>
+      </svg>
+      <figcaption>
+       Negative and positive contributions have different signs.
+      </figcaption>
+     </figure>
+     <div class="worked limit-worked">
+      <h3>
+       Example — displacement versus distance
+      </h3>
+      <p>
+       With
+       <span class="limit-inline-math" data-notation="v(t)=t-1">
+        v(t)=t-1
+       </span>
+       on [0,3], the velocity changes sign at t=1. The first signed triangle is −1/2, the second is +2. Displacement is 3/2; distance is 5/2. If asked for position, add the initial position to displacement.
+      </p>
+     </div>
+     <form class="exercise limit-problem diff-problem" data-exercise="signed" id="problem-signed">
+      <div class="exercise-head">
+       <h3>
+        Reconstruct a trip
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        The velocity is
+        <span class="limit-inline-math" data-notation="v(t)=t-2">
+         v(t)=t-2
+        </span>
+        on [0, 4]. Find when the object changes direction, its displacement, and the total distance. Use the signs of the two triangles.
+       </p>
+       <figure class="limit-figure limit-task-graph">
+        <svg aria-label="Velocity (m/s) against time (s). Negative area is backward displacement." role="img" viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+         <path class="int-grid" d="M60.0 24V276">
+         </path>
+         <text text-anchor="middle" x="60.0" y="296">
+          0
+         </text>
+         <path class="int-grid" d="M192.5 24V276">
+         </path>
+         <text text-anchor="middle" x="192.5" y="296">
+          1
+         </text>
+         <path class="int-grid" d="M325.0 24V276">
+         </path>
+         <text text-anchor="middle" x="325.0" y="296">
+          2
+         </text>
+         <path class="int-grid" d="M457.5 24V276">
+         </path>
+         <text text-anchor="middle" x="457.5" y="296">
+          3
+         </text>
+         <path class="int-grid" d="M590.0 24V276">
+         </path>
+         <text text-anchor="middle" x="590.0" y="296">
+          4
+         </text>
+         <path class="int-grid" d="M60 250.8H590">
+         </path>
+         <text text-anchor="end" x="50" y="254.8">
+          -2
+         </text>
+         <path class="int-grid" d="M60 200.39999999999998H590">
+         </path>
+         <text text-anchor="end" x="50" y="204.39999999999998">
+          -1
+         </text>
+         <path class="int-grid" d="M60 150.0H590">
+         </path>
+         <text text-anchor="end" x="50" y="154.0">
+          0
+         </text>
+         <path class="int-grid" d="M60 99.6H590">
+         </path>
+         <text text-anchor="end" x="50" y="103.6">
+          1
+         </text>
+         <path class="int-grid" d="M60 49.2H590">
+         </path>
+         <text text-anchor="end" x="50" y="53.2">
+          2
+         </text>
+         <path class="int-axis" d="M60 150.0H590">
+         </path>
+         <path class="int-axis" d="M60.0 24V276">
+         </path>
+         <polygon class="int-fill negative" points="60.00,250.80 63.31,249.54 66.62,248.28 69.94,247.02 73.25,245.76 76.56,244.50 79.88,243.24 83.19,241.98 86.50,240.72 89.81,239.46 93.12,238.20 96.44,236.94 99.75,235.68 103.06,234.42 106.38,233.16 109.69,231.90 113.00,230.64 116.31,229.38 119.62,228.12 122.94,226.86 126.25,225.60 129.56,224.34 132.88,223.08 136.19,221.82 139.50,220.56 142.81,219.30 146.12,218.04 149.44,216.78 152.75,215.52 156.06,214.26 159.38,213.00 162.69,211.74 166.00,210.48 169.31,209.22 172.62,207.96 175.94,206.70 179.25,205.44 182.56,204.18 185.88,202.92 189.19,201.66 192.50,200.40 195.81,199.14 199.12,197.88 202.44,196.62 205.75,195.36 209.06,194.10 212.38,192.84 215.69,191.58 219.00,190.32 222.31,189.06 225.62,187.80 228.94,186.54 232.25,185.28 235.56,184.02 238.88,182.76 242.19,181.50 245.50,180.24 248.81,178.98 252.12,177.72 255.44,176.46 258.75,175.20 262.06,173.94 265.38,172.68 268.69,171.42 272.00,170.16 275.31,168.90 278.62,167.64 281.94,166.38 285.25,165.12 288.56,163.86 291.88,162.60 295.19,161.34 298.50,160.08 301.81,158.82 305.12,157.56 308.44,156.30 311.75,155.04 315.06,153.78 318.38,152.52 321.69,151.26 325.00,150.00 325.00,150.00 321.69,150.00 318.38,150.00 315.06,150.00 311.75,150.00 308.44,150.00 305.12,150.00 301.81,150.00 298.50,150.00 295.19,150.00 291.88,150.00 288.56,150.00 285.25,150.00 281.94,150.00 278.62,150.00 275.31,150.00 272.00,150.00 268.69,150.00 265.38,150.00 262.06,150.00 258.75,150.00 255.44,150.00 252.12,150.00 248.81,150.00 245.50,150.00 242.19,150.00 238.88,150.00 235.56,150.00 232.25,150.00 228.94,150.00 225.62,150.00 222.31,150.00 219.00,150.00 215.69,150.00 212.38,150.00 209.06,150.00 205.75,150.00 202.44,150.00 199.12,150.00 195.81,150.00 192.50,150.00 189.19,150.00 185.88,150.00 182.56,150.00 179.25,150.00 175.94,150.00 172.62,150.00 169.31,150.00 166.00,150.00 162.69,150.00 159.38,150.00 156.06,150.00 152.75,150.00 149.44,150.00 146.12,150.00 142.81,150.00 139.50,150.00 136.19,150.00 132.88,150.00 129.56,150.00 126.25,150.00 122.94,150.00 119.62,150.00 116.31,150.00 113.00,150.00 109.69,150.00 106.38,150.00 103.06,150.00 99.75,150.00 96.44,150.00 93.12,150.00 89.81,150.00 86.50,150.00 83.19,150.00 79.88,150.00 76.56,150.00 73.25,150.00 69.94,150.00 66.62,150.00 63.31,150.00 60.00,150.00">
+         </polygon>
+         <polygon class="int-fill positive" points="325.00,150.00 328.31,148.74 331.62,147.48 334.94,146.22 338.25,144.96 341.56,143.70 344.88,142.44 348.19,141.18 351.50,139.92 354.81,138.66 358.12,137.40 361.44,136.14 364.75,134.88 368.06,133.62 371.38,132.36 374.69,131.10 378.00,129.84 381.31,128.58 384.62,127.32 387.94,126.06 391.25,124.80 394.56,123.54 397.88,122.28 401.19,121.02 404.50,119.76 407.81,118.50 411.12,117.24 414.44,115.98 417.75,114.72 421.06,113.46 424.38,112.20 427.69,110.94 431.00,109.68 434.31,108.42 437.62,107.16 440.94,105.90 444.25,104.64 447.56,103.38 450.88,102.12 454.19,100.86 457.50,99.60 460.81,98.34 464.12,97.08 467.44,95.82 470.75,94.56 474.06,93.30 477.38,92.04 480.69,90.78 484.00,89.52 487.31,88.26 490.62,87.00 493.94,85.74 497.25,84.48 500.56,83.22 503.88,81.96 507.19,80.70 510.50,79.44 513.81,78.18 517.12,76.92 520.44,75.66 523.75,74.40 527.06,73.14 530.38,71.88 533.69,70.62 537.00,69.36 540.31,68.10 543.62,66.84 546.94,65.58 550.25,64.32 553.56,63.06 556.88,61.80 560.19,60.54 563.50,59.28 566.81,58.02 570.12,56.76 573.44,55.50 576.75,54.24 580.06,52.98 583.38,51.72 586.69,50.46 590.00,49.20 590.00,150.00 586.69,150.00 583.38,150.00 580.06,150.00 576.75,150.00 573.44,150.00 570.12,150.00 566.81,150.00 563.50,150.00 560.19,150.00 556.88,150.00 553.56,150.00 550.25,150.00 546.94,150.00 543.62,150.00 540.31,150.00 537.00,150.00 533.69,150.00 530.38,150.00 527.06,150.00 523.75,150.00 520.44,150.00 517.12,150.00 513.81,150.00 510.50,150.00 507.19,150.00 503.88,150.00 500.56,150.00 497.25,150.00 493.94,150.00 490.62,150.00 487.31,150.00 484.00,150.00 480.69,150.00 477.38,150.00 474.06,150.00 470.75,150.00 467.44,150.00 464.12,150.00 460.81,150.00 457.50,150.00 454.19,150.00 450.88,150.00 447.56,150.00 444.25,150.00 440.94,150.00 437.62,150.00 434.31,150.00 431.00,150.00 427.69,150.00 424.38,150.00 421.06,150.00 417.75,150.00 414.44,150.00 411.12,150.00 407.81,150.00 404.50,150.00 401.19,150.00 397.88,150.00 394.56,150.00 391.25,150.00 387.94,150.00 384.62,150.00 381.31,150.00 378.00,150.00 374.69,150.00 371.38,150.00 368.06,150.00 364.75,150.00 361.44,150.00 358.12,150.00 354.81,150.00 351.50,150.00 348.19,150.00 344.88,150.00 341.56,150.00 338.25,150.00 334.94,150.00 331.62,150.00 328.31,150.00 325.00,150.00">
+         </polygon>
+         <polyline class="int-curve" points="60.00,250.80 62.65,249.79 65.30,248.78 67.95,247.78 70.60,246.77 73.25,245.76 75.90,244.75 78.55,243.74 81.20,242.74 83.85,241.73 86.50,240.72 89.15,239.71 91.80,238.70 94.45,237.70 97.10,236.69 99.75,235.68 102.40,234.67 105.05,233.66 107.70,232.66 110.35,231.65 113.00,230.64 115.65,229.63 118.30,228.62 120.95,227.62 123.60,226.61 126.25,225.60 128.90,224.59 131.55,223.58 134.20,222.58 136.85,221.57 139.50,220.56 142.15,219.55 144.80,218.54 147.45,217.54 150.10,216.53 152.75,215.52 155.40,214.51 158.05,213.50 160.70,212.50 163.35,211.49 166.00,210.48 168.65,209.47 171.30,208.46 173.95,207.46 176.60,206.45 179.25,205.44 181.90,204.43 184.55,203.42 187.20,202.42 189.85,201.41 192.50,200.40 195.15,199.39 197.80,198.38 200.45,197.38 203.10,196.37 205.75,195.36 208.40,194.35 211.05,193.34 213.70,192.34 216.35,191.33 219.00,190.32 221.65,189.31 224.30,188.30 226.95,187.30 229.60,186.29 232.25,185.28 234.90,184.27 237.55,183.26 240.20,182.26 242.85,181.25 245.50,180.24 248.15,179.23 250.80,178.22 253.45,177.22 256.10,176.21 258.75,175.20 261.40,174.19 264.05,173.18 266.70,172.18 269.35,171.17 272.00,170.16 274.65,169.15 277.30,168.14 279.95,167.14 282.60,166.13 285.25,165.12 287.90,164.11 290.55,163.10 293.20,162.10 295.85,161.09 298.50,160.08 301.15,159.07 303.80,158.06 306.45,157.06 309.10,156.05 311.75,155.04 314.40,154.03 317.05,153.02 319.70,152.02 322.35,151.01 325.00,150.00 327.65,148.99 330.30,147.98 332.95,146.98 335.60,145.97 338.25,144.96 340.90,143.95 343.55,142.94 346.20,141.94 348.85,140.93 351.50,139.92 354.15,138.91 356.80,137.90 359.45,136.90 362.10,135.89 364.75,134.88 367.40,133.87 370.05,132.86 372.70,131.86 375.35,130.85 378.00,129.84 380.65,128.83 383.30,127.82 385.95,126.82 388.60,125.81 391.25,124.80 393.90,123.79 396.55,122.78 399.20,121.78 401.85,120.77 404.50,119.76 407.15,118.75 409.80,117.74 412.45,116.74 415.10,115.73 417.75,114.72 420.40,113.71 423.05,112.70 425.70,111.70 428.35,110.69 431.00,109.68 433.65,108.67 436.30,107.66 438.95,106.66 441.60,105.65 444.25,104.64 446.90,103.63 449.55,102.62 452.20,101.62 454.85,100.61 457.50,99.60 460.15,98.59 462.80,97.58 465.45,96.58 468.10,95.57 470.75,94.56 473.40,93.55 476.05,92.54 478.70,91.54 481.35,90.53 484.00,89.52 486.65,88.51 489.30,87.50 491.95,86.50 494.60,85.49 497.25,84.48 499.90,83.47 502.55,82.46 505.20,81.46 507.85,80.45 510.50,79.44 513.15,78.43 515.80,77.42 518.45,76.42 521.10,75.41 523.75,74.40 526.40,73.39 529.05,72.38 531.70,71.38 534.35,70.37 537.00,69.36 539.65,68.35 542.30,67.34 544.95,66.34 547.60,65.33 550.25,64.32 552.90,63.31 555.55,62.30 558.20,61.30 560.85,60.29 563.50,59.28 566.15,58.27 568.80,57.26 571.45,56.26 574.10,55.25 576.75,54.24 579.40,53.23 582.05,52.22 584.70,51.22 587.35,50.21 590.00,49.20">
+         </polyline>
+         <text text-anchor="end" x="590" y="315">
+          Time (s)
+         </text>
+         <text x="60" y="15">
+          Velocity (m/s)
+         </text>
+        </svg>
+        <figcaption>
+         Velocity (m/s) against time (s). Negative area is backward displacement.
+        </figcaption>
+       </figure>
+      </div>
+      <div class="fields">
+       <label>
+        Time when direction changes
+        <input autocomplete="off" maxlength="60" name="turn" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Displacement
+        <input autocomplete="off" maxlength="60" name="net" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Distance
+        <input autocomplete="off" maxlength="60" name="distance" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Solve t−2=0.
+        </li>
+        <li>
+         The signed triangles cancel.
+        </li>
+        <li>
+         Each triangle has base 2 and height 2.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="net-graph" id="problem-net-graph">
+      <div class="exercise-head">
+       <h3>
+        Reconstruct displacement from a velocity graph
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Apply
+      </p>
+      <div class="integral-task">
+       <p>
+        A piecewise-linear velocity graph joins (0,2), (2,2), (4,−2), (6,−2). Find displacement on [0,6], distance travelled, and the time of the maximum position.
+       </p>
+      </div>
+      <figure class="limit-figure limit-task-graph">
+       <svg aria-label="Velocity is positive before t=3 and negative afterwards." role="img" viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+        <path class="int-grid" d="M60.0 24V276">
+        </path>
+        <text text-anchor="middle" x="60.0" y="296">
+         0
+        </text>
+        <path class="int-grid" d="M148.33333333333331 24V276">
+        </path>
+        <text text-anchor="middle" x="148.33333333333331" y="296">
+         1
+        </text>
+        <path class="int-grid" d="M236.66666666666666 24V276">
+        </path>
+        <text text-anchor="middle" x="236.66666666666666" y="296">
+         2
+        </text>
+        <path class="int-grid" d="M325.0 24V276">
+        </path>
+        <text text-anchor="middle" x="325.0" y="296">
+         3
+        </text>
+        <path class="int-grid" d="M413.3333333333333 24V276">
+        </path>
+        <text text-anchor="middle" x="413.3333333333333" y="296">
+         4
+        </text>
+        <path class="int-grid" d="M501.6666666666667 24V276">
+        </path>
+        <text text-anchor="middle" x="501.6666666666667" y="296">
+         5
+        </text>
+        <path class="int-grid" d="M590.0 24V276">
+        </path>
+        <text text-anchor="middle" x="590.0" y="296">
+         6
+        </text>
+        <path class="int-grid" d="M60 234.0H590">
+        </path>
+        <text text-anchor="end" x="50" y="238.0">
+         -2
+        </text>
+        <path class="int-grid" d="M60 150.0H590">
+        </path>
+        <text text-anchor="end" x="50" y="154.0">
+         0
+        </text>
+        <path class="int-grid" d="M60 66.0H590">
+        </path>
+        <text text-anchor="end" x="50" y="70.0">
+         2
+        </text>
+        <path class="int-axis" d="M60 150.0H590">
+        </path>
+        <path class="int-axis" d="M60.0 24V276">
+        </path>
+        <polyline class="int-curve" points="60.00,66.00 62.65,66.00 65.30,66.00 67.95,66.00 70.60,66.00 73.25,66.00 75.90,66.00 78.55,66.00 81.20,66.00 83.85,66.00 86.50,66.00 89.15,66.00 91.80,66.00 94.45,66.00 97.10,66.00 99.75,66.00 102.40,66.00 105.05,66.00 107.70,66.00 110.35,66.00 113.00,66.00 115.65,66.00 118.30,66.00 120.95,66.00 123.60,66.00 126.25,66.00 128.90,66.00 131.55,66.00 134.20,66.00 136.85,66.00 139.50,66.00 142.15,66.00 144.80,66.00 147.45,66.00 150.10,66.00 152.75,66.00 155.40,66.00 158.05,66.00 160.70,66.00 163.35,66.00 166.00,66.00 168.65,66.00 171.30,66.00 173.95,66.00 176.60,66.00 179.25,66.00 181.90,66.00 184.55,66.00 187.20,66.00 189.85,66.00 192.50,66.00 195.15,66.00 197.80,66.00 200.45,66.00 203.10,66.00 205.75,66.00 208.40,66.00 211.05,66.00 213.70,66.00 216.35,66.00 219.00,66.00 221.65,66.00 224.30,66.00 226.95,66.00 229.60,66.00 232.25,66.00 234.90,66.00 237.55,66.84 240.20,69.36 242.85,71.88 245.50,74.40 248.15,76.92 250.80,79.44 253.45,81.96 256.10,84.48 258.75,87.00 261.40,89.52 264.05,92.04 266.70,94.56 269.35,97.08 272.00,99.60 274.65,102.12 277.30,104.64 279.95,107.16 282.60,109.68 285.25,112.20 287.90,114.72 290.55,117.24 293.20,119.76 295.85,122.28 298.50,124.80 301.15,127.32 303.80,129.84 306.45,132.36 309.10,134.88 311.75,137.40 314.40,139.92 317.05,142.44 319.70,144.96 322.35,147.48 325.00,150.00 327.65,152.52 330.30,155.04 332.95,157.56 335.60,160.08 338.25,162.60 340.90,165.12 343.55,167.64 346.20,170.16 348.85,172.68 351.50,175.20 354.15,177.72 356.80,180.24 359.45,182.76 362.10,185.28 364.75,187.80 367.40,190.32 370.05,192.84 372.70,195.36 375.35,197.88 378.00,200.40 380.65,202.92 383.30,205.44 385.95,207.96 388.60,210.48 391.25,213.00 393.90,215.52 396.55,218.04 399.20,220.56 401.85,223.08 404.50,225.60 407.15,228.12 409.80,230.64 412.45,233.16 415.10,234.00 417.75,234.00 420.40,234.00 423.05,234.00 425.70,234.00 428.35,234.00 431.00,234.00 433.65,234.00 436.30,234.00 438.95,234.00 441.60,234.00 444.25,234.00 446.90,234.00 449.55,234.00 452.20,234.00 454.85,234.00 457.50,234.00 460.15,234.00 462.80,234.00 465.45,234.00 468.10,234.00 470.75,234.00 473.40,234.00 476.05,234.00 478.70,234.00 481.35,234.00 484.00,234.00 486.65,234.00 489.30,234.00 491.95,234.00 494.60,234.00 497.25,234.00 499.90,234.00 502.55,234.00 505.20,234.00 507.85,234.00 510.50,234.00 513.15,234.00 515.80,234.00 518.45,234.00 521.10,234.00 523.75,234.00 526.40,234.00 529.05,234.00 531.70,234.00 534.35,234.00 537.00,234.00 539.65,234.00 542.30,234.00 544.95,234.00 547.60,234.00 550.25,234.00 552.90,234.00 555.55,234.00 558.20,234.00 560.85,234.00 563.50,234.00 566.15,234.00 568.80,234.00 571.45,234.00 574.10,234.00 576.75,234.00 579.40,234.00 582.05,234.00 584.70,234.00 587.35,234.00 590.00,234.00">
+        </polyline>
+        <text text-anchor="end" x="590" y="315">
+         Time (s)
+        </text>
+        <text x="60" y="15">
+         Velocity (m/s)
+        </text>
+       </svg>
+       <figcaption>
+        Velocity is positive before t=3 and negative afterwards.
+       </figcaption>
+      </figure>
+      <div class="fields">
+       <label>
+        Displacement (m)
+        <input autocomplete="off" maxlength="60" name="net" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Distance (m)
+        <input autocomplete="off" maxlength="60" name="distance" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Time of maximum position (s)
+        <input autocomplete="off" maxlength="60" name="time" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        The positive and negative contributions cancel.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="accumulation">
+     <h2>
+      3. Accumulation functions and moving endpoints
+     </h2>
+     <p>
+      An accumulation function is itself a function of the upper endpoint. The dummy variable inside the integral does not survive evaluation. If the endpoint is g(x), apply the chain rule to the Fundamental Theorem. If the lower endpoint also varies, subtract its contribution.
+     </p>
+     <div class="equation limit-display">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+       <mrow>
+        <mfrac>
+         <mi>
+          d
+         </mi>
+         <mrow>
+          <mi>
+           d
+          </mi>
+          <mi>
+           x
+          </mi>
+         </mrow>
+        </mfrac>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mrow>
+          <mi>
+           g
+          </mi>
+          <mo>
+           (
+          </mo>
+          <mi>
+           x
+          </mi>
+          <mo>
+           )
+          </mo>
+         </mrow>
+        </msubsup>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         t
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi mathvariant="normal">
+         d
+        </mi>
+        <mi>
+         t
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mi>
+         f
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         g
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mo>
+         )
+        </mo>
+        <mi>
+         g
+        </mi>
+        <mo>
+         ′
+        </mo>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+       </mrow>
+      </math>
+     </div>
+     <div class="worked limit-worked">
+      <h3>
+       Example — changing an upper limit
+      </h3>
+      <p>
+       Let A(x) be the integral of t² from 0 to 3x. Then the derivative is
+       <span class="limit-inline-math">
+        A′(x) = 3(3x)²
+       </span>
+       , not just (3x)². The factor 3 accounts for how quickly the endpoint moves.
+      </p>
+     </div>
+     <p>
+      For an accumulated quantity V, V′ is its net rate. Hence V increases while the rate is positive, decreases while it is negative, and may attain a maximum at a sign change. Check endpoints as well.
+     </p>
+     <form class="exercise limit-problem diff-problem" data-exercise="accumulation" id="problem-accumulation">
+      <div class="exercise-head">
+       <h3>
+        Recover an accumulated quantity
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Foundation
+      </p>
+      <div class="integral-task">
+       <p>
+        A tank initially contains 10 L. Its net flow rate is
+        <span class="limit-inline-math" data-notation="2x+1">
+         2x+1
+        </span>
+        L/min. Find its volume function and its volume after 3 minutes.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        Volume function
+        <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Volume at 3
+        <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution core-hints">
+       <summary>
+        Need a hint?
+       </summary>
+       <ol>
+        <li>
+         Integrate 2x+1 and use the starting volume.
+        </li>
+        <li>
+         Evaluate the volume function at 3.
+        </li>
+       </ol>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="variable-upper" id="problem-variable-upper">
+      <div class="exercise-head">
+       <h3>
+        Differentiate a moving-endpoint integral
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Challenge
+      </p>
+      <div class="integral-task">
+       <p>
+        Define H as follows. Find H′(x), then H′(2).
+       </p>
+       <div class="equation limit-display">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+         <mrow>
+          <mi>
+           H
+          </mi>
+          <mo>
+           (
+          </mo>
+          <mi>
+           x
+          </mi>
+          <mo>
+           )
+          </mo>
+          <mo>
+           =
+          </mo>
+          <msubsup>
+           <mo>
+            ∫
+           </mo>
+           <mn>
+            1
+           </mn>
+           <msup>
+            <mi>
+             x
+            </mi>
+            <mn>
+             2
+            </mn>
+           </msup>
+          </msubsup>
+          <mrow>
+           <msup>
+            <mi>
+             t
+            </mi>
+            <mn>
+             2
+            </mn>
+           </msup>
+           <mo>
+            +
+           </mo>
+           <mn>
+            1
+           </mn>
+          </mrow>
+          <mi mathvariant="normal">
+           d
+          </mi>
+          <mi>
+           t
+          </mi>
+         </mrow>
+        </math>
+       </div>
+      </div>
+      <div class="fields">
+       <label>
+        H′(x)
+        <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        H′(2)
+        <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Evaluate the integrand at x², then multiply by 2x.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem diff-problem" data-exercise="accumulated-extrema" id="problem-accumulated-extrema">
+      <div class="exercise-head">
+       <h3>
+        Find a maximum accumulated amount
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Challenge
+      </p>
+      <div class="integral-task">
+       <p>
+        A tank contains 12 L at t=0. Its net inflow is
+        <span class="limit-inline-math" data-notation="q(t)=6-2t">
+         q(t)=6-2t
+        </span>
+        L/min on [0,5]. Find its volume function (use x), the time of maximum volume, and that volume.
+       </p>
+      </div>
+      <div class="fields">
+       <label>
+        V(x)
+        <input autocomplete="off" maxlength="60" name="volume" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Time (min)
+        <input autocomplete="off" maxlength="60" name="time" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Maximum volume (L)
+        <input autocomplete="off" maxlength="60" name="maximum" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Integrate q, then use V(0)=12.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="reasoning">
+     <h2>
+      Explain the method
+     </h2>
+     <div class="limit-reasoning">
+      <p>
+       Can zero displacement imply that an object never moved? Explain with a velocity function.
+      </p>
+      <p class="small">
+       Write your reasoning in the notebook before comparing with the explanation. This is a self-check, not an automatically graded proof.
+      </p>
+      <details class="optional-solution">
+       <summary>
+        Compare with a reasoned answer
+       </summary>
+       <p>
+        No. For v(t)=t−1 on [0,2] the two triangles cancel, but the total distance is 1. A zero integral describes net change, not every individual contribution.
+       </p>
+      </details>
+     </div>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <div class="assessment-heading">
+      <h2>
+       Assessment
+      </h2>
+      <p>
+       Solve these problems independently. Exact fractions and equivalent supported algebraic expressions are accepted. Use the notebook for your working, then submit the assessment.
+      </p>
+     </div>
+     <form id="assessment-form">
+      <fieldset data-assessment="evaluate">
+       <legend>
+        Problem 1 — Definite integral
+       </legend>
+       <div class="integral-task">
+        Evaluate:
+        <div class="equation limit-display">
+         <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+          <mrow>
+           <msubsup>
+            <mo>
+             ∫
+            </mo>
+            <mrow>
+             <mtext>
+              -1
+             </mtext>
+            </mrow>
+            <mrow>
+             <mtext>
+              2
+             </mtext>
+            </mrow>
+           </msubsup>
+           <mrow>
+            <mn>
+             2
+            </mn>
+            <mi>
+             x
+            </mi>
+           </mrow>
+           <mi mathvariant="normal">
+            d
+           </mi>
+           <mi>
+            x
+           </mi>
+          </mrow>
+         </math>
+        </div>
+       </div>
+       <div class="fields">
+        <label>
+         Integral
+         <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="distance">
+       <legend>
+        Problem 2 — Net versus total
+       </legend>
+       <div class="integral-task">
+        The velocity is
+        <span class="limit-inline-math" data-notation="v(t)=2t-2">
+         v(t)=2t-2
+        </span>
+        on [0,3]. Find displacement and distance.
+       </div>
+       <div class="fields">
+        <label>
+         Displacement
+         <input autocomplete="off" maxlength="60" name="net" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Distance
+         <input autocomplete="off" maxlength="60" name="distance" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="rate">
+       <legend>
+        Problem 3 — Accumulation derivative
+       </legend>
+       <div class="integral-task">
+        Find A′(x).
+        <div class="equation limit-display">
+         <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+          <mrow>
+           <mi>
+            A
+           </mi>
+           <mo>
+            (
+           </mo>
+           <mi>
+            x
+           </mi>
+           <mo>
+            )
+           </mo>
+           <mo>
+            =
+           </mo>
+           <msubsup>
+            <mo>
+             ∫
+            </mo>
+            <mn>
+             2
+            </mn>
+            <mi>
+             x
+            </mi>
+           </msubsup>
+           <mo>
+            (
+           </mo>
+           <msup>
+            <mi>
+             t
+            </mi>
+            <mn>
+             2
+            </mn>
+           </msup>
+           <mo>
+            +
+           </mo>
+           <mn>
+            3
+           </mn>
+           <mo>
+            )
+           </mo>
+           <mi mathvariant="normal">
+            d
+           </mi>
+           <mi>
+            t
+           </mi>
+          </mrow>
+         </math>
+        </div>
+       </div>
+       <div class="fields">
+        <label>
+         A′(x)
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="average">
+       <legend>
+        Average function value
+       </legend>
+       <div class="integral-task">
+        <p>
+         Find the average value of
+         <span class="limit-inline-math" data-notation="f(x)=3x^2">
+          f(x)=3x^2
+         </span>
+         on [0,2].
+        </p>
+       </div>
+       <div class="fields">
+        <label>
+         Average
+         <input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="integral-4.html">
+      Next: Substitution and geometric applications →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

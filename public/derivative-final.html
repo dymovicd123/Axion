@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Final assessment | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<script defer="" src="assets/course-calculus-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/derivative-study.js"></script><script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="derivative-final" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Differential calculus
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="derivative-1.html">
+        1. Rates and the derivative
+       </a>
+</li>
+<li>
+<a href="derivative-2.html">
+        2. Differentiation rules
+       </a>
+</li>
+<li>
+<a href="derivative-3.html">
+        3. Product, quotient and chain rules
+       </a>
+</li>
+<li>
+<a href="derivative-4.html">
+        4. Shape, extrema and optimisation
+       </a>
+</li>
+<li class="current">
+<a href="derivative-final.html">
+        Final assessment
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main" id="top">
+<div class="lesson-header">
+<div class="breadcrumb">
+<a href="index.html">
+       Mathematics
+      </a>
+      / Differential calculus
+     </div>
+<p class="eyebrow">
+      Course assessment
+     </p>
+<h1>
+      Final assessment
+     </h1>
+<p class="lead">
+      Apply the full course without relying on examples or graph measurements.
+     </p>
+<p class="connection-status" id="connection-status" role="status">
+</p>
+</div>
+<section class="lesson-section" id="assessment">
+<div class="assessment-heading">
+<h2>
+       Final assessment
+      </h2>
+<p>
+       Work independently. Each problem has a notebook for your reasoning. Enter the requested expression, number or interval, then submit the assessment. You may revise after feedback.
+      </p>
+</div>
+<form id="assessment-form">
+<fieldset data-assessment="rate">
+<legend>
+        Average and instantaneous rate
+       </legend>
+<p>
+        For
+        <span class="limit-inline-math" data-notation="x^2+2x">
+</span>
+        , calculate the average rate on [1,3] and instantaneous rate at 3.
+       </p>
+<div class="fields">
+<label>
+         Average
+         <input autocomplete="off" maxlength="60" name="average" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Instantaneous
+         <input autocomplete="off" maxlength="60" name="instant" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="rules">
+<legend>
+        Product rule
+       </legend>
+<p>
+        Differentiate
+        <span class="limit-inline-math" data-notation="(x^2-2)(x+4)">
+</span>
+        .
+       </p>
+<div class="fields">
+<label>
+         Derivative
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="chain">
+<legend>
+        Chain rule
+       </legend>
+<p>
+        Differentiate
+        <span class="limit-inline-math" data-notation="(3x-2)^2">
+</span>
+        .
+       </p>
+<div class="fields">
+<label>
+         Derivative
+         <input autocomplete="off" maxlength="60" name="expression" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="stationary">
+<legend>
+        Classify a stationary point
+       </legend>
+<p>
+        For
+        <span class="limit-inline-math" data-notation="x^3-27x">
+</span>
+        , find and classify the negative stationary point.
+       </p>
+<div class="fields">
+<label>
+         x
+         <input autocomplete="off" maxlength="60" name="x" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         y
+         <input autocomplete="off" maxlength="60" name="y" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Classification
+         <select name="type" required="">
+<option value="">
+           Choose
+          </option>
+<option value="maximum">
+           Local maximum
+          </option>
+<option value="minimum">
+           Local minimum
+          </option>
+<option value="neither">
+           Neither
+          </option>
+</select>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="boundary">
+<legend>
+        Feasible minimum
+       </legend>
+<p>
+        A model has cost
+        <span class="limit-inline-math" data-notation="x^2-10x+40">
+</span>
+        on [0,4]. Find the minimum input and cost.
+       </p>
+<div class="fields">
+<label>
+         Input
+         <input autocomplete="off" maxlength="60" name="x" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Cost
+         <input autocomplete="off" maxlength="60" name="cost" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="definition">
+<legend>
+        Derivative using a difference quotient
+       </legend>
+<p>
+        For f(x)=x²+4x at x=3, simplify the difference quotient (write x for the increment) and find the derivative.
+       </p>
+<div class="fields">
+<label>
+         Simplified quotient
+         <input autocomplete="off" maxlength="60" name="quotient" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Derivative at 3
+         <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="rational">
+<legend>
+        Differentiate a rational function
+       </legend>
+<p>
+        Find the derivative of
+        <span class="limit-inline-math" data-notation="(2x+3)/(x-2)">
+</span>
+        on its original domain and the slope at x=3.
+       </p>
+<div class="fields">
+<label>
+         Derivative
+         <input autocomplete="off" maxlength="60" name="derivative" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Slope at 3
+         <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="implicit">
+<legend>
+        Implicit differentiation
+       </legend>
+<p>
+        The ellipse x²+4y²=20 contains (2,2). Find the tangent slope and tangent equation there.
+       </p>
+<div class="fields">
+<label>
+         Slope
+         <input autocomplete="off" maxlength="60" name="slope" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Tangent: y =
+         <input autocomplete="off" maxlength="60" name="line" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="graph-analysis">
+<legend>
+        Interpret the graph of a derivative
+       </legend>
+<p>
+        The graph is f′, not f. Determine the two stationary inputs, classify the larger one and find where f is decreasing between the stationary inputs.
+       </p>
+<figure class="limit-figure limit-task-graph">
+<svg aria-label="Derivative graph for final assessment" role="img" viewbox="0 0 600 315">
+<title>
+          Derivative graph for final assessment
+         </title>
+<defs>
+<clippath id="diff-clip-12">
+<rect height="252" width="518" x="56" y="22">
+</rect>
+</clippath>
+</defs>
+<line class="limit-grid" x1="56.00" x2="56.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="56.00" y="292.00">
+          −3
+         </text>
+<line class="limit-grid" x1="130.00" x2="130.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="130.00" y="292.00">
+          −2
+         </text>
+<line class="limit-grid" x1="204.00" x2="204.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="204.00" y="292.00">
+          −1
+         </text>
+<line class="limit-axis" x1="278.00" x2="278.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="278.00" y="292.00">
+          0
+         </text>
+<line class="limit-grid" x1="352.00" x2="352.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="352.00" y="292.00">
+          1
+         </text>
+<line class="limit-grid" x1="426.00" x2="426.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="426.00" y="292.00">
+          2
+         </text>
+<line class="limit-grid" x1="500.00" x2="500.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="500.00" y="292.00">
+          3
+         </text>
+<line class="limit-grid" x1="574.00" x2="574.00" y1="274.00" y2="22.00">
+</line>
+<text class="" text-anchor="middle" x="574.00" y="292.00">
+          4
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="251.09" y2="251.09">
+</line>
+<text class="" text-anchor="end" x="48.00" y="255.09">
+          −4
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="205.27" y2="205.27">
+</line>
+<text class="" text-anchor="end" x="48.00" y="209.27">
+          −2
+         </text>
+<line class="limit-axis" x1="56.00" x2="574.00" y1="159.45" y2="159.45">
+</line>
+<text class="" text-anchor="end" x="48.00" y="163.45">
+          0
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="113.64" y2="113.64">
+</line>
+<text class="" text-anchor="end" x="48.00" y="117.64">
+          2
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="67.82" y2="67.82">
+</line>
+<text class="" text-anchor="end" x="48.00" y="71.82">
+          4
+         </text>
+<line class="limit-grid" x1="56.00" x2="574.00" y1="22.00" y2="22.00">
+</line>
+<text class="" text-anchor="end" x="48.00" y="26.00">
+          6
+         </text>
+<text class="" text-anchor="end" x="574.00" y="306.00">
+          x
+         </text>
+<text class="" text-anchor="start" x="56.00" y="15.00">
+          f′(x)
+         </text>
+<g clip-path="url(#diff-clip-12)">
+<path class="limit-curve" d="M56.00 67.82 L59.24 72.79 L62.47 77.67 L65.71 82.46 L68.95 87.16 L72.19 91.78 L75.43 96.31 L78.66 100.75 L81.90 105.10 L85.14 109.37 L88.38 113.55 L91.61 117.64 L94.85 121.64 L98.09 125.56 L101.32 129.38 L104.56 133.12 L107.80 136.77 L111.04 140.34 L114.28 143.82 L117.51 147.20 L120.75 150.51 L123.99 153.72 L127.22 156.85 L130.46 159.88 L133.70 162.83 L136.94 165.70 L140.18 168.47 L143.41 171.16 L146.65 173.76 L149.89 176.27 L153.12 178.69 L156.36 181.03 L159.60 183.28 L162.84 185.44 L166.07 187.51 L169.31 189.50 L172.55 191.40 L175.79 193.21 L179.03 194.93 L182.26 196.57 L185.50 198.11 L188.74 199.57 L191.97 200.95 L195.21 202.23 L198.45 203.43 L201.69 204.53 L204.93 205.56 L208.16 206.49 L211.40 207.33 L214.64 208.09 L217.88 208.76 L221.11 209.35 L224.35 209.84 L227.59 210.25 L230.82 210.57 L234.06 210.80 L237.30 210.94 L240.54 211.00 L243.78 210.97 L247.01 210.85 L250.25 210.64 L253.49 210.35 L256.73 209.97 L259.96 209.50 L263.20 208.94 L266.44 208.29 L269.68 207.56 L272.91 206.74 L276.15 205.83 L279.39 204.84 L282.62 203.75 L285.86 202.58 L289.10 201.32 L292.34 199.97 L295.57 198.54 L298.81 197.02 L302.05 195.41 L305.29 193.71 L308.52 191.92 L311.76 190.05 L315.00 188.09 L318.24 186.04 L321.47 183.91 L324.71 181.68 L327.95 179.37 L331.19 176.97 L334.43 174.49 L337.66 171.91 L340.90 169.25 L344.14 166.50 L347.38 163.66 L350.61 160.74 L353.85 157.72 L357.09 154.62 L360.32 151.43 L363.56 148.16 L366.80 144.79 L370.04 141.34 L373.27 137.80 L376.51 134.17 L379.75 130.46 L382.99 126.66 L386.23 122.77 L389.46 118.79 L392.70 114.72 L395.94 110.57 L399.18 106.33 L402.41 102.00 L405.65 97.59 L408.89 93.08 L412.12 88.49 L415.36 83.81 L418.60 79.04 L421.84 74.19 L425.07 69.25 L428.31 64.22 L431.55 59.10 L434.79 53.89 L438.02 48.60 L441.26 43.22 L444.50 37.75 L447.74 32.19 L450.98 26.55 L454.21 20.82 L457.45 15.00 L460.69 9.09 L463.93 3.10 L467.16 -2.99 L470.40 -9.16 L473.64 -15.41 L476.88 -21.76 L480.11 -28.19 L483.35 -34.71 L486.59 -41.32 L489.82 -48.02 L493.06 -54.80 L496.30 -61.68 L499.54 -68.63 L502.77 -75.68 L506.01 -82.82 L509.25 -90.04 L512.49 -97.35 L515.73 -104.75 L518.96 -112.23 L522.20 -119.81 L525.44 -127.47 L528.67 -135.22 L531.91 -143.05 L535.15 -150.98 L538.39 -158.99 L541.62 -167.09 L544.86 -175.28 L548.10 -183.55 L551.34 -191.91 L554.58 -200.36 L557.81 -208.90 L561.05 -217.53 L564.29 -226.24 L567.52 -235.04 L570.76 -243.93 L574.00 -252.91">
+</path>
+<circle class="limit-closed" cx="130.00" cy="159.45" r="4.5">
+</circle>
+<circle class="limit-closed" cx="352.00" cy="159.45" r="4.5">
+</circle>
+</g>
+</svg>
+<figcaption>
+         Read the zeros and signs of the derivative.
+        </figcaption>
+</figure>
+<div class="fields">
+<label>
+         Smaller stationary input
+         <input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Larger stationary input
+         <input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Classification of larger input
+         <select name="type" required="">
+<option value="">
+           Choose…
+          </option>
+<option value="maximum">
+           Local maximum
+          </option>
+<option value="minimum">
+           Local minimum
+          </option>
+<option value="neither">
+           Neither
+          </option>
+</select>
+</label>
+<label>
+         Decreasing interval
+         <input aria-label="Decreasing interval — use interval notation" autocomplete="off" data-interval="true" maxlength="60" name="decrease" placeholder="(a, b)" required="" spellcheck="false" type="text"/>
+<small>Use parentheses for open endpoints, e.g. (0, 2).</small></label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="integral-1.html">
+      Next: Integral calculus →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

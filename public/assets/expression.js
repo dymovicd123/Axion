@@ -22,7 +22,7 @@
     };
     const precedence = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 4 };
     const MAX_LENGTH = 140;
-    function tokenize(source) {
+    function tokenize(source, variables = ['x'], preserveCase = false) {
         if (typeof source !== 'string' || source.length > MAX_LENGTH || !source.trim()) {
             throw Error('Enter a formula shorter than 140 characters.');
         }
@@ -40,10 +40,10 @@
                 i += number[0].length;
                 continue;
             }
-            const name = text.slice(i).match(/^[a-zA-Z]+/);
+            const name = text.slice(i).match(preserveCase ? /^[a-zA-Zα-ωΑ-Ω]+/ : /^[a-zA-Z]+/);
             if (name) {
-                const value = name[0].toLowerCase();
-                if (!['x', 'pi', 'e'].includes(value) && !Object.hasOwn(functions, value)) {
+                const value = preserveCase ? name[0] : name[0].toLowerCase();
+                if (![...variables, 'pi', 'e'].includes(value) && !Object.hasOwn(functions, value)) {
                     throw Error('Unknown symbol: ' + name[0]);
                 }
                 raw.push({ type: Object.hasOwn(functions, value) ? 'function' : 'name', value });
@@ -70,8 +70,8 @@
         }
         return tokens;
     }
-    function parse(source) {
-        const tokens = tokenize(source);
+    function parse(source, variables, preserveCase = false) {
+        const tokens = tokenize(source, variables, preserveCase);
         let position = 0, nodes = 0;
         function parseExpression(minimum = 0, depth = 0) {
             if (depth > 40 || ++nodes > 180)
@@ -118,18 +118,18 @@
             throw Error('Check the formula near ' + tokens[position].value);
         return ast;
     }
-    function evaluate(node, x) {
+    function evaluate(node, x, y) {
         if (node.type === 'number')
             return node.value;
         if (node.type === 'name')
-            return node.value === 'x' ? x : node.value === 'pi' ? Math.PI : Math.E;
+            return node.value === 'x' ? x : node.value === 'y' ? y : node.value === 'pi' ? Math.PI : Math.E;
         if (node.type === 'unary') {
-            const value = evaluate(node.child, x);
+            const value = evaluate(node.child, x, y);
             return node.op === '-' ? -value : value;
         }
         if (node.type === 'call')
-            return functions[node.name](evaluate(node.argument, x));
-        const a = evaluate(node.left, x), b = evaluate(node.right, x);
+            return functions[node.name](evaluate(node.argument, x, y));
+        const a = evaluate(node.left, x, y), b = evaluate(node.right, x, y);
         switch (node.op) {
             case '+': return a + b;
             case '-': return a - b;
@@ -147,6 +147,10 @@
             const result = evaluate(ast, x);
             return typeof result === 'number' ? result : NaN;
         };
+    }
+    function compileSurface(source) {
+        const ast = parse(source, ['x', 'y']);
+        return (x, y) => Number.isFinite(x) && Number.isFinite(y) ? evaluate(ast, x, y) : NaN;
     }
     function build(config) {
         if (!config || typeof config !== 'object')
@@ -202,5 +206,5 @@
             return value.toExponential(3);
         return String(Number(value.toPrecision(7)));
     }
-    return { tokenize, parse, compile, build, sample, format };
+    return { tokenize, parse, compile, compileSurface, build, sample, format };
 });

@@ -1,0 +1,2227 @@
+[
+  {
+    "id": "derivative-1",
+    "title": "Rates and the derivative",
+    "practice": {
+      "average": {
+        "motionInquiry": "camera",
+        "keys": [
+          "change",
+          "rate"
+        ],
+        "answer": [
+          16,
+          8
+        ],
+        "feedback": "s(1)=3, s(3)=19. Displacement=16 m and average velocity=16/2=8 m/s.",
+        "hint": "Compute s(3) − s(1), not s(3). Divide the displacement by 3 − 1.",
+        "fieldHints": {
+          "change": "Compute s(3) − s(1), not s(3).",
+          "rate": "Divide the displacement by 3 − 1."
+        }
+      },
+      "secant": {
+        "motionInquiry": "tangent",
+        "keys": [
+          "right",
+          "left",
+          "instant",
+          "unmeasured"
+        ],
+        "answer": [
+          6.1,
+          5.9,
+          6,
+          5.98
+        ],
+        "feedback": "The quotient is 6+h, so the two readings are 6.1 and 5.9. The instantaneous velocity is 6 m/s. At h=−0.02 the predicted secant slope is 5.98 m/s.",
+        "hint": "Use (s(3.1) − s(3))/0.1. Keep the negative denominator: (s(2.9) − s(3))/(−0.1). Expand (3+h)² and simplify before taking h to zero. Substitute h=−0.02 into your simplified difference quotient.",
+        "fieldHints": {
+          "right": "Use (s(3.1) − s(3))/0.1.",
+          "left": "Keep the negative denominator: (s(2.9) − s(3))/(−0.1).",
+          "instant": "Expand (3+h)² and simplify before taking h to zero.",
+          "unmeasured": "Substitute h=−0.02 into your simplified difference quotient."
+        }
+      },
+      "predict": {
+        "motionInquiry": "gate",
+        "keys": [
+          "estimate"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "7−4(0.25)=6. The result is a linear estimate, not necessarily the exact value.",
+        "hint": "Add the signed change (−4)(0.25) to 7.",
+        "fieldHints": {
+          "estimate": "Add the signed change (−4)(0.25) to 7."
+        }
+      },
+      "secant-line": {
+        "keys": [
+          "slope",
+          "line"
+        ],
+        "answer": [
+          2,
+          {
+            "type": "polynomial",
+            "coefficients": [
+              1,
+              2
+            ]
+          }
+        ],
+        "feedback": "Rise 8, run 4, slope 2. The equation is y = 2x + 1.",
+        "hint": "Divide the rise 8 by the run 4.",
+        "fieldHints": {
+          "slope": "Divide the rise 8 by the run 4.",
+          "line": "Use A to find b after calculating the slope."
+        }
+      },
+      "definition-cubic": {
+        "keys": [
+          "simplified",
+          "derivative"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              12,
+              6,
+              1
+            ]
+          },
+          12
+        ],
+        "feedback": "The quotient is 12 + 6h + h², so f′(2) = 12.",
+        "hint": "Expand (2+h)³, subtract 8, then divide all remaining terms by h.",
+        "fieldHints": {
+          "simplified": "Expand (2+h)³, subtract 8, then divide all remaining terms by h.",
+          "derivative": "Let the increment tend to zero after simplifying."
+        }
+      },
+      "graph-corner": {
+        "keys": [
+          "left",
+          "right",
+          "exists"
+        ],
+        "answer": [
+          2,
+          -1,
+          "no"
+        ],
+        "feedback": "AB has slope 2; BC has slope −1. The slopes disagree at zero.",
+        "hint": "Use the slope of AB.",
+        "fieldHints": {
+          "left": "Use the slope of AB.",
+          "right": "Use the slope of BC.",
+          "exists": "Compare the slopes from the two sides."
+        }
+      },
+      "piecewise-join": {
+        "keys": [
+          "a",
+          "b"
+        ],
+        "answer": [
+          2,
+          -1
+        ],
+        "feedback": "Matching derivatives gives a=2. Matching heights gives 2+b=1, hence b=−1.",
+        "hint": "The line slope must equal the left derivative 2.",
+        "fieldHints": {
+          "a": "The line slope must equal the left derivative 2.",
+          "b": "Continuity requires a+b=1."
+        }
+      },
+      "tangent-equation": {
+        "keys": [
+          "height",
+          "line"
+        ],
+        "answer": [
+          -2,
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -4,
+              1
+            ]
+          }
+        ],
+        "feedback": "The tangent has slope 1 through (2,−2), so y=x−4.",
+        "hint": "Evaluate the original function.",
+        "fieldHints": {
+          "height": "Evaluate the original function.",
+          "line": "The slope is 1; use the point (2,−2)."
+        }
+      }
+    },
+    "assessment": {
+      "rate": {
+        "motionInquiry": "report-rate",
+        "keys": [
+          "rate"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "(15−3)/2=6.",
+        "hint": "Divide the change in output by 2.",
+        "fieldHints": {
+          "rate": "Divide the change in output by 2."
+        }
+      },
+      "slope": {
+        "motionInquiry": "report-forecast",
+        "keys": [
+          "expression",
+          "limit"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              2,
+              1
+            ]
+          },
+          2
+        ],
+        "feedback": "The expression is 2+h, and its limit is 2.",
+        "hint": "Expand the square, cancel the common h. Let the remaining h approach zero.",
+        "fieldHints": {
+          "expression": "Expand the square, cancel the common h.",
+          "limit": "Let the remaining h approach zero."
+        }
+      },
+      "corner": {
+        "motionInquiry": "report-corner",
+        "keys": [
+          "answer"
+        ],
+        "answer": [
+          "no"
+        ],
+        "feedback": "The slopes disagree, so no derivative exists.",
+        "hint": "A derivative requires matching one-sided slopes.",
+        "fieldHints": {
+          "answer": "A derivative requires matching one-sided slopes."
+        }
+      }
+    }
+  },
+  {
+    "id": "derivative-2",
+    "title": "Differentiation rules",
+    "practice": {
+      "power": {
+        "ratesInquiry": "power",
+        "keys": [
+          "derivative"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              0,
+              0,
+              20
+            ]
+          }
+        ],
+        "feedback": "f′(x)=20x³.",
+        "hint": "Multiply the coefficient by 4 and reduce the exponent by one.",
+        "fieldHints": {
+          "derivative": "Multiply the coefficient by 4 and reduce the exponent by one."
+        }
+      },
+      "sum": {
+        "ratesInquiry": "sum",
+        "keys": [
+          "derivative",
+          "slope"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              7,
+              -4,
+              9
+            ]
+          },
+          12
+        ],
+        "feedback": "f′(x)=9x²−4x+7; f′(1)=12.",
+        "hint": "Differentiate each term separately; the constant −9 disappears. Substitute 1 into the derivative, not the original function.",
+        "fieldHints": {
+          "derivative": "Differentiate each term separately; the constant −9 disappears.",
+          "slope": "Substitute 1 into the derivative, not the original function."
+        }
+      },
+      "motion": {
+        "ratesInquiry": "motion",
+        "keys": [
+          "velocity",
+          "acceleration",
+          "value"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              -6,
+              6
+            ]
+          },
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -6,
+              12
+            ]
+          },
+          18
+        ],
+        "feedback": "v=6x²−6x, a=12x−6, a(2)=18.",
+        "hint": "Differentiate position once. Differentiate velocity; do not square it. Evaluate your acceleration function at 2.",
+        "fieldHints": {
+          "velocity": "Differentiate position once.",
+          "acceleration": "Differentiate velocity; do not square it.",
+          "value": "Evaluate your acceleration function at 2."
+        }
+      },
+      "negative-power": {
+        "keys": [
+          "expression",
+          "slope"
+        ],
+        "answer": [
+          {
+            "type": "rational",
+            "expression": "-6/x^3"
+          },
+          -0.75
+        ],
+        "feedback": "f′(x)=−6/x³ and f′(2)=−3/4. The original domain excludes zero.",
+        "hint": "Rewrite the reciprocal as 3x⁻² and reduce the exponent by one.",
+        "fieldHints": {
+          "expression": "Rewrite the reciprocal as 3x⁻² and reduce the exponent by one.",
+          "slope": "Evaluate −6/2³."
+        }
+      },
+      "unknown-coefficients": {
+        "keys": [
+          "a",
+          "b",
+          "value"
+        ],
+        "answer": [
+          2,
+          1,
+          14
+        ],
+        "feedback": "4a=8, so a=2 and b=1. Then f(2)=8+2+4=14.",
+        "hint": "Subtract 2a+b=5 from 6a+b=13.",
+        "fieldHints": {
+          "a": "Subtract 2a+b=5 from 6a+b=13.",
+          "b": "Use 2a+b=5.",
+          "value": "Substitute the coefficients into the original function."
+        }
+      },
+      "trig-slope": {
+        "keys": [
+          "zero",
+          "halfpi"
+        ],
+        "answer": [
+          2,
+          3
+        ],
+        "feedback": "f′(x)=2cos(x)+3sin(x), giving 2 and 3.",
+        "hint": "The derivative is 2cos x + 3sin x.",
+        "fieldHints": {
+          "zero": "The derivative is 2cos x + 3sin x.",
+          "halfpi": "At π/2, cosine is zero and sine is one."
+        }
+      },
+      "slope-graph": {
+        "keys": [
+          "ab",
+          "bc",
+          "cd",
+          "corner"
+        ],
+        "answer": [
+          2,
+          0,
+          -1,
+          "no"
+        ],
+        "feedback": "The slopes are 2, 0, and −1. At B they change abruptly, so no derivative exists there.",
+        "hint": "Rise 4 over run 2.",
+        "fieldHints": {
+          "ab": "Rise 4 over run 2.",
+          "bc": "The segment is horizontal.",
+          "cd": "Rise −2 over run 2.",
+          "corner": "Compare the left slope 2 with right slope 0."
+        }
+      },
+      "speed-direction": {
+        "keys": [
+          "turn",
+          "velocity",
+          "speed",
+          "increasing"
+        ],
+        "answer": [
+          2,
+          -2,
+          2,
+          "no"
+        ],
+        "feedback": "v=2x−4 and a=2. The reversal is at 2 s. At 1 s velocity is −2, speed is 2, and speed decreases.",
+        "hint": "Solve 2x−4=0 and check the sign change.",
+        "fieldHints": {
+          "turn": "Solve 2x−4=0 and check the sign change.",
+          "velocity": "Evaluate 2x−4 at 1.",
+          "speed": "Speed is the magnitude of velocity.",
+          "increasing": "Velocity is negative and acceleration positive."
+        }
+      }
+    },
+    "assessment": {
+      "differentiate": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              14,
+              0,
+              -8
+            ]
+          }
+        ],
+        "feedback": "−8x³+14x.",
+        "hint": "Use the power rule on each term.",
+        "fieldHints": {
+          "expression": "Use the power rule on each term."
+        }
+      },
+      "value": {
+        "keys": [
+          "height",
+          "slope"
+        ],
+        "answer": [
+          0,
+          8
+        ],
+        "feedback": "f(2)=0; f′(2)=12−4=8.",
+        "hint": "Substitute into f. Differentiate before substituting.",
+        "fieldHints": {
+          "height": "Substitute into f.",
+          "slope": "Differentiate before substituting."
+        }
+      },
+      "acceleration": {
+        "ratesInquiry": "transfer-acceleration",
+        "keys": [
+          "answer"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              -12,
+              12
+            ]
+          }
+        ],
+        "feedback": "s′=4x³−6x², s″=12x²−12x.",
+        "hint": "Apply the power rule twice.",
+        "fieldHints": {
+          "answer": "Apply the power rule twice."
+        }
+      }
+    }
+  },
+  {
+    "id": "derivative-3",
+    "title": "Product, quotient and chain rules",
+    "practice": {
+      "product": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              4,
+              2,
+              6
+            ]
+          }
+        ],
+        "feedback": "6x²+2x+4.",
+        "hint": "Use 2x(2x+1)+(x²+2)·2.",
+        "fieldHints": {
+          "expression": "Use 2x(2x+1)+(x²+2)·2."
+        }
+      },
+      "chain": {
+        "keys": [
+          "expression",
+          "slope"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              6,
+              -24,
+              24
+            ]
+          },
+          5
+        ],
+        "feedback": "6(2x−1)²=24x²−24x+6. The trigonometric slope is 5.",
+        "hint": "Multiply 3(2x−1)² by 2. Use 5cos(5x) and cos(0)=1.",
+        "fieldHints": {
+          "expression": "Multiply 3(2x−1)² by 2.",
+          "slope": "Use 5cos(5x) and cos(0)=1."
+        }
+      },
+      "quotient": {
+        "keys": [
+          "u",
+          "du",
+          "slope"
+        ],
+        "answer": [
+          2,
+          2,
+          0.5
+        ],
+        "feedback": "(2·2−2·1)/2²=1/2.",
+        "hint": "u=x²+1. u′=2x. v(1)=2 and v′(1)=1. Use (u′v−uv′)/v².",
+        "fieldHints": {
+          "u": "u=x²+1.",
+          "du": "u′=2x.",
+          "slope": "v(1)=2 and v′(1)=1. Use (u′v−uv′)/v²."
+        }
+      },
+      "product-table": {
+        "keys": [
+          "product",
+          "quotient"
+        ],
+        "answer": [
+          7,
+          -5.75
+        ],
+        "feedback": "Product: −8+15=7. Quotient: (−8−15)/4=−23/4.",
+        "hint": "4(−2)+3(5).",
+        "fieldHints": {
+          "product": "4(−2)+3(5).",
+          "quotient": "Divide 4(−2)−3(5) by (−2)²."
+        }
+      },
+      "quotient-formula": {
+        "keys": [
+          "derivative",
+          "slope",
+          "excluded"
+        ],
+        "answer": [
+          {
+            "type": "rational",
+            "expression": "(x^2-2x-1)/(x-1)^2"
+          },
+          -1,
+          1
+        ],
+        "feedback": "f′(x)=(x²−2x−1)/(x−1)², x≠1; f′(2)=−1.",
+        "hint": "Use numerator derivative times denominator minus numerator times denominator derivative.",
+        "fieldHints": {
+          "derivative": "Use numerator derivative times denominator minus numerator times denominator derivative.",
+          "slope": "Evaluate the derivative at 2, not the original function.",
+          "excluded": "The original denominator is zero at x=1."
+        }
+      },
+      "nested-product": {
+        "keys": [
+          "derivative",
+          "slope"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              2,
+              18,
+              48,
+              40
+            ]
+          },
+          108
+        ],
+        "feedback": "f′=2x(2x+1)³+6x²(2x+1)². At x=1 the terms are 54 and 54.",
+        "hint": "Differentiate the product of x² and the cubed expression; the latter requires a factor 2.",
+        "fieldHints": {
+          "derivative": "Differentiate the product of x² and the cubed expression; the latter requires a factor 2.",
+          "slope": "Evaluate 2(1)·3³+6·1²·3²."
+        }
+      },
+      "elementary-composition": {
+        "keys": [
+          "log",
+          "exp",
+          "root"
+        ],
+        "answer": [
+          1,
+          2,
+          0.25
+        ],
+        "feedback": "The three slopes are 1, 2 and 1/4 respectively.",
+        "hint": "Use 2x/(1+x²).",
+        "fieldHints": {
+          "log": "Use 2x/(1+x²).",
+          "exp": "Use 2 exp(2x−2).",
+          "root": "Use 1/(2√(4+x))."
+        }
+      },
+      "implicit-tangent": {
+        "keys": [
+          "slope",
+          "line"
+        ],
+        "answer": [
+          -2,
+          {
+            "type": "polynomial",
+            "coefficients": [
+              9,
+              -2
+            ]
+          }
+        ],
+        "feedback": "The slope is −4/(2·1)=−2, giving y=9−2x.",
+        "hint": "2x+4y·y′=0, hence y′=−x/(2y).",
+        "fieldHints": {
+          "slope": "2x+4y·y′=0, hence y′=−x/(2y).",
+          "line": "Use y−1=−2(x−4)."
+        }
+      }
+    },
+    "assessment": {
+      "product": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -1,
+              6,
+              3
+            ]
+          }
+        ],
+        "feedback": "3x²+6x−1.",
+        "hint": "Use both product-rule terms.",
+        "fieldHints": {
+          "expression": "Use both product-rule terms."
+        }
+      },
+      "chain": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              4,
+              0,
+              4
+            ]
+          }
+        ],
+        "feedback": "4x(x²+1).",
+        "hint": "Multiply by the inner derivative 2x.",
+        "fieldHints": {
+          "expression": "Multiply by the inner derivative 2x."
+        }
+      },
+      "rule": {
+        "keys": [
+          "slope"
+        ],
+        "answer": [
+          0.5
+        ],
+        "feedback": "(1·2−0·1)/4=1/2.",
+        "hint": "Numerator 0, numerator derivative 1, denominator 2.",
+        "fieldHints": {
+          "slope": "Numerator 0, numerator derivative 1, denominator 2."
+        }
+      }
+    }
+  },
+  {
+    "id": "derivative-4",
+    "title": "Shape, extrema and optimisation",
+    "practice": {
+      "signs": {
+        "keys": [
+          "left",
+          "right",
+          "sign",
+          "type"
+        ],
+        "answer": [
+          -1,
+          1,
+          "positive",
+          "minimum"
+        ],
+        "feedback": "f′=3−3x². The roots are −1 and 1, the middle sign is positive, and the left point is a local minimum.",
+        "hint": "Solve 3−3x²=0; include the negative root. Solve x²=1. Test x=0 in f′=3−3x². The derivative changes from negative to positive.",
+        "fieldHints": {
+          "left": "Solve 3−3x²=0; include the negative root.",
+          "right": "Solve x²=1.",
+          "sign": "Test x=0 in f′=3−3x².",
+          "type": "The derivative changes from negative to positive."
+        }
+      },
+      "counter": {
+        "keys": [
+          "slope",
+          "type",
+          "change"
+        ],
+        "answer": [
+          0,
+          "neither",
+          "yes"
+        ],
+        "feedback": "f′(0)=0 but it is neither a maximum nor minimum. f″ changes sign, so it is an inflection point.",
+        "hint": "f′=3x². 3x² is positive on both sides of zero. f″=6x.",
+        "fieldHints": {
+          "slope": "f′=3x².",
+          "type": "3x² is positive on both sides of zero.",
+          "change": "f″=6x."
+        }
+      },
+      "endpoints": {
+        "keys": [
+          "minx",
+          "min",
+          "maxx",
+          "max"
+        ],
+        "answer": [
+          3,
+          2,
+          0,
+          17
+        ],
+        "feedback": "The function decreases on [0,3], so f(3)=2 is the minimum and f(0)=17 is the maximum.",
+        "hint": "The stationary input 4 is outside [0,3]. Evaluate at x=3. The derivative is negative throughout [0,3]. Evaluate at x=0.",
+        "fieldHints": {
+          "minx": "The stationary input 4 is outside [0,3].",
+          "min": "Evaluate at x=3.",
+          "maxx": "The derivative is negative throughout [0,3].",
+          "max": "Evaluate at x=0."
+        }
+      },
+      "read-derivative": {
+        "keys": [
+          "left",
+          "right",
+          "leftType",
+          "rightType",
+          "increase"
+        ],
+        "answer": [
+          -1,
+          2,
+          "minimum",
+          "maximum",
+          {
+            "type": "interval",
+            "value": "(-1,2)"
+          }
+        ],
+        "feedback": "f′ is negative outside the roots and positive between them. Minimum at −1, maximum at 2, increasing on (−1,2).",
+        "hint": "Read the first zero of the derivative.",
+        "fieldHints": {
+          "left": "Read the first zero of the derivative.",
+          "right": "Read the second zero of the derivative.",
+          "leftType": "The sign changes − to +.",
+          "rightType": "The sign changes + to −.",
+          "increase": "The derivative is positive between the zeros."
+        }
+      },
+      "inflection-analysis": {
+        "keys": [
+          "second",
+          "left",
+          "right",
+          "interval"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -12,
+              0,
+              12
+            ]
+          },
+          -1,
+          1,
+          {
+            "type": "interval",
+            "value": "(-1,1)"
+          }
+        ],
+        "feedback": "f″=12x²−12 changes sign at ±1 and is negative between them, so both are inflections.",
+        "hint": "Differentiate twice.",
+        "fieldHints": {
+          "second": "Differentiate twice.",
+          "left": "Solve 12x²−12=0.",
+          "right": "Include the positive solution.",
+          "interval": "Test the sign of f″ at zero."
+        }
+      },
+      "rectangle-optimum": {
+        "keys": [
+          "area",
+          "x",
+          "max"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              24,
+              -2
+            ]
+          },
+          6,
+          72
+        ],
+        "feedback": "A=x(24−2x), A′=24−4x. At x=6, the area is 72 m²; endpoint areas are zero.",
+        "hint": "The third side is 24−2x.",
+        "fieldHints": {
+          "area": "The third side is 24−2x.",
+          "x": "Solve 24−4x=0 within 0≤x≤12.",
+          "max": "Evaluate A(6) and compare the endpoints."
+        }
+      },
+      "mean-value": {
+        "keys": [
+          "average",
+          "c"
+        ],
+        "answer": [
+          9,
+          1.7320508075688772
+        ],
+        "feedback": "The average slope is 9. Solving 3c²=9 gives c=√3 in (0,3); polynomials satisfy both hypotheses.",
+        "hint": "(27−0)/3.",
+        "fieldHints": {
+          "average": "(27−0)/3.",
+          "c": "Solve 3c²=9 and choose the root in (0,3)."
+        }
+      },
+      "complete-curve": {
+        "keys": [
+          "derivative",
+          "left",
+          "right",
+          "max",
+          "min",
+          "inflection"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              -6,
+              3
+            ]
+          },
+          0,
+          2,
+          0,
+          -4,
+          1
+        ],
+        "feedback": "f′=3x(x−2), maximum (0,0), minimum (2,−4). f″=6x−6 changes sign at 1.",
+        "hint": "Differentiate both terms.",
+        "fieldHints": {
+          "derivative": "Differentiate both terms.",
+          "left": "Factor 3x(x−2).",
+          "right": "Factor 3x(x−2).",
+          "max": "The derivative changes + to − at zero; evaluate f(0).",
+          "min": "The derivative changes − to + at 2; evaluate f(2).",
+          "inflection": "f″=6x−6 changes sign at x=1."
+        }
+      }
+    },
+    "assessment": {
+      "classify": {
+        "keys": [
+          "x",
+          "y",
+          "type"
+        ],
+        "answer": [
+          2,
+          -32,
+          "minimum"
+        ],
+        "feedback": "f′=6x²−24, so x=2 is the positive root. f(2)=−32. The derivative changes from negative to positive: a local minimum.",
+        "hint": "Solve 6x²−24=0. Evaluate f(2). f′ changes − to +.",
+        "fieldHints": {
+          "x": "Solve 6x²−24=0.",
+          "y": "Evaluate f(2).",
+          "type": "f′ changes − to +."
+        }
+      },
+      "flat": {
+        "keys": [
+          "type"
+        ],
+        "answer": [
+          "minimum"
+        ],
+        "feedback": "It is a minimum despite f″(0)=0.",
+        "hint": "4x³ changes sign from negative to positive.",
+        "fieldHints": {
+          "type": "4x³ changes sign from negative to positive."
+        }
+      },
+      "closed": {
+        "keys": [
+          "x",
+          "value"
+        ],
+        "answer": [
+          2,
+          8
+        ],
+        "feedback": "f′>0 on [0,2], so the maximum is 8 at x=2.",
+        "hint": "The stationary point 3 is outside the interval. Evaluate f(2).",
+        "fieldHints": {
+          "x": "The stationary point 3 is outside the interval.",
+          "value": "Evaluate f(2)."
+        }
+      }
+    }
+  },
+  {
+    "id": "derivative-final",
+    "title": "Final assessment",
+    "practice": {},
+    "assessment": {
+      "rate": {
+        "keys": [
+          "average",
+          "instant"
+        ],
+        "answer": [
+          6,
+          8
+        ],
+        "feedback": "(15−3)/2=6; s′(3)=8.",
+        "hint": "Difference quotient. Differentiate before evaluating.",
+        "fieldHints": {
+          "average": "Difference quotient.",
+          "instant": "Differentiate before evaluating."
+        }
+      },
+      "rules": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -2,
+              8,
+              3
+            ]
+          }
+        ],
+        "feedback": "3x²+8x−2.",
+        "hint": "Use product rule or expand.",
+        "fieldHints": {
+          "expression": "Use product rule or expand."
+        }
+      },
+      "chain": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -12,
+              18
+            ]
+          }
+        ],
+        "feedback": "6(3x−2).",
+        "hint": "Multiply by 3.",
+        "fieldHints": {
+          "expression": "Multiply by 3."
+        }
+      },
+      "stationary": {
+        "keys": [
+          "x",
+          "y",
+          "type"
+        ],
+        "answer": [
+          -3,
+          54,
+          "maximum"
+        ],
+        "feedback": "(-3,54) is a local maximum.",
+        "hint": "Solve 3x²=27. Evaluate original function. Derivative changes + to −.",
+        "fieldHints": {
+          "x": "Solve 3x²=27.",
+          "y": "Evaluate original function.",
+          "type": "Derivative changes + to −."
+        }
+      },
+      "boundary": {
+        "keys": [
+          "x",
+          "cost"
+        ],
+        "answer": [
+          4,
+          16
+        ],
+        "feedback": "Minimum at x=4, cost=16.",
+        "hint": "Compare endpoints; stationary input 5 is infeasible. Evaluate f(4).",
+        "fieldHints": {
+          "x": "Compare endpoints; stationary input 5 is infeasible.",
+          "cost": "Evaluate f(4)."
+        }
+      },
+      "definition": {
+        "keys": [
+          "quotient",
+          "slope"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              10,
+              1
+            ]
+          },
+          10
+        ],
+        "feedback": "The quotient is h+10, giving derivative 10.",
+        "hint": "Expand f(3+h)−f(3) and divide by h.",
+        "fieldHints": {
+          "quotient": "Expand f(3+h)−f(3) and divide by h.",
+          "slope": "Take the limit as the increment approaches zero."
+        }
+      },
+      "rational": {
+        "keys": [
+          "derivative",
+          "slope"
+        ],
+        "answer": [
+          {
+            "type": "rational",
+            "expression": "-7/(x-2)^2"
+          },
+          -7
+        ],
+        "feedback": "The quotient rule yields −7/(x−2)²; f′(3)=−7.",
+        "hint": "Use the quotient rule.",
+        "fieldHints": {
+          "derivative": "Use the quotient rule.",
+          "slope": "Substitute 3 into the derivative."
+        }
+      },
+      "implicit": {
+        "keys": [
+          "slope",
+          "line"
+        ],
+        "answer": [
+          -0.25,
+          {
+            "type": "polynomial",
+            "coefficients": [
+              2.5,
+              -0.25
+            ]
+          }
+        ],
+        "feedback": "y′=−x/(4y), so the slope is −1/4 and y=5/2−x/4.",
+        "hint": "2x+8y·y′=0.",
+        "fieldHints": {
+          "slope": "2x+8y·y′=0.",
+          "line": "Use the point (2,2) with slope −1/4."
+        }
+      },
+      "graph-analysis": {
+        "keys": [
+          "left",
+          "right",
+          "type",
+          "decrease"
+        ],
+        "answer": [
+          -2,
+          1,
+          "minimum",
+          {
+            "type": "interval",
+            "value": "(-2,1)"
+          }
+        ],
+        "feedback": "Stationary inputs −2 and 1; f′ is negative between them and changes − to + at 1.",
+        "hint": "Read the left zero.",
+        "fieldHints": {
+          "left": "Read the left zero.",
+          "right": "Read the right zero.",
+          "type": "Derivative changes from negative to positive.",
+          "decrease": "Find where the derivative lies below the x-axis."
+        }
+      }
+    }
+  },
+  {
+    "id": "integral-1",
+    "title": "Antiderivatives and initial conditions",
+    "practice": {
+      "reverse": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        "feedback": "F=2x⁴; F′=8x³.",
+        "hint": "Increase the power to 4 and divide 8 by 4.",
+        "fieldHints": {
+          "expression": "Increase the power to 4 and divide 8 by 4."
+        }
+      },
+      "sum": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              -3,
+              4,
+              2
+            ]
+          }
+        ],
+        "feedback": "F=2x³+4x²−3x. Its derivative is the given rate.",
+        "hint": "Integrate 6x², 8x, and −3 separately.",
+        "fieldHints": {
+          "expression": "Integrate 6x², 8x, and −3 separately."
+        }
+      },
+      "initial": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              1,
+              -2,
+              3
+            ]
+          }
+        ],
+        "feedback": "s=3x²−2x+C; 12−4+C=9, so C=1.",
+        "hint": "First integrate, then use s(2)=9 to solve for C.",
+        "fieldHints": {
+          "expression": "First integrate, then use s(2)=9 to solve for C."
+        }
+      },
+      "family": {
+        "keys": [
+          "expression",
+          "height"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              10,
+              -5,
+              1
+            ]
+          },
+          10
+        ],
+        "feedback": "F=x²−5x+10, so F(0)=10.",
+        "hint": "Integrate each term, then use F(3)=4.",
+        "fieldHints": {
+          "expression": "Integrate each term, then use F(3)=4.",
+          "height": "Evaluate the function at zero."
+        }
+      },
+      "verify": {
+        "keys": [
+          "derivative",
+          "primitive"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              -4,
+              0,
+              12
+            ]
+          },
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              0,
+              -1,
+              0,
+              3
+            ]
+          }
+        ],
+        "feedback": "The incorrect term gives −4x instead of −2x. The corrected primitive is 3x⁴−x².",
+        "hint": "Differentiate the proposed result.",
+        "fieldHints": {
+          "derivative": "Differentiate the proposed result.",
+          "primitive": "Integrate −2x as −x²."
+        }
+      },
+      "negative-power": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "rational",
+            "expression": "3-3/x^2"
+          }
+        ],
+        "feedback": "F=3−3/x². Its derivative is 6/x³, and F(1)=0.",
+        "hint": "Rewrite as 6x⁻³. The power rule gives −3x⁻² plus a constant.",
+        "fieldHints": {
+          "expression": "Rewrite as 6x⁻³. The power rule gives −3x⁻² plus a constant."
+        }
+      },
+      "trig-value": {
+        "keys": [
+          "constant",
+          "value"
+        ],
+        "answer": [
+          1,
+          5
+        ],
+        "feedback": "F=4sin x+2cos x+1, so F(π/2)=5.",
+        "hint": "At zero, sin is zero and cos is one.",
+        "fieldHints": {
+          "constant": "At zero, sin is zero and cos is one.",
+          "value": "At π/2, sin is one and cos is zero."
+        }
+      },
+      "motion-two": {
+        "keys": [
+          "velocity",
+          "position",
+          "change"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -2,
+              0,
+              3
+            ]
+          },
+          {
+            "type": "polynomial",
+            "coefficients": [
+              5,
+              -2,
+              0,
+              1
+            ]
+          },
+          4
+        ],
+        "feedback": "v=3t²−2, s=t³−2t+5, s(2)−s(0)=4 m.",
+        "hint": "Integrate acceleration and use v(0)=−2.",
+        "fieldHints": {
+          "velocity": "Integrate acceleration and use v(0)=−2.",
+          "position": "Integrate velocity and use s(0)=5.",
+          "change": "Subtract the initial position from s(2)."
+        }
+      }
+    },
+    "assessment": {
+      "primitive": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              0,
+              -3,
+              0,
+              3
+            ]
+          }
+        ],
+        "feedback": "F=3x⁴−3x².",
+        "hint": "Increase each exponent and divide.",
+        "fieldHints": {
+          "expression": "Increase each exponent and divide."
+        }
+      },
+      "initial": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              4,
+              3,
+              1
+            ]
+          }
+        ],
+        "feedback": "F=x²+3x+4.",
+        "hint": "Use the known value after integrating.",
+        "fieldHints": {
+          "expression": "Use the known value after integrating."
+        }
+      },
+      "constant": {
+        "keys": [
+          "choice"
+        ],
+        "answer": [
+          "constant"
+        ],
+        "feedback": "They can differ by a constant.",
+        "hint": "A function with zero derivative on an interval is constant.",
+        "fieldHints": {
+          "choice": "A function with zero derivative on an interval is constant."
+        }
+      },
+      "reciprocal": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "rational",
+            "expression": "2-4/x"
+          }
+        ],
+        "feedback": "F=2−4/x.",
+        "hint": "Integrate 4x⁻² and use F(2)=0.",
+        "fieldHints": {
+          "expression": "Integrate 4x⁻² and use F(2)=0."
+        }
+      }
+    }
+  },
+  {
+    "id": "integral-2",
+    "title": "Riemann sums and definite integrals",
+    "practice": {
+      "contribution": {
+        "keys": [
+          "first",
+          "second",
+          "total"
+        ],
+        "answer": [
+          6,
+          15,
+          21
+        ],
+        "feedback": "3·2+5·3=21 L.",
+        "hint": "The first width is 2. The second width is 3. Sum the two contributions.",
+        "fieldHints": {
+          "first": "The first width is 2.",
+          "second": "The second width is 3.",
+          "total": "Sum the two contributions."
+        }
+      },
+      "rectangles": {
+        "keys": [
+          "left",
+          "right",
+          "n"
+        ],
+        "answer": [
+          1,
+          5,
+          8
+        ],
+        "feedback": "L₂=1, R₂=5. The gap is 8/n; n=8 gives 1. The exact integral lies between the sums.",
+        "hint": "Use sample points 0 and 1 and width 1. Use sample points 1 and 2 and width 1. The gap for this increasing curve is (f(2)−f(0))·2/n=8/n.",
+        "fieldHints": {
+          "left": "Use sample points 0 and 1 and width 1.",
+          "right": "Use sample points 1 and 2 and width 1.",
+          "n": "The gap for this increasing curve is (f(2)−f(0))·2/n=8/n."
+        }
+      },
+      "notation": {
+        "keys": [
+          "forward",
+          "reverse"
+        ],
+        "answer": [
+          20,
+          -20
+        ],
+        "feedback": "4(7−2)=20; the reverse is −20.",
+        "hint": "Height 4 times width 5. Reversing the bounds negates the signed integral.",
+        "fieldHints": {
+          "forward": "Height 4 times width 5.",
+          "reverse": "Reversing the bounds negates the signed integral."
+        }
+      },
+      "unequal": {
+        "keys": [
+          "left",
+          "right"
+        ],
+        "answer": [
+          20,
+          30
+        ],
+        "feedback": "Left = 2·1+4·2+5·2=20 L. Right = 4·1+5·2+8·2=30 L. Without a monotonicity assumption these are estimates, not guaranteed bounds.",
+        "hint": "Multiply 2 by 1, 4 by 2, and 5 by 2.",
+        "fieldHints": {
+          "left": "Multiply 2 by 1, 4 by 2, and 5 by 2.",
+          "right": "Multiply 4 by 1, 5 by 2, and 8 by 2."
+        }
+      },
+      "midpoint": {
+        "keys": [
+          "width",
+          "sum"
+        ],
+        "answer": [
+          1,
+          8.75
+        ],
+        "feedback": "Δx=1; M₃=1/4+9/4+25/4=35/4.",
+        "hint": "Divide the interval length by three.",
+        "fieldHints": {
+          "width": "Divide the interval length by three.",
+          "sum": "Use x=0.5, 1.5, 2.5."
+        }
+      },
+      "guarantee": {
+        "keys": [
+          "n"
+        ],
+        "answer": [
+          128
+        ],
+        "feedback": "32/n≤0.25, so n≥128. Both sums bound the integral; each error is at most their gap.",
+        "hint": "The gap is (5−1)(10−2)/n. Solve the resulting inequality.",
+        "fieldHints": {
+          "n": "The gap is (5−1)(10−2)/n. Solve the resulting inequality."
+        }
+      },
+      "geometric": {
+        "keys": [
+          "positive",
+          "negative",
+          "integral"
+        ],
+        "answer": [
+          8,
+          2,
+          6
+        ],
+        "feedback": "8−2=6.",
+        "hint": "The first triangle has base 4 and height 4.",
+        "fieldHints": {
+          "positive": "The first triangle has base 4 and height 4.",
+          "negative": "The last triangle has base 2 and height 2.",
+          "integral": "Subtract the magnitude below the axis."
+        }
+      },
+      "properties": {
+        "keys": [
+          "sum",
+          "reverse",
+          "scaled"
+        ],
+        "answer": [
+          5,
+          -5,
+          15
+        ],
+        "feedback": "7−2=5, reverse −5, scaled 15.",
+        "hint": "Add adjacent signed integrals.",
+        "fieldHints": {
+          "sum": "Add adjacent signed integrals.",
+          "reverse": "Reverse the sign.",
+          "scaled": "Use linearity."
+        }
+      }
+    },
+    "assessment": {
+      "sum": {
+        "keys": [
+          "answer"
+        ],
+        "answer": [
+          16
+        ],
+        "feedback": "2·1·2+2·3·2=16.",
+        "hint": "Midpoints 1 and 3; width 2.",
+        "fieldHints": {
+          "answer": "Midpoints 1 and 3; width 2."
+        }
+      },
+      "bound": {
+        "keys": [
+          "choice"
+        ],
+        "answer": [
+          "left"
+        ],
+        "feedback": "Left rectangles overestimate.",
+        "hint": "A left rectangle uses the largest value in each interval.",
+        "fieldHints": {
+          "choice": "A left rectangle uses the largest value in each interval."
+        }
+      },
+      "width": {
+        "keys": [
+          "width"
+        ],
+        "answer": [
+          0.5
+        ],
+        "feedback": "(7−1)/12=1/2.",
+        "hint": "Divide the total interval length by 12.",
+        "fieldHints": {
+          "width": "Divide the total interval length by 12."
+        }
+      },
+      "nonuniform": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          31
+        ],
+        "feedback": "2·3+1·4+3·7=31.",
+        "hint": "Widths 2, 1, 3; heights 3, 4, 7.",
+        "fieldHints": {
+          "value": "Widths 2, 1, 3; heights 3, 4, 7."
+        }
+      }
+    }
+  },
+  {
+    "id": "integral-3",
+    "title": "The fundamental theorem and signed area",
+    "practice": {
+      "theorem": {
+        "keys": [
+          "primitive",
+          "value"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              2,
+              0,
+              1
+            ]
+          },
+          9
+        ],
+        "feedback": "F=x³+2x. F(2)=12, F(1)=3, difference=9.",
+        "hint": "Integrate each term. Evaluate F(2) − F(1).",
+        "fieldHints": {
+          "primitive": "Integrate each term.",
+          "value": "Evaluate F(2) − F(1)."
+        }
+      },
+      "signed": {
+        "keys": [
+          "turn",
+          "net",
+          "distance"
+        ],
+        "answer": [
+          2,
+          0,
+          4
+        ],
+        "feedback": "The object travels 2 units backwards and 2 forwards. Displacement=0, distance=4.",
+        "hint": "Solve t−2=0. The signed triangles cancel. Each triangle has base 2 and height 2.",
+        "fieldHints": {
+          "turn": "Solve t−2=0.",
+          "net": "The signed triangles cancel.",
+          "distance": "Each triangle has base 2 and height 2."
+        }
+      },
+      "accumulation": {
+        "keys": [
+          "expression",
+          "value"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              10,
+              1,
+              1
+            ]
+          },
+          22
+        ],
+        "feedback": "V=10+x²+x, V(3)=22.",
+        "hint": "Integrate 2x+1 and use the starting volume. Evaluate the volume function at 3.",
+        "fieldHints": {
+          "expression": "Integrate 2x+1 and use the starting volume.",
+          "value": "Evaluate the volume function at 3."
+        }
+      },
+      "bounds": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          -3
+        ],
+        "feedback": "F(2)=−4/3; F(−1)=5/3; difference −3.",
+        "hint": "Use x³/3−2x at both endpoints, including the negative lower bound.",
+        "fieldHints": {
+          "value": "Use x³/3−2x at both endpoints, including the negative lower bound."
+        }
+      },
+      "average-value": {
+        "keys": [
+          "average",
+          "time"
+        ],
+        "answer": [
+          13,
+          1.7320508075688772
+        ],
+        "feedback": "The integral is 39, the average is 13, and t=√3.",
+        "hint": "Integrate then divide by 3.",
+        "fieldHints": {
+          "average": "Integrate then divide by 3.",
+          "time": "Solve t²+10=13 in [0,3]."
+        }
+      },
+      "net-graph": {
+        "keys": [
+          "net",
+          "distance",
+          "time"
+        ],
+        "answer": [
+          0,
+          10,
+          3
+        ],
+        "feedback": "Positive area 5, negative signed area −5; displacement 0, distance 10. The maximum occurs at t=3.",
+        "hint": "The positive and negative contributions cancel.",
+        "fieldHints": {
+          "net": "The positive and negative contributions cancel.",
+          "distance": "Sum the magnitudes of two rectangles and two triangles.",
+          "time": "The position increases while v>0 and decreases while v<0."
+        }
+      },
+      "variable-upper": {
+        "keys": [
+          "derivative",
+          "value"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              2,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          68
+        ],
+        "feedback": "H′=2x(x⁴+1); H′(2)=68.",
+        "hint": "Evaluate the integrand at x², then multiply by 2x.",
+        "fieldHints": {
+          "derivative": "Evaluate the integrand at x², then multiply by 2x.",
+          "value": "Substitute x=2 into the derivative."
+        }
+      },
+      "accumulated-extrema": {
+        "keys": [
+          "volume",
+          "time",
+          "maximum"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              12,
+              6,
+              -1
+            ]
+          },
+          3,
+          21
+        ],
+        "feedback": "V=12+6t−t². The flow changes from positive to negative at t=3, where V=21.",
+        "hint": "Integrate q, then use V(0)=12.",
+        "fieldHints": {
+          "volume": "Integrate q, then use V(0)=12.",
+          "time": "Set the net flow to zero and compare signs.",
+          "maximum": "Evaluate V at the turning time."
+        }
+      }
+    },
+    "assessment": {
+      "evaluate": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          3
+        ],
+        "feedback": "4−1=3.",
+        "hint": "Use x² and subtract its value at −1.",
+        "fieldHints": {
+          "value": "Use x² and subtract its value at −1."
+        }
+      },
+      "distance": {
+        "keys": [
+          "net",
+          "distance"
+        ],
+        "answer": [
+          3,
+          5
+        ],
+        "feedback": "Displacement=3; distance=1+4=5.",
+        "hint": "Use t²−2t at both bounds. Split at t=1. Signed contributions are −1 and +4.",
+        "fieldHints": {
+          "net": "Use t²−2t at both bounds.",
+          "distance": "Split at t=1. Signed contributions are −1 and +4."
+        }
+      },
+      "rate": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              3,
+              0,
+              1
+            ]
+          }
+        ],
+        "feedback": "A′(x)=x²+3.",
+        "hint": "Apply the fundamental theorem.",
+        "fieldHints": {
+          "expression": "Apply the fundamental theorem."
+        }
+      },
+      "average": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          4
+        ],
+        "feedback": "8/2=4.",
+        "hint": "The integral is 8; divide by 2.",
+        "fieldHints": {
+          "value": "The integral is 8; divide by 2."
+        }
+      }
+    }
+  },
+  {
+    "id": "integral-4",
+    "title": "Substitution and geometric applications",
+    "practice": {
+      "substitution": {
+        "keys": [
+          "inner",
+          "primitive"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0.3333333333333333,
+              3,
+              9,
+              9
+            ]
+          }
+        ],
+        "feedback": "F=(3x+1)³/3. Its value at 0 is 1/3.",
+        "hint": "The expression inside the square is 3x+1. Integrate u² then substitute u=3x+1.",
+        "fieldHints": {
+          "inner": "The expression inside the square is 3x+1.",
+          "primitive": "Integrate u² then substitute u=3x+1."
+        }
+      },
+      "area": {
+        "keys": [
+          "height",
+          "area"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              4,
+              0,
+              -1
+            ]
+          },
+          10.666666666666666
+        ],
+        "feedback": "Height=4−x²; the area is 32/3.",
+        "hint": "Top minus bottom: 4−x². Use 4x−x³/3 at both bounds.",
+        "fieldHints": {
+          "height": "Top minus bottom: 4−x².",
+          "area": "Use 4x−x³/3 at both bounds."
+        }
+      },
+      "volume": {
+        "keys": [
+          "integrand",
+          "volume"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              0,
+              4
+            ]
+          },
+          10.666666666666666
+        ],
+        "feedback": "A=4πx² and V=32π/3.",
+        "hint": "Square the radius 2x. Integrate 4x² from 0 to 2.",
+        "fieldHints": {
+          "integrand": "Square the radius 2x.",
+          "volume": "Integrate 4x² from 0 to 2."
+        }
+      },
+      "inner-quadratic": {
+        "keys": [
+          "primitive"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0.3333333333333333
+            ]
+          }
+        ],
+        "feedback": "F=((x²+1)³−1)/3. Differentiating gives 2x(x²+1)².",
+        "hint": "du=2x dx. Integrate u² and choose the constant.",
+        "fieldHints": {
+          "primitive": "du=2x dx. Integrate u² and choose the constant."
+        }
+      },
+      "changed-bounds": {
+        "keys": [
+          "lower",
+          "upper",
+          "value"
+        ],
+        "answer": [
+          1,
+          2,
+          0.5
+        ],
+        "feedback": "The new integral is ∫₁²u⁻² du = −1/2+1=1/2.",
+        "hint": "Substitute x=0 into u.",
+        "fieldHints": {
+          "lower": "Substitute x=0 into u.",
+          "upper": "Substitute x=1 into u.",
+          "value": "Integrate u⁻² as −1/u and evaluate from 1 to 2."
+        }
+      },
+      "trig-substitution": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          1
+        ],
+        "feedback": "The transformed integral is ∫₀^{π/2} cos u du = 1.",
+        "hint": "du=3 dx; the new bounds are 0 and π/2.",
+        "fieldHints": {
+          "value": "du=3 dx; the new bounds are 0 and π/2."
+        }
+      },
+      "crossing": {
+        "keys": [
+          "intersection",
+          "first",
+          "second",
+          "total"
+        ],
+        "answer": [
+          1,
+          0.16666666666666666,
+          0.8333333333333334,
+          1
+        ],
+        "feedback": "The upper curve switches at x=1. Areas 1/6 and 5/6 sum to 1.",
+        "hint": "Solve x²=x; the other intersection is at the left endpoint.",
+        "fieldHints": {
+          "intersection": "Solve x²=x; the other intersection is at the left endpoint.",
+          "first": "Integrate x−x² from 0 to 1.",
+          "second": "Integrate x²−x from 1 to 2.",
+          "total": "Add the two positive areas."
+        }
+      },
+      "cross-sections": {
+        "keys": [
+          "area",
+          "volume"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              16,
+              0,
+              -8,
+              0,
+              1
+            ]
+          },
+          34.13333333333333
+        ],
+        "feedback": "A=(4−x²)² and V=512/15 cubic units.",
+        "hint": "A square of side 4−x² has area (4−x²)².",
+        "fieldHints": {
+          "area": "A square of side 4−x² has area (4−x²)².",
+          "volume": "Integrate 16−8x²+x⁴ from −2 to 2."
+        }
+      }
+    },
+    "assessment": {
+      "substitution": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              4.5,
+              6,
+              2
+            ]
+          }
+        ],
+        "feedback": "F=(2x+3)²/2.",
+        "hint": "The derivative of (2x+3)²/2 is 2(2x+3).",
+        "fieldHints": {
+          "expression": "The derivative of (2x+3)²/2 is 2(2x+3)."
+        }
+      },
+      "area": {
+        "keys": [
+          "area"
+        ],
+        "answer": [
+          4.5
+        ],
+        "feedback": "[3x²/2−x³/3]₀³=9/2.",
+        "hint": "Integrate 3x−x².",
+        "fieldHints": {
+          "area": "Integrate 3x−x²."
+        }
+      },
+      "washer": {
+        "keys": [
+          "volume"
+        ],
+        "answer": [
+          40
+        ],
+        "feedback": "(9−1)·5=40.",
+        "hint": "Use outer area minus inner area, times length.",
+        "fieldHints": {
+          "volume": "Use outer area minus inner area, times length."
+        }
+      },
+      "definite-sub": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          7
+        ],
+        "feedback": "[u³]₁²=7.",
+        "hint": "Use u=1+x² and integrate 3u² from 1 to 2.",
+        "fieldHints": {
+          "value": "Use u=1+x² and integrate 3u² from 1 to 2."
+        }
+      }
+    }
+  },
+  {
+    "id": "integral-final",
+    "title": "Final assessment",
+    "practice": {},
+    "assessment": {
+      "primitive": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              6,
+              -2,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "feedback": "F=x⁴−2x+6.",
+        "hint": "Use F(1)=5.",
+        "fieldHints": {
+          "expression": "Use F(1)=5."
+        }
+      },
+      "sum": {
+        "keys": [
+          "value"
+        ],
+        "answer": [
+          14
+        ],
+        "feedback": "1+4+9=14.",
+        "hint": "Use 1,2,3 as right endpoints.",
+        "fieldHints": {
+          "value": "Use 1,2,3 as right endpoints."
+        }
+      },
+      "signed": {
+        "keys": [
+          "net",
+          "distance"
+        ],
+        "answer": [
+          -4,
+          5
+        ],
+        "feedback": "Displacement=−4; distance=5.",
+        "hint": "Evaluate t²/2−3t. Split at 3: −4.5 and +0.5.",
+        "fieldHints": {
+          "net": "Evaluate t²/2−3t.",
+          "distance": "Split at 3: −4.5 and +0.5."
+        }
+      },
+      "substitute": {
+        "keys": [
+          "expression"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              0.3333333333333333,
+              4,
+              16,
+              21.333333333333332
+            ]
+          }
+        ],
+        "feedback": "F=(4x+1)³/3.",
+        "hint": "Use u=4x+1.",
+        "fieldHints": {
+          "expression": "Use u=4x+1."
+        }
+      },
+      "volume": {
+        "keys": [
+          "volume"
+        ],
+        "answer": [
+          8.666666666666666
+        ],
+        "feedback": "[(x+1)³/3]₀²=26/3.",
+        "hint": "Integrate (x+1)², not x+1.",
+        "fieldHints": {
+          "volume": "Integrate (x+1)², not x+1."
+        }
+      },
+      "acceleration": {
+        "keys": [
+          "position"
+        ],
+        "answer": [
+          {
+            "type": "polynomial",
+            "coefficients": [
+              -2,
+              1,
+              0,
+              0.6666666666666666
+            ]
+          }
+        ],
+        "feedback": "s=2t³/3+t−2.",
+        "hint": "Integrate twice and use both initial conditions.",
+        "fieldHints": {
+          "position": "Integrate twice and use both initial conditions."
+        }
+      },
+      "accuracy": {
+        "keys": [
+          "n"
+        ],
+        "answer": [
+          80
+        ],
+        "feedback": "24/n≤0.3, so n≥80.",
+        "hint": "The gap is 4(7−1)/n.",
+        "fieldHints": {
+          "n": "The gap is 4(7−1)/n."
+        }
+      },
+      "signed-graph": {
+        "keys": [
+          "net",
+          "area"
+        ],
+        "answer": [
+          3,
+          5
+        ],
+        "feedback": "Net=4−1=3; total=5.",
+        "hint": "Positive triangle area 4; negative triangle magnitude 1.",
+        "fieldHints": {
+          "net": "Positive triangle area 4; negative triangle magnitude 1.",
+          "area": "Add magnitudes."
+        }
+      },
+      "area-switch": {
+        "keys": [
+          "area"
+        ],
+        "answer": [
+          2
+        ],
+        "feedback": "2/3+4/3=2.",
+        "hint": "Integrate 1−x² on [0,1] and x²−1 on [1,2].",
+        "fieldHints": {
+          "area": "Integrate 1−x² on [0,1] and x²−1 on [1,2]."
+        }
+      }
+    }
+  }
+]

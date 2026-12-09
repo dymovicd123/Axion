@@ -2,6 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Final assessment | Axion</title>
     <link rel="stylesheet" href="assets/course.css">
@@ -13,10 +31,13 @@
     <script defer src="assets/math-field.js"></script>
     <script defer src="assets/course-applied-ui.js"></script>
     <script defer src="assets/course.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
 </head>
-<body data-page="lesson" data-lesson="applied-final">
+<body data-page="lesson" data-lesson="applied-final" class="axion-interface">
     <header id="course-header"></header>
-    <div class="lesson-shell">
+    <div class="lesson-shell ax-learning-shell">
         <aside class="course-sidebar">
             <a class="back-link" href="index.html">← All courses</a>
             <details class="course-outline" open>

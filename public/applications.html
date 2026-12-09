@@ -3,6 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Applications | Axion</title>
 <link href="assets/course.css" rel="stylesheet"/>
@@ -14,11 +32,14 @@
 <script defer="" src="assets/expression.js"></script>
 <script defer="" src="assets/math-field.js"></script>
 <script defer="" src="assets/course-notebook-ui.js"></script>
-<script defer="" src="assets/course.js"></script>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/><script defer="" src="assets/workshop-math.js"></script><script defer="" src="assets/notebook-notation.js"></script><script defer="" src="assets/quadratic-foundations.js"></script><script defer="" src="assets/quadratic-course-tools.js"></script><script defer="" src="assets/course.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
 </head>
-<body data-lesson="quadratic-5" data-page="lesson">
+<body data-lesson="quadratic-5" data-page="lesson" class="axion-interface">
 <header id="course-header"></header>
-<div class="lesson-shell">
+<div class="lesson-shell ax-learning-shell">
 <aside class="course-sidebar">
 <a class="back-link" href="index.html">← All courses</a>
 <details class="course-outline" open="">
@@ -52,23 +73,14 @@
 <div class="breadcrumb"><a href="index.html">Algebra</a> / Quadratic functions and equations</div>
 <p class="eyebrow">Lesson 5</p>
 <h1>Applications</h1>
-<p class="lead">Build quadratic models, interpret their domains, solve optimisation problems and design your own trajectory.</p>
-<div class="prerequisites"><strong>Before starting:</strong> You should know how to find vertices and solve quadratic inequalities. <a href="quadratic-inequalities.html">Previous lesson</a>.</div>
+<p class="lead">Use quadratic functions to turn measurements and restrictions into a mathematical model, solve it, and interpret the result.</p>
+<div class="quad-intro"><strong>From algebra to decisions</strong><p>The previous lessons gave you three tools: vertex form for a maximum or minimum, equations for boundary points, and inequalities for allowed ranges. Here the formula is not always given: first determine what quantities vary, then express one in terms of another.</p><p><strong>Before starting:</strong> review <a href="completing-square.html">vertex form</a>, <a href="quadratic-equations.html">roots</a> and <a href="quadratic-inequalities.html">inequalities</a>. We use idealised models, with units and valid domains stated explicitly.</p></div><div class="quad-route"><a href="#model"><strong>01</strong> Build a model</a><a href="#maximum"><strong>02</strong> Optimise</a><a href="#height"><strong>03</strong> Interpret height</a><a href="#threshold"><strong>04</strong> Find allowed inputs</a><a href="#trajectory"><strong>05</strong> Design a trajectory</a><a href="#assessment"><strong>06</strong> Independent check</a></div>
 <p class="connection-status" id="connection-status" role="status">
 </p>
 </div>
 <section class="lesson-section" id="model">
 <h2>1. Translate a situation into a function</h2>
-<p>We have used quadratic functions to describe a shape, find roots and compare values. In applications, the hard part is often choosing the variable and building the function before doing any algebra.</p>
-<p>Suppose we have 40 m of fencing and want to enclose a rectangle. Let x be its width. Because the perimeter is twice the sum of the sides, the length must be 20 − x. The area is the product of the two lengths.</p>
-<div class="equation">2x + 2l = 40<br/>l = 20 − x<br/>A(x) = x(20 − x)</div>
-<figure class="graph-figure">
-<svg aria-label="Rectangle with sides x and twenty minus x" class="area-model" role="img" viewbox="0 0 420 180"><rect fill="var(--accent-soft)" height="120" stroke="var(--accent)" stroke-width="2" width="270" x="75" y="25"></rect><g fill="var(--ink)" font-size="15" text-anchor="middle"><text x="210" y="91">Area = x(20 − x)</text><text x="210" y="166">20 − x</text><text x="53" y="90">x</text></g>
-</svg>
-<figcaption>Only one variable is independent because the perimeter is fixed.</figcaption>
-</figure>
-<p>The physical domain is 0 &lt; x &lt; 20. The formula is defined for all real x, but a negative width or length is not a physical rectangle. Always distinguish a mathematical domain from the domain of a model.</p>
-<form class="exercise" data-exercise="model">
+<p>A mathematical model connects measurable quantities through a formula. Identify the input, output, fixed data and units before doing algebra. Do not treat every unknown as independent when a condition relates them.</p><div class="worked"><h3>A rectangle with fixed perimeter 40 m</h3><p>Let x be width and l be length, both in metres. A rectangle has two widths and two lengths. The perimeter condition determines the length.</p><div class="square-steps"><div><span>Perimeter</span><span data-notation="2x+2l=40"></span></div><div><span>Solve for the length</span><span data-notation="l=20-x"></span></div><div><span>Area</span><span data-notation="A(x)=x(20-x)"></span></div><div><span>Expand</span><span data-notation="A(x)=-x^2+20x"></span></div></div><p>The domain is 0 &lt; x &lt; 20. Negative side lengths have no physical meaning. At x = 0 and x = 20 the model has zero area: these are degenerate rectangles, not enclosed plots.</p></div><div class="quad-lab" id="rectangle-lab"><h4>Compare rectangles with the same perimeter</h4><p>Use width as the independent variable. The other side is determined by the perimeter. Try widths 4 and 16, then compare with 10. Why are the first two areas equal?</p><div class="quad-controls"><label>Width (m)<input id="rect-width" max="20" min="0" step="0.5" type="number" value="4"/></label><button class="secondary" id="rect-record" type="button">Record dimensions</button></div><div id="rect-drawing"></div><div aria-live="polite" class="quad-summary" id="rect-measure"></div><div id="rect-records"></div><button class="secondary" id="rect-clear" type="button">Clear records</button><div class="graph" id="rect-graph"></div></div><form class="exercise" data-exercise="model">
 <div class="exercise-head">
 <h3>1. Write an area model</h3><span class="exercise-state"></span>
 </div>
@@ -84,19 +96,7 @@
 </section>
 <section class="lesson-section" id="maximum">
 <h2>2. Find a maximum or minimum</h2>
-<p>For a quadratic function with a negative leading coefficient, its vertex is the highest point. If the vertex lies inside the physical domain, it gives the maximum. This can be found without calculus.</p>
-<div class="worked">
-<h3>Example: fixed perimeter of 32 m</h3>
-<div class="equation">A(x) = x(16 − x)<br/>= −x² + 16x<br/>= −(x − 8)² + 64</div>
-<p>Since (x − 8)² ≥ 0, subtracting it cannot increase 64. Therefore A(x) ≤ 64, with equality only when x = 8. The optimal rectangle is a square with area 64 m².</p>
-<figure class="graph-figure">
-<div aria-label="Area as a function of width, with maximum at eight" class="graph" id="area-optimum">
-</div>
-<figcaption>The graph is shown for the physically meaningful widths from 0 to 16 m.</figcaption>
-</figure>
-</div>
-<p>For a restricted interval, check whether the vertex is allowed. If it is not, compare the values at the permitted endpoints. An open endpoint may prevent the maximum from being attained.</p>
-<form class="exercise" data-exercise="maximum">
+<p>A maximum is the largest output over the allowed domain, not necessarily over the whole real line. A quadratic with a &lt; 0 has its global maximum at the vertex. Completing the square explains why: a nonnegative squared quantity multiplied by a negative coefficient can only reduce the vertex height.</p><div class="worked"><h3>Example: 32 m of fencing</h3><div class="square-steps"><div><span>Area model</span><span data-notation="A(x)=x(16-x)"></span></div><div><span>Expand</span><span data-notation="A(x)=-x^2+16x"></span></div><div><span>Complete the square</span><span data-notation="A(x)=-(x-8)^2+64"></span></div></div><p>Since (x − 8)² ≥ 0, the area is at most 64 m². Equality occurs at width 8 m and length 8 m, which lies in the physical domain. The best rectangle is a square.</p><div aria-label="Area of a rectangle with perimeter 32 m" class="graph" id="area-optimum"></div></div><div class="worked"><h3>A restriction can change the answer</h3><p>If a gate requires the width to be between 2 m and 5 m, the ideal width 8 m is forbidden. On [2,5] the parabola increases, so the largest permitted area occurs at 5 m: 5 × 11 = 55 m². For a closed interval compare the vertex, if allowed, and both endpoints. An open endpoint may give only a bound, not an attained maximum.</p></div><form class="exercise" data-exercise="maximum">
 <div class="exercise-head">
 <h3>2. Maximise the area</h3><span class="exercise-state"></span>
 </div>
@@ -114,13 +114,7 @@
 </section>
 <section class="lesson-section" id="height">
 <h2>3. Height as a function of time</h2>
-<p>Near Earth, under constant downward acceleration and ignoring air resistance, the height of a thrown object is h(t) = h₀ + v₀t − ½gt². Here t is time, h₀ the starting height and v₀ the initial vertical speed. The negative quadratic term describes gravity. For simple exercises we use g = 10 m/s².</p>
-<div class="worked">
-<h3>Example: h(t) = −5t² + 10t + 15</h3>
-<div class="equation">h(t) = −5(t − 1)² + 20</div>
-<p>The highest point is 20 m at t = 1 s. To find when it lands, solve h(t) = 0: −5(t − 3)(t + 1) = 0. The roots are 3 and −1. Time begins at zero, so the landing time is 3 s. The negative root is a mathematical solution, not an event during this flight.</p>
-</div>
-<form class="exercise" data-exercise="height">
+<p>Ignoring air resistance and using constant gravitational acceleration g, the vertical position after t seconds is described by</p><div class="equation"><math class="notebook-math" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>h</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>−</mo><mfrac><mi>g</mi><mn>2</mn></mfrac><msup><mi>t</mi><mn>2</mn></msup></mrow></math></div><p>Here h₀ is starting height (m), v₀ is initial vertical velocity (m/s) and g is acceleration (m/s²). The units of each term are metres. For these exercises use g = 10 m/s². The graph opens down because gravity reduces the vertical velocity. Its vertex gives the highest point.</p><div class="worked"><h3>Example: h(t) = −5t² + 10t + 15</h3><div class="square-steps"><div><span>Complete the square</span><span data-notation="h(t)=-5(t-1)^2+20"></span></div><div><span>Maximum time</span><span data-notation="t=1"></span></div><div><span>Maximum height</span><span data-notation="h(1)=20"></span></div><div><span>Find when it reaches ground</span><span data-notation="-5(t-3)(t+1)=0"></span></div></div><p>The roots are −1 and 3. Only t = 3 is a future event from the starting time. Hence the physical flight domain is [0,3]. A graph may extend outside this domain, but those points do not describe the flight.</p><div class="graph" id="flight-example"></div></div><p>Do not confuse horizontal distance with time. A trajectory y(x) describes height against horizontal position; h(t) describes height against time. They have different coefficients and units.</p><form class="exercise" data-exercise="height">
 <div class="exercise-head">
 <h3>3. Find the highest point</h3><span class="exercise-state"></span>
 </div>
@@ -138,14 +132,7 @@
 </section>
 <section class="lesson-section" id="threshold">
 <h2>4. Find when a condition is satisfied</h2>
-<p>Not every application asks for the maximum. We may need to know how long a quantity remains above a minimum value, or which inputs stay below a safety limit. This leads to a quadratic inequality rather than an equation.</p>
-<div class="worked">
-<h3>Example: at least 15 m above the ground</h3>
-<p>For h(t) = −5t² + 10t + 15, solve h(t) ≥ 15.</p>
-<div class="equation">−5t² + 10t ≥ 0<br/>−5t(t − 2) ≥ 0</div>
-<p>The downward parabola is non-negative on [0, 2]. Both endpoints are included because “at least” means greater than or equal to. Intersect with the flight domain [0, 3]; the result is still [0, 2].</p>
-</div>
-<form class="exercise" data-exercise="threshold">
+<p>A constraint asks for a set of allowed inputs. Translate verbal comparisons into symbols: “at least” means ≥, “at most” means ≤, and “strictly above” means &gt;. Solve the inequality, then intersect with the physical domain.</p><div class="worked"><h3>Example: when is the object at least 15 m high?</h3><div class="square-steps"><div><span>Compare with the threshold</span><span data-notation="-5t^2+10t+15&gt;=15"></span></div><div><span>Move 15 to the left</span><span data-notation="-5t^2+10t&gt;=0"></span></div><div><span>Factor</span><span data-notation="-5t(t-2)&gt;=0"></span></div></div><p>The roots are 0 and 2; the downward parabola is nonnegative between them. Equality is allowed, so [0,2]. Intersect this with the flight domain [0,3] to obtain [0,2] seconds. The duration above the threshold is 2 − 0 = 2 seconds, not an interval of heights.</p><div class="graph" id="threshold-example"></div></div><form class="exercise" data-exercise="threshold">
 <div class="exercise-head">
 <h3>4. Find the time interval</h3><span class="exercise-state"></span>
 </div>
@@ -177,8 +164,8 @@
 <div class="exercise-head">
 <h3>5. Design a successful throw</h3><span class="exercise-state"></span>
 </div>
-<p>Create one quadratic trajectory that satisfies all five design requirements above.</p><div class="task-instructions"><strong>How to answer: </strong>Enter a, b and c for y = ax² + bx + c. The preview updates as you type. Run simulation to watch the flight; compare the measurements with the five requirements. Edit your coefficients and check the final model.</div>
-<div class="fields">
+<p>Create one quadratic trajectory that satisfies all five design requirements above.</p><div class="task-instructions"><strong>Design brief:</strong> Find one curve y = ax² + bx + c that starts at (0, 2), reaches (8, 3) while descending, clears the obstacle (height at x = 4 at least 4.5 m) and never exceeds 6 m over 0 ≤ x ≤ 8. Use the mathematical model to reduce the three coefficients to one free parameter. Record your calculation in the notebook, then test your candidate with the preview.</div>
+<div class="quad-lab" id="trajectory-helper"><h4>Start with the fixed points</h4><p>At x = 0 the model gives c = 2. The hoop gives 64a + 8b + 2 = 3. Rearranging yields b = 1/8 − 8a. Once a is chosen, b and c are no longer independent.</p><p>For a downward curve, check the vertex h = −b/(2a), the value at x = 4, and the vertex height. To descend at the hoop the vertex must lie to its left.</p><div class="quad-controls"><label>Choose your coefficient a (negative)<input id="design-a" placeholder="e.g. a negative fraction"/></label><button class="secondary" id="design-derive" type="button">Calculate fixed-point coefficients</button></div><p class="small" id="design-equation" role="status"></p><button class="secondary" disabled="" id="design-use" type="button">Use this model in the preview</button></div><div class="fields">
 <label>Coefficient a<input autocomplete="off" maxlength="60" name="a" required="" spellcheck="false"/>
 </label>
 <label>Coefficient b<input autocomplete="off" maxlength="60" name="b" required="" spellcheck="false"/>
@@ -287,4 +274,3 @@
 </div>
 </body>
 </html>
-

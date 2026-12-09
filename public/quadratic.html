@@ -3,6 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Quadratic functions | Axion</title>
 <link href="assets/course.css" rel="stylesheet"/>
@@ -11,11 +29,18 @@
 <script defer="" src="assets/expression.js"></script>
 <script defer="" src="assets/math-field.js"></script>
 <script defer="" src="assets/course-notebook-ui.js"></script>
+<link rel="stylesheet" href="assets/quadratic-foundations.css?v=20261209-fix1"/>
+<script defer="" src="assets/workshop-math.js"></script>
+<script defer="" src="assets/notebook-notation.js"></script>
+<script defer="" src="assets/quadratic-foundations.js"></script>
 <script defer="" src="assets/course.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
 </head>
-<body data-lesson="quadratic-1" data-page="lesson">
+<body data-lesson="quadratic-1" data-page="lesson" class="axion-interface">
 <header id="course-header"></header>
-<div class="lesson-shell">
+<div class="lesson-shell ax-learning-shell">
 <aside class="course-sidebar">
 <a class="back-link" href="index.html">← All courses</a>
 <details class="course-outline" open="">
@@ -23,7 +48,8 @@
 <ol class="outline-lessons">
 <li class="current"><a href="#top">1. Quadratic functions</a>
 <nav aria-label="Lesson sections" class="lesson-outline">
-<a href="#definition">What makes a function quadratic?</a>
+<a href="#functions">Functions and coordinates</a>
+<a href="#definition">Linear and quadratic change</a>
 <a href="#parabola">Reading a parabola</a>
 <a href="#vertex-form">Vertex form</a>
 <a href="#standard-form">Finding the vertex</a>
@@ -39,8 +65,8 @@
 </ol>
 </details>
 <div class="sidebar-progress">
-<span id="sidebar-status">0 of 5 exercises solved</span>
-<progress id="lesson-progress" max="6" value="0"></progress>
+<span id="sidebar-status">0 of 7 exercises solved</span>
+<progress id="lesson-progress" max="8" value="0"></progress>
 <small id="sidebar-assessment">Assessment not completed</small>
 </div>
 </aside>
@@ -49,88 +75,206 @@
 <div class="breadcrumb"><a href="index.html">Algebra</a> / Quadratic functions and equations</div>
 <p class="eyebrow">Lesson 1</p>
 <h1>Quadratic functions</h1>
-<p class="lead">Learn to recognise a quadratic function, understand the shape of its graph, and find or construct a parabola from its defining properties.</p>
-<div class="prerequisites"><strong>Before starting:</strong> You should know how to substitute numbers into expressions, expand brackets and plot points on a coordinate plane.</div>
+<p class="lead">Start with a rule that connects two quantities. Learn to turn it into a graph, read the shape of a parabola and finally reconstruct a quadratic from geometric information.</p>
+<div class="quad-intro"><strong>What you will be able to do</strong><p>Read the graph of a quadratic, find its turning point, and recover its formula from two suitable points.</p>
+<p><strong>Start here even if graphs are unfamiliar.</strong> Basic arithmetic and squares (3² = 3 × 3) are enough to begin. We will review notation, coordinates and expanding brackets.</p></div>
+<div class="quad-route"><a href="#functions"><strong>01</strong> Rule → graph</a><a href="#definition"><strong>02</strong> Recognise a quadratic</a><a href="#parabola"><strong>03</strong> Read its shape</a><a href="#vertex-form"><strong>04</strong> Move the parabola</a><a href="#standard-form"><strong>05</strong> Find the vertex</a><a href="#construction"><strong>06</strong> Reconstruct it</a></div>
 <p class="connection-status" id="connection-status" role="status"></p>
 </div>
-<section class="lesson-section" id="definition">
-<h2>1. What makes a function quadratic?</h2>
-<p>Imagine a square garden with side length <i>x</i> metres. Its area is <i>x</i>² square metres. If you double the side length, the area does not merely double: it becomes four times as large. This is a simple example of a quadratic relationship.</p>
-<p>A linear function changes by the same amount whenever <i>x</i> increases by 1. A quadratic function generally does not. The rate at which the output changes itself changes.</p>
-<div class="math-table-scroll"><table class="math-table"><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><th>Linear: 2x</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>Change</th><td>—</td><td>+2</td><td>+2</td><td>+2</td><td>+2</td></tr><tr><th>Quadratic: x²</th><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td></tr><tr><th>Change</th><td>—</td><td>+1</td><td>+3</td><td>+5</td><td>+7</td></tr></tbody></table></div>
-<p>Notice that the second row of changes for <i>x</i>² increases by 2 each time. For equally spaced inputs, a quadratic has constant second differences. This is another way to recognise a quadratic pattern.</p>
-<div class="definition"><strong>Definition</strong><div class="equation">f(x) = ax² + bx + c,   a ≠ 0</div><p>The numbers <i>a</i>, <i>b</i> and <i>c</i> are constants. The condition <i>a</i> ≠ 0 matters: if <i>a</i> is zero, the squared term disappears and the function is no longer quadratic.</p></div>
-<p>For example, <i>f(x)</i> = −2x² + 3 is quadratic, even though the <i>x</i> term is missing. Here <i>a</i> = −2, <i>b</i> = 0 and <i>c</i> = 3. An expression does not have to be written in standard form to be quadratic: expand and simplify it first.</p>
-<div class="worked"><h3>Example</h3><p>Is (x + 1)² + 2x quadratic?</p><div class="equation">(x + 1)² + 2x<br/>= x² + 2x + 1 + 2x<br/>= x² + 4x + 1</div><p>Yes. The highest remaining power is 2, with a non-zero coefficient.</p></div>
-<form class="exercise" data-exercise="classify">
-<div class="exercise-head"><h3>1. Recognise a quadratic</h3><span class="exercise-state"></span></div>
-<p>Which expression is quadratic after simplification?</p><div class="task-instructions"><strong>How to answer: </strong>Select one expression. The expression must still contain a nonzero x² term after simplification.</div>
-<label class="radio-option"><input name="quadratic" required="" type="radio" value="yes"/> (x + 2)² − x</label>
-<label class="radio-option"><input name="quadratic" required="" type="radio" value="no"/> (x + 2)² − x²</label>
-<button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p>
-</form>
+<section class="lesson-section" id="functions">
+<h2>1. From a function to a graph</h2>
+<p>A function assigns exactly one output to each allowed input. For example, imagine a taxi that charges 2 units to start and 3 units for each kilometre. Its cost is <em>f(x) = 3x + 2</em>, where x is the distance and f(x) is the cost. A rule such as this lets us predict the cost without asking for a new price each time.</p>
+<div class="quad-notation"><div><strong>x</strong><span>Input (independent variable)</span></div>
+<div><strong>f</strong><span>Name of the rule</span></div>
+<div><strong>f(x)</strong><span>Output at input x; not f multiplied by x</span></div></div>
+<p>To evaluate a function, replace every occurrence of x by the chosen input. For negative inputs, use parentheses: if f(x) = x² − 2x, then f(−2) = (−2)² − 2(−2) = 8. Notice that (−2)² = 4, whereas −2² = −4.</p>
+<div class="worked"><h3>Worked example: read and plot a rule</h3>
+<p>Take f(x) = 2x + 1. Find f(−1), f(0) and f(2).</p>
+<div class="quad-calculations"><div>f(−1) = 2(−1) + 1 = −1</div>
+<div>f(0) = 2(0) + 1 = 1</div>
+<div>f(2) = 2(2) + 1 = 5</div></div>
+<p>Each result gives an ordered pair (x, f(x)). On a coordinate plane, move horizontally to x, then vertically to the output. The first coordinate is never the height.</p></div>
+<figure class="quad-lab"><div class="quad-tool-head"><div><h3>Connect the table to the graph</h3>
+<p>Select a row. Follow its horizontal and vertical coordinates to the point on the graph.</p></div>
+<label>Function<select id="mapping-rule"><option value="linear">f(x) = 2x + 1</option><option value="square">f(x) = x²</option></select></label></div>
+<div class="quad-split"><div id="mapping-table"></div>
+<div class="graph" id="mapping-graph" aria-label="Coordinates of a selected function value"></div></div>
+<p id="mapping-explanation" class="quad-reading" aria-live="polite"></p>
+<figcaption>Five plotted points illustrate the rule; the continuous curve includes all other real inputs. A table is a sample, not the whole function. For a continuous rule such as these polynomials, the drawn curve also represents inputs between the listed values.</figcaption></figure>
+<p>Why does the definition say exactly one output? If the same input could give two different outputs, the rule would not specify a unique answer. On a graph, this means any vertical line intersects the graph of a function at most once. For instance, x = 1 intersects y = x² only at (1, 1), even though the horizontal line y = 1 intersects it twice.</p>
+<p>The horizontal axis represents inputs; the vertical axis represents outputs. The <strong>domain</strong> is the set of allowed inputs. The <strong>range</strong> is the set of outputs actually reached. The mathematical rule x² allows every real number, but the side length of a physical square must be nonnegative. A model can restrict the domain.</p>
+<form class="exercise" data-exercise="mapping"><div class="exercise-head"><h3>Try: turn a rule into points</h3><span class="exercise-state"></span></div>
+<p>For g(x) = x² − 2x, calculate the outputs for x = −1 and x = 3. These become the y-coordinates of two graph points. Then give the output at x = 0.</p>
+<div class="fields"><label>g(−1)<input name="negative" required/></label>
+<label>g(3)<input name="positive" required/></label>
+<label>g(0)<input name="zero" required/></label></div><button class="primary" type="submit">Check values</button><p class="feedback" role="status"></p></form>
 </section>
-<section class="lesson-section" id="parabola">
-<h2>2. Reading a parabola</h2>
-<p>The graph of every quadratic function is called a <strong>parabola</strong>. Start with the simplest one: <i>y</i> = x². Squaring −2 and 2 gives the same result, 4. Likewise, −1 and 1 both give 1. Points at opposite distances from 0 lie at the same height, so the graph is symmetric about the vertical line x = 0.</p>
-<figure class="graph-figure">
-<div class="graph-toolbar"><span>Compare the graphs</span><div class="segmented" id="compare-buttons"><button aria-pressed="true" data-a="1" type="button">x²</button><button aria-pressed="false" data-a="-1" type="button">−x²</button><button aria-pressed="false" data-a="2" type="button">2x²</button><button aria-pressed="false" data-a="0.5" type="button">½x²</button></div></div>
-<div aria-label="Graph of quadratic functions" class="graph" id="comparison-graph"></div>
-<figcaption id="comparison-caption">The graph y = x² opens upwards. Its lowest point is (0, 0).</figcaption>
-</figure>
-<p>In the model above, the sign of <i>a</i> determines the direction in which the parabola opens. When <i>a</i> is positive, the graph opens upwards and has a minimum. When <i>a</i> is negative, it opens downwards and has a maximum. A larger |a| makes the graph narrower: for the same distance from the axis, the vertical change is greater.</p>
-<p>The <strong>vertex</strong> is the turning point. The <strong>axis of symmetry</strong> is the vertical line through that point. The <strong>y-intercept</strong> is where the graph crosses the vertical axis, and is found by substituting x = 0. An <strong>x-intercept</strong> occurs where y = 0. A parabola can have zero, one or two distinct x-intercepts; solving for them is the subject of a later lesson.</p>
+<section class="lesson-section" id="definition">
+<h2>2. Linear and quadratic change</h2>
+<p>Now compare two rules. A square with side x metres has area x²; a rectangle of fixed width 2 metres has area 2x. Doubling x doubles the rectangle's area, but quadruples the square's area. The formulas describe two different kinds of change.</p>
+<figure class="quad-lab"><div class="quad-tool-head"><div><h3>Equal steps, different changes</h3>
+<p>Compare the rise between successive inputs of each function. Choose an interval in the table to see the corresponding rise.</p></div>
+<label>Compare with x²<select id="difference-rule"><option value="linear">2x</option><option value="other">2x² − x + 1</option></select></label></div>
+<div id="difference-table" class="math-table-scroll"></div>
+<div id="difference-graph" class="graph" aria-label="Linear and quadratic growth comparison"></div>
+<p id="difference-explanation" class="quad-reading" aria-live="polite"></p></figure>
+<p>Look at the table before reading on. The rises of x² are 1, 3, 5 and 7. They are not constant, but the rise itself increases by 2 each time. This is the feature we use to distinguish the two types of rule.</p>
+<p>For equal steps of one unit, a linear function has a constant first difference. A quadratic has a constant <strong>second difference</strong>: the difference between consecutive first differences. For example, for x² the outputs 0, 1, 4, 9 give first differences 1, 3, 5 and second differences 2, 2. This is a way to recognise quadratic behaviour in equally spaced data, though finitely many measurements alone do not prove a rule is quadratic.</p>
+<div class="definition"><strong>Definition: quadratic function</strong><div class="equation">f(x) = ax² + bx + c, &nbsp; a ≠ 0</div>
+<p>The coefficients a, b and c are fixed real numbers (numbers on the number line, including fractions and irrational numbers). The coefficient a multiplies x²; b multiplies x; c is the constant term. The highest nonzero power, called the degree, is 2. If a = 0, the rule is linear or constant instead. The second difference for unit steps is 2a. The calculation below explains why, so you do not need to memorise an unrelated formula.</p></div>
+<div class="math-table-scroll"><table class="math-table"><thead><tr><th>Rule</th><th>a</th><th>b</th><th>c</th><th>Degree</th></tr></thead>
+<tbody><tr><td>3x² − 2x + 1</td><td>3</td><td>−2</td><td>1</td><td>2</td></tr>
+<tr><td>−2x² + 3</td><td>−2</td><td>0</td><td>3</td><td>2</td></tr>
+<tr><td>x²</td><td>1</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>4x + 1</td><td>0</td><td>4</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>A missing term has coefficient zero; an x² term written without a number has coefficient one. A nonzero constant has degree zero.</p>
+<div class="worked"><h3>Why is the second difference 2a?</h3>
+<div class="quad-calculations"><div>f(x + 1) = a(x + 1)² + b(x + 1) + c</div>
+<div>= ax² + 2ax + a + bx + b + c</div>
+<div>f(x + 1) − f(x) = 2ax + a + b</div></div>
+<p>Each time x increases by 1, this first difference increases by 2a. The constant and linear terms do not change that second difference. For x², a = 1, so the second difference is 2; for 2x² − x + 1, it is 4.</p></div>
+<div class="worked"><h3>Worked example: simplify before deciding</h3>
+<p>(x + 1)² + 2x looks different from standard form. Expand the square by multiplying (x + 1)(x + 1). Use the distributive law: each term in the first bracket multiplies each term in the second. The products are x², x, x and 1. The two x terms combine into 2x.</p>
+<div class="quad-calculations"><div>(x + 1)² + 2x</div>
+<div>= x² + 2x + 1 + 2x</div>
+<div>= x² + 4x + 1</div></div>
+<p>The coefficients are a = 1, b = 4, c = 1. By contrast, (x + 1)² − x² = 2x + 1 is linear because the squared terms cancel. A visible square does not guarantee a quadratic function.</p></div>
+<form class="exercise" data-exercise="differences"><div class="exercise-head"><h3>Try: identify a pattern</h3><span class="exercise-state"></span></div>
+<p>For equally spaced inputs x = 0, 1, 2, 3, the outputs of a quadratic are 2, 5, 12, 23. Find the first two changes, the constant second difference and the leading coefficient a.</p>
+<div class="fields"><label>5 − 2<input name="first" required/></label>
+<label>12 − 5<input name="second" required/></label>
+<label>Second difference<input name="delta" required/></label>
+<label>Leading coefficient a<input name="a" required/></label></div><button class="primary" type="submit">Check pattern</button><p class="feedback" role="status"></p></form>
+<form class="exercise" data-exercise="classify">
+<div class="exercise-head"><h3>Try: expand and recognise</h3><span class="exercise-state"></span></div>
+<p>Expand and simplify both expressions. Write the polynomial that remains in each case, then decide which one has degree 2.</p>
+<div class="fields"><label>A: (x + 2)² − x<input name="first" placeholder="Simplified expression" required/></label>
+<label>B: (x + 2)² − x²<input name="second" placeholder="Simplified expression" required/></label></div>
+<div class="fields"><label>Which is quadratic?<select name="quadratic" required><option value="">Choose after simplifying</option><option value="yes">A</option><option value="no">B</option></select></label></div>
+<button class="primary" type="submit">Check reasoning</button><p class="feedback" role="status"></p>
+</form></section>
+<section class="lesson-section" id="parabola"><h2>3. The basic parabola</h2>
+<p>For f(x) = x², every negative input has the same square as its positive counterpart. Hence f(−x) = f(x). The graph is called a <strong>parabola</strong>; it is mirrored across x = 0. Its lowest point is (0, 0) because x² can never be negative.</p>
+<div class="worked"><h3>Read a graph as mathematical information</h3>
+<p>For y = x², the input −2 gives the point (−2, 4), and input 2 gives (2, 4). The graph decreases toward the origin on the left and increases away from it on the right. The minimum output is 0, attained at x = 0.</p>
+<p>The <strong>vertex</strong> is the turning point; the <strong>axis of symmetry</strong> is its vertical mirror line. The <strong>y-intercept</strong> is the point at x = 0. An <strong>x-intercept</strong> is a point where the output is zero. Do not confuse the x-coordinate of the vertex with the minimum value itself.</p></div>
+<figure class="quad-lab"><div class="quad-tool-head"><div><h3>Compare the shape with y = x²</h3>
+<p>Change a in y = ax². The dashed curve is the original. Compare points at the same x rather than judging the width by eye. Try a = −1, 1/2 and 0. The axes stay fixed, so values outside the visible window are clipped.</p></div>
+<label>Leading coefficient a<input id="compare-a" value="2" inputmode="decimal"/></label></div>
+<div id="comparison-graph" class="graph" aria-label="Comparison of quadratic shapes"></div>
+<div id="comparison-caption" class="quad-reading" aria-live="polite"></div>
+<div id="compare-table"></div></figure>
+<p>Multiplying by a changes all heights. A negative a reflects the curve across the x-axis. If |a| &gt; 1, the magnitude of the height increases for every nonzero x, making the curve narrower. If 0 &lt; |a| &lt; 1, the curve is wider. The vertex stays at (0, 0). The sign determines whether the vertex is a minimum or maximum.</p>
+<p>For any quadratic defined on all real numbers, the domain is all real numbers. Its range has one boundary: the vertex height. The range extends upward for a positive leading coefficient and downward for a negative one.</p>
 <form class="exercise" data-exercise="table">
 <div class="exercise-head"><h3>2. Complete a value table</h3><span class="exercise-state"></span></div>
-<p>Calculate the three values of <i>f(x)</i> = 2(x − 1)² − 1. Pay attention to the symmetry.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the three output values in the table, one under each given x.</div>
-<table class="math-table input-table"><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><th>f(x)</th><td><input aria-label="f(0)" inputmode="decimal" name="left" required=""/></td><td><input aria-label="f(1)" inputmode="decimal" name="center" required=""/></td><td><input aria-label="f(2)" inputmode="decimal" name="right" required=""/></td></tr></tbody></table>
+<p>For <i>f(x)</i> = 2(x − 1)² − 1, calculate f(1) and f(0). Use the equal distance of x = 0 and x = 2 from the axis x = 1 to predict f(2), then verify it by substitution.</p>
+<div class="task-instructions"><strong>How to answer: </strong>Enter the three output values in the table, one under each given x.</div>
+<table class="math-table input-table"><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody><tr><th>f(x)</th><td><input aria-label="f(0)" inputmode="decimal" name="left" required=""/></td><td><input aria-label="f(1)" inputmode="decimal" name="center" required=""/></td><td><input aria-label="f(2)" inputmode="decimal" name="right" required=""/></td></tr></tbody></table>
 <button class="primary" type="submit">Check values</button><p class="feedback" role="status"></p>
-</form>
-</section>
-<section class="lesson-section" id="vertex-form">
-<h2>3. Vertex form</h2>
-<p>Suppose the vertex is no longer at the origin. We can write a quadratic so that its vertex is visible directly in the formula.</p>
-<div class="definition"><div class="equation">f(x) = a(x − h)² + k,   a ≠ 0</div><p>The vertex is (h, k), the axis of symmetry is x = h, and <i>a</i> determines the opening direction and vertical stretch.</p></div>
-<p>Why? When x = h, the squared part becomes zero. At any other x, (x − h)² is strictly positive. If <i>a</i> &gt; 0, that makes f(x) greater than k; if <i>a</i> &lt; 0, it makes f(x) smaller than k. The turning point must therefore be (h, k).</p>
-<figure class="graph-figure"><div class="graph-toolbar"><span>Translation of y = x²</span><div class="segmented" id="translation-buttons"><button aria-pressed="true" data-h="0" data-k="0" type="button">Original</button><button aria-pressed="false" data-h="2" data-k="0" type="button">Right 2</button><button aria-pressed="false" data-h="2" data-k="-3" type="button">Down 3</button></div></div><div aria-label="Translation of a parabola" class="graph" id="translation-graph"></div><figcaption id="translation-caption">y = x²; vertex (0, 0).</figcaption></figure>
-<p>Moving the graph to the right by 2 replaces x with x − 2. It is easy to make a sign error here: in (x − 2)² the expression is zero at x = 2, not x = −2. Subtracting 3 outside the brackets then moves every point down by 3.</p>
-<div class="worked"><h3>Example: domain, range and intercept</h3><p>Consider f(x) = −2(x + 1)² + 5. Rewrite x + 1 as x − (−1). The vertex is (−1, 5). Because a = −2, the parabola opens down and has a maximum of 5.</p><p>The <strong>domain</strong> (allowed x-values) is all real numbers. The <strong>range</strong> (possible outputs) is y ≤ 5. To find the y-intercept, substitute x = 0:</p><div class="equation">f(0) = −2(0 + 1)² + 5 = 3</div><p>So the graph passes through (0, 3).</p></div>
-<form class="exercise" data-exercise="features"><div class="exercise-head"><h3>3. Read the vertex form</h3><span class="exercise-state"></span></div><p>For f(x) = 2(x − 2)² − 3, find the vertex and the y-intercept.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the two vertex coordinates separately and the numerical height of the y-intercept.</div><div class="fields"><label>Vertex x<input inputmode="decimal" name="h" required=""/></label><label>Vertex y<input inputmode="decimal" name="k" required=""/></label><label>f(0)<input inputmode="decimal" name="intercept" required=""/></label></div><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
-</section>
+</form></section>
+<section class="lesson-section" id="vertex-form"><h2>4. Move a parabola: vertex form</h2>
+<p>Start with y = x². To move the curve right by 2, every old point (u, u²) moves to (u + 2, u²). The new input is x = u + 2, so the old input is u = x − 2. Therefore the new rule is y = (x − 2)². Moving down by 3 then gives y = (x − 2)² − 3.</p>
+<div class="definition"><strong>Vertex form</strong><div class="equation">f(x) = a(x − h)² + k, &nbsp; a ≠ 0</div>
+<p>The vertex is (h, k) and its axis is x = h. At x = h, the square is zero, so f(h) = k. At every other x the square is positive. Thus k is the smallest output if a &gt; 0 and the largest output if a &lt; 0.</p></div>
+<figure class="quad-lab"><h3>Move the vertex, read the formula</h3>
+<p>Set the coordinates by clicking the graph or typing values. Keep a = 1 at first; compare how the original points move. Then change a to see the independent effect on shape.</p>
+<div class="quad-controls"><label>a<input id="translate-a" value="1"/></label>
+<label>Vertex x (h)<input id="translate-h" value="2"/></label>
+<label>Vertex y (k)<input id="translate-k" value="-3"/></label><button type="button" id="translate-reset" class="secondary">Reset to y = x²</button></div>
+<div id="translation-graph" class="graph interactive-graph" aria-label="Move vertex on coordinate plane"></div>
+<p id="translation-caption" class="quad-reading" aria-live="polite"></p>
+<div id="translation-table"></div></figure>
+<p>Notice the sign inside the brackets: (x + 1)² = (x − (−1))² has h = −1, not 1. The outside constant is the vertex height, not generally the y-intercept.</p>
+<div class="worked"><h3>Worked example: read all the features</h3>
+<p>For f(x) = −2(x + 1)² + 5, a = −2, h = −1, k = 5.</p>
+<ol class="solution-steps"><li>The vertex is (−1, 5), and the axis is x = −1.</li>
+<li>The leading coefficient is negative, so the maximum is 5 and the range is y ≤ 5.</li>
+<li>The y-intercept is found at x = 0: f(0) = −2(1)² + 5 = 3. The point is (0, 3).</li>
+<li>By symmetry, (−2, 3) is also on the graph. Both inputs are one unit from −1.</li></ol></div>
+<form class="exercise" data-exercise="features"><div class="exercise-head"><h3>3. Read the vertex form</h3><span class="exercise-state"></span></div>
+<p>For f(x) = 2(x − 2)² − 3, find the vertex and the y-intercept.</p>
+<div class="task-instructions"><strong>How to answer: </strong>Enter the two vertex coordinates separately and the numerical height of the y-intercept.</div>
+<div class="fields"><label>Vertex x<input inputmode="decimal" name="h" required=""/></label>
+<label>Vertex y<input inputmode="decimal" name="k" required=""/></label>
+<label>f(0)<input inputmode="decimal" name="intercept" required=""/></label></div><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form></section>
 <section class="lesson-section" id="standard-form">
-<h2>4. Finding the vertex from standard form</h2>
-<p>In the standard form f(x) = ax² + bx + c, the vertex is not obvious. We need a method that works without drawing the whole graph. In the next lesson we will learn to convert standard form into vertex form by completing the square. For now, use symmetry.</p>
+<h2>5. Finding the vertex from standard form</h2>
+<p>In the standard form f(x) = ax² + bx + c, the vertex is not obvious. We need a method that works without drawing the whole graph. For example, in 2x² − 8x + 3, c = 3 tells us the y-intercept immediately, but b = −8 does not tell us the vertex by itself. In the next lesson we will learn to convert standard form into vertex form by completing the square. For now, use symmetry. We know that the height is the same for two inputs equally far from the vertex. This is the mathematical reason for the formula, rather than a rule to memorise.</p>
+<p>For instance, if a vertex is at x = 2, then x = 1 and x = 3 have the same output. More generally, let t represent any nonzero distance from the axis.</p>
 <p>Let x = h + t and x = h − t be equally far from the axis x = h. Their outputs must be equal. Substitute into the quadratic and subtract:</p>
 <div class="equation">f(h + t) − f(h − t)<br/>= a[(h + t)² − (h − t)²] + 2bt<br/>= 4aht + 2bt<br/>= 2t(2ah + b)</div>
 <p>For any non-zero t, this difference is zero only if 2ah + b = 0. Solving for h gives the x-coordinate of the vertex. Then substitute h into the original function to obtain its y-coordinate.</p>
-<div class="definition"><div class="equation"><span class="fraction"><span>−b</span><span>2a</span></span> = h,   k = f(h)</div><p>The x-coordinate is not the minimum or maximum value itself. It tells us where that value occurs.</p></div>
-<div class="worked"><h3>Example: find the vertex of f(x) = 2x² − 8x + 3</h3><ol class="solution-steps"><li>Identify a = 2, b = −8, c = 3.</li><li>Calculate h = −(−8)/(2·2) = 2.</li><li>Calculate k = f(2) = 2·4 − 8·2 + 3 = −5.</li><li>Since a &gt; 0, the vertex (2, −5) is a minimum. The range is y ≥ −5.</li></ol><div aria-label="Graph of 2x squared minus 8x plus 3" class="graph" id="example-graph"></div><p>The y-intercept is (0, 3). Its reflection across x = 2 is (4, 3), a useful way to check the sketch.</p></div>
-<form class="exercise" data-exercise="standard"><div class="exercise-head"><h3>4. Find a turning point</h3><span class="exercise-state"></span></div><p>Find the vertex of f(x) = −x² + 4x − 3.</p><div class="task-instructions"><strong>How to answer: </strong>Enter the vertex as two numbers, not as a single ordered pair.</div><div class="fields"><label>Vertex x<input inputmode="decimal" name="h" required=""/></label><label>Vertex y<input inputmode="decimal" name="k" required=""/></label></div><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
+<div class="definition"><div class="equation">h = <span class="fraction"><span>−b</span><span>2a</span></span>,   k = f(h)</div>
+<p>If b = 0, the formula gives h = 0, just as for y = ax² + c. A positive a still gives a minimum; a negative a gives a maximum. The x-coordinate is not the minimum or maximum value itself. It tells us where that value occurs.</p></div>
+<div class="worked"><h3>Example: find the vertex of f(x) = 2x² − 8x + 3</h3>
+<ol class="solution-steps"><li>Identify a = 2, b = −8, c = 3.</li>
+<li>Calculate h = −(−8)/(2·2) = 2.</li>
+<li>Calculate k = f(2) = 2·4 − 8·2 + 3 = −5.</li>
+<li>Since a &gt; 0, the vertex (2, −5) is a minimum. The range is y ≥ −5.</li></ol>
+<div aria-label="Graph of 2x squared minus 8x plus 3" class="graph" id="example-graph"></div>
+<p>The y-intercept is (0, 3). Its reflection across x = 2 is (4, 3), a useful way to check the sketch.</p></div>
+<form class="exercise" data-exercise="standard"><div class="exercise-head"><h3>4. Find a turning point</h3><span class="exercise-state"></span></div>
+<p>Find the vertex of f(x) = −x² + 4x − 3.</p>
+<div class="task-instructions"><strong>How to answer: </strong>Enter the vertex as two numbers, not as a single ordered pair.</div>
+<div class="fields"><label>Vertex x<input inputmode="decimal" name="h" required=""/></label>
+<label>Vertex y<input inputmode="decimal" name="k" required=""/></label></div><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form>
 </section>
 <section class="lesson-section" id="construction">
-<h2>5. Construct a parabola from its properties</h2>
-<p>Finding features from a formula is one direction of the problem. We can also work backwards. If the vertex (h, k) and one other point (p, q) with p ≠ h are known, the equation q = a(p − h)² + k determines the remaining coefficient.</p>
-<div class="worked"><h3>Example</h3><p>Find a parabola with a minimum at (1, −2) that passes through (3, 6).</p><div class="equation">f(x) = a(x − 1)² − 2<br/>6 = a(3 − 1)² − 2<br/>8 = 4a<br/>a = 2</div><p>The function is f(x) = 2(x − 1)² − 2. Its coefficient is positive, which agrees with the given minimum. Substituting x = 3 gives 6, so both conditions hold.</p></div>
+<h2>6. Construct a parabola from its properties</h2>
+<p>Suppose you have measured the highest point of an arch and one other point on it, and you want to describe its shape mathematically. A parabola is a useful model when its profile is approximately quadratic; the model is an assumption, not a guarantee that every arch is parabolic. Finding features from a formula is one direction of the problem. We can also work backwards. If the vertex (h, k) and one other point (p, q) with p ≠ h are known, the equation q = a(p − h)² + k determines the remaining coefficient.</p>
+<div class="worked"><h3>Example</h3>
+<p>Find a parabola with a minimum at (1, −2) that passes through (3, 6).</p>
+<div class="equation">f(x) = a(x − 1)² − 2<br/>6 = a(3 − 1)² − 2<br/>8 = 4a<br/>a = 2</div>
+<p>The function is f(x) = 2(x − 1)² − 2. Its coefficient is positive, which agrees with the given minimum. Substituting x = 3 gives 6, so both conditions hold.</p></div>
 <form class="exercise construction" data-exercise="construct">
 <div class="exercise-head"><h3>5. Draw a parabola</h3><span class="exercise-state"></span></div>
-<p>Construct a parabola whose maximum is 2 at x = −1 and which passes through (1, −6).</p><div class="task-instructions"><strong>How to answer: </strong>On the graph, click the vertex and then another point satisfying the condition. Alternatively type h and k (the vertex coordinates) and a (the coefficient). Clear drawing starts over.</div>
-<p class="small">Select the vertex on the grid, then select a second point on the parabola. You can also enter the coefficients directly. The point selection is rounded to integer coordinates.</p>
-<div class="graph-toolbar"><span aria-live="polite" id="construct-mode">Select the vertex</span><button class="secondary" id="clear-construction" type="button">Clear drawing</button></div>
+<p>Construct a parabola whose maximum is 2 at x = −1 and which passes through (1, −6).</p>
+<div class="task-instructions"><strong>How to answer: </strong>On the graph, click the vertex and then another point satisfying the condition. Alternatively type h and k (the vertex coordinates) and a (the coefficient). Clear drawing starts over.</div>
+<p class="small">First find the vertex from the condition. Place it, then place the given point. The curve is a preview of your model; the notebook lets you derive its coefficient before checking. You can also enter the coefficients directly. The graph snaps to integer coordinates; use the fields for fractions or decimals.</p>
+<div class="graph-toolbar"><span aria-live="polite" id="construct-mode">Select the vertex</span><div class="quad-actions"><button class="secondary" id="edit-vertex" type="button">Place vertex</button><button class="secondary" id="edit-point" type="button">Place other point</button><button class="secondary" id="clear-construction" type="button">Clear drawing</button></div></div>
 <div aria-label="Parabola construction grid; use the fields below as a keyboard alternative" class="graph interactive-graph" id="construction-graph"></div>
-<div class="fields"><label>h (vertex x)<input inputmode="decimal" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" name="k" required=""/></label><label>a (leading coefficient)<input inputmode="decimal" name="a" required=""/></label></div>
+<div class="fields"><label>h (vertex x)<input inputmode="decimal" name="h" required=""/></label>
+<label>k (vertex y)<input inputmode="decimal" name="k" required=""/></label>
+<label>a (leading coefficient)<input inputmode="decimal" name="a" required=""/></label></div>
 <div aria-live="polite" class="equation" id="construction-equation">f(x) = a(x − h)² + k</div>
+<p class="quad-reading" id="construction-reason" aria-live="polite">Place a vertex and a point away from its axis to see how the coefficient is determined.</p>
 <button class="primary" type="submit">Check construction</button><p class="feedback" role="status"></p>
 </form>
-<div class="recap"><h3>What to remember</h3><p>Standard form gives the coefficients and the y-intercept. Vertex form gives the turning point and its axis directly. The sign of a tells you whether the vertex is a minimum or a maximum. To determine a parabola from its vertex and a second point, substitute the point and solve for a.</p></div>
+<div class="recap"><h3>Connect the representations</h3>
+<p>Standard form gives the coefficients and the y-intercept. Vertex form gives the turning point and its axis directly. The sign of a tells you whether the vertex is a minimum or a maximum. To determine a parabola from its vertex and a second point, substitute the point and solve for a. Next lesson: we will learn how to turn standard form into vertex form without relying on a memorised vertex formula.</p></div>
 </section>
 <section class="lesson-section assessment-section" id="assessment">
-<div class="assessment-heading"><p class="eyebrow">Independent work</p><h2>Lesson assessment</h2><p>Answer all five questions without using the worked examples. You can retry after checking your answers. Complete all five exercises and score 5/5 here to finish the lesson.</p></div>
+<div class="assessment-heading"><p class="eyebrow">Independent work</p>
+<h2>Lesson assessment</h2>
+<p>Answer all five questions without using the worked examples. You can retry after checking your answers. Complete all seven exercises and score 5/5 here to finish the lesson.</p></div>
 <form id="assessment-form">
-<fieldset data-assessment="shape"><legend>1. Read the vertex form</legend><p>For f(x) = −3(x + 2)² + 3, determine the opening direction and vertex.</p><p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p><div class="fields"><label>Opens<select name="direction" required=""><option value="">Select</option><option value="up">Upwards</option><option value="down">Downwards</option></select></label><label>Vertex x<input inputmode="decimal" name="h" required=""/></label><label>Vertex y<input inputmode="decimal" name="k" required=""/></label></div><p class="feedback"></p></fieldset>
-<fieldset data-assessment="calculate"><legend>2. Analyse standard form</legend><p>Find the vertex and y-intercept of f(x) = 2x² − 12x + 14.</p><p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p><div class="fields"><label>Vertex x<input inputmode="decimal" name="h" required=""/></label><label>Vertex y<input inputmode="decimal" name="k" required=""/></label><label>f(0)<input inputmode="decimal" name="intercept" required=""/></label></div><p class="feedback"></p></fieldset>
-<fieldset data-assessment="symmetry"><legend>3. Use symmetry</legend><p>A parabola has axis x = −1 and passes through (3, 7). Find the x-coordinate of the other point at height 7.</p><div class="fields"><label>x<input inputmode="decimal" name="otherX" required=""/></label></div><p class="feedback"></p></fieldset>
-<fieldset data-assessment="range"><legend>4. Determine the range</legend><p>Find the range of f(x) = −(x − 4)² + 6.</p><div class="fields"><label>Relation<select name="relation" required=""><option value="">Select</option><option value="le">y ≤</option><option value="ge">y ≥</option></select></label><label>Boundary value<input inputmode="decimal" name="bound" required=""/></label></div><p class="feedback"></p></fieldset>
-<fieldset data-assessment="build"><legend>5. Find a function</legend><p>Find f(x) = a(x − h)² + k with a minimum of −1 at x = 2 and y-intercept 11.</p><p class="format-note">Enter a, h and k separately as the coefficients of a(x − h)² + k.</p><div class="fields"><label>a (leading coefficient)<input inputmode="decimal" name="a" required=""/></label><label>h (vertex x)<input inputmode="decimal" name="h" required=""/></label><label>k (vertex y)<input inputmode="decimal" name="k" required=""/></label></div><p class="feedback"></p></fieldset>
+<fieldset data-assessment="shape"><legend>1. Read the vertex form</legend><p>For f(x) = −3(x + 2)² + 3, determine the opening direction and vertex.</p>
+<p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p>
+<div class="fields"><label>Opens<select name="direction" required=""><option value="">Select</option><option value="up">Upwards</option><option value="down">Downwards</option></select></label>
+<label>Vertex x<input inputmode="decimal" name="h" required=""/></label>
+<label>Vertex y<input inputmode="decimal" name="k" required=""/></label></div>
+<p class="feedback"></p></fieldset>
+<fieldset data-assessment="calculate"><legend>2. Analyse standard form</legend><p>Find the vertex and y-intercept of f(x) = 2x² − 12x + 14.</p>
+<p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p>
+<div class="fields"><label>Vertex x<input inputmode="decimal" name="h" required=""/></label>
+<label>Vertex y<input inputmode="decimal" name="k" required=""/></label>
+<label>f(0)<input inputmode="decimal" name="intercept" required=""/></label></div>
+<p class="feedback"></p></fieldset>
+<fieldset data-assessment="symmetry"><legend>3. Use symmetry</legend><p>A parabola has axis x = −1 and passes through (3, 7). Find the x-coordinate of the other point at height 7.</p>
+<div class="fields"><label>x<input inputmode="decimal" name="otherX" required=""/></label></div>
+<p class="feedback"></p></fieldset>
+<fieldset data-assessment="range"><legend>4. Determine the range</legend><p>Find the range of f(x) = −(x − 4)² + 6.</p>
+<div class="fields"><label>Relation<select name="relation" required=""><option value="">Select</option><option value="le">y ≤</option><option value="ge">y ≥</option></select></label>
+<label>Boundary value<input inputmode="decimal" name="bound" required=""/></label></div>
+<p class="feedback"></p></fieldset>
+<fieldset data-assessment="build"><legend>5. Find a function</legend><p>Find f(x) = a(x − h)² + k with a minimum of −1 at x = 2 and y-intercept 11.</p>
+<p class="format-note">Enter a, h and k separately as the coefficients of a(x − h)² + k.</p>
+<div class="fields"><label>a (leading coefficient)<input inputmode="decimal" name="a" required=""/></label>
+<label>h (vertex x)<input inputmode="decimal" name="h" required=""/></label>
+<label>k (vertex y)<input inputmode="decimal" name="k" required=""/></label></div>
+<p class="feedback"></p></fieldset>
 <button class="primary" type="submit">Submit assessment</button><p class="feedback" id="assessment-result" role="status"></p>
 </form>
 <div class="lesson-end"><p id="lesson-completion">Your results will be saved automatically.</p><a class="secondary" href="course-progress.html">View progress</a><a class="primary" href="completing-square.html">Next lesson: Completing the square →</a></div>

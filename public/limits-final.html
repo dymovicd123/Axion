@@ -3,19 +3,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><title>Final assessment | Axion</title>
 <link href="assets/course.css" rel="stylesheet"/>
 <link href="assets/math-field.css" rel="stylesheet"/>
 <link href="assets/course-limits.css" rel="stylesheet"/>
 <script defer="" src="assets/course-limits-meta.js"></script>
-<script defer="" src="assets/course-limits-ui.js"></script>
+<script defer="" src="assets/limits-study.js"></script>
 <script defer="" src="assets/expression.js"></script>
 <script defer="" src="assets/math-field.js"></script>
 <script defer="" src="assets/course-notebook-ui.js"></script>
-<script defer="" src="assets/course.js"></script></head>
-<body data-lesson="limits-final" data-page="lesson">
+<script defer="" src="assets/workshop-math.js"></script><script defer="" src="assets/notebook-notation.js"></script><script defer="" src="assets/quadratic-foundations.js"></script><script defer="" src="assets/course.js"></script><link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/><link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="limits-final" data-page="lesson" class="axion-interface">
 <header id="course-header"></header>
-<div class="lesson-shell">
+<div class="lesson-shell ax-learning-shell">
 <aside class="course-sidebar">
 <a class="back-link" href="index.html">← All courses</a>
 <details class="course-outline" open="">
@@ -46,47 +67,54 @@
 <section class="lesson-section" id="assessment">
 <div class="assessment-heading">
 <h2>Final assessment</h2>
-<p>Work independently. Enter numbers or exact fractions such as 1/3 unless the question asks for a selection. Fill in every answer, then select Submit assessment. You can revise and submit again after seeing feedback.</p></div>
+<p>The assessment mixes limit calculations, continuity conditions, error bounds and rational-function analysis. Use the notebook to record your reasoning. Answer all eleven problems before submitting; only the answer fields are automatically checked.</p></div>
 <form id="assessment-form">
 <fieldset data-assessment="point"><legend>Problem 1</legend>
-<p>A curve approaches −2 from both sides at x = 3, but f(3) = 7. Give the limit and value.</p>
-<div class="fields">
+<p>Read the graph. Give the limit at 3 and the assigned value.</p>
+<figure class="limit-figure limit-task-graph"><svg aria-label="Read the nearby height separately from the filled point." role="img" viewbox="0 0 670 315" xmlns="http://www.w3.org/2000/svg"><defs><clippath id="final-read-clip"><rect height="263" width="588" x="54" y="19"></rect></clippath></defs><path class="limit-axis" d="M54.00 282.00 L54.00 19.00"></path><text text-anchor="middle" x="54.0" y="300">0</text><path class="limit-grid" d="M152.00 282.00 L152.00 19.00"></path><text text-anchor="middle" x="152.0" y="300">1</text><path class="limit-grid" d="M250.00 282.00 L250.00 19.00"></path><text text-anchor="middle" x="250.0" y="300">2</text><path class="limit-grid" d="M348.00 282.00 L348.00 19.00"></path><text text-anchor="middle" x="348.0" y="300">3</text><path class="limit-grid" d="M446.00 282.00 L446.00 19.00"></path><text text-anchor="middle" x="446.0" y="300">4</text><path class="limit-grid" d="M544.00 282.00 L544.00 19.00"></path><text text-anchor="middle" x="544.0" y="300">5</text><path class="limit-grid" d="M642.00 282.00 L642.00 19.00"></path><text text-anchor="middle" x="642.0" y="300">6</text><path class="limit-grid" d="M54.00 282.00 L642.00 282.00"></path><text text-anchor="end" x="44" y="286.0">-6</text><path class="limit-grid" d="M54.00 244.43 L642.00 244.43"></path><text text-anchor="end" x="44" y="248.4">-4</text><path class="limit-grid" d="M54.00 206.86 L642.00 206.86"></path><text text-anchor="end" x="44" y="210.9">-2</text><path class="limit-axis" d="M54.00 169.29 L642.00 169.29"></path><text text-anchor="end" x="44" y="173.3">0</text><path class="limit-grid" d="M54.00 131.71 L642.00 131.71"></path><text text-anchor="end" x="44" y="135.7">2</text><path class="limit-grid" d="M54.00 94.14 L642.00 94.14"></path><text text-anchor="end" x="44" y="98.1">4</text><path class="limit-grid" d="M54.00 56.57 L642.00 56.57"></path><text text-anchor="end" x="44" y="60.6">6</text><path class="limit-grid" d="M54.00 19.00 L642.00 19.00"></path><text text-anchor="end" x="44" y="23.0">8</text><g clip-path="url(#final-read-clip)"><path class="limit-curve" d="M54.00 263.21 L54.92 263.04 L55.84 262.86 L56.76 262.69 L57.67 262.51 L58.59 262.33 L59.51 262.16 L60.43 261.98 L61.35 261.81 L62.27 261.63 L63.19 261.45 L64.11 261.28 L65.03 261.10 L65.94 260.92 L66.86 260.75 L67.78 260.57 L68.70 260.40 L69.62 260.22 L70.54 260.04 L71.46 259.87 L72.38 259.69 L73.29 259.52 L74.21 259.34 L75.13 259.16 L76.05 258.99 L76.97 258.81 L77.89 258.64 L78.81 258.46 L79.72 258.28 L80.64 258.11 L81.56 257.93 L82.48 257.75 L83.40 257.58 L84.32 257.40 L85.24 257.23 L86.16 257.05 L87.08 256.87 L87.99 256.70 L88.91 256.52 L89.83 256.35 L90.75 256.17 L91.67 255.99 L92.59 255.82 L93.51 255.64 L94.42 255.47 L95.34 255.29 L96.26 255.11 L97.18 254.94 L98.10 254.76 L99.02 254.58 L99.94 254.41 L100.86 254.23 L101.78 254.06 L102.69 253.88 L103.61 253.70 L104.53 253.53 L105.45 253.35 L106.37 253.18 L107.29 253.00 L108.21 252.82 L109.12 252.65 L110.04 252.47 L110.96 252.30 L111.88 252.12 L112.80 251.94 L113.72 251.77 L114.64 251.59 L115.56 251.41 L116.47 251.24 L117.39 251.06 L118.31 250.89 L119.23 250.71 L120.15 250.53 L121.07 250.36 L121.99 250.18 L122.91 250.01 L123.83 249.83 L124.74 249.65 L125.66 249.48 L126.58 249.30 L127.50 249.12 L128.42 248.95 L129.34 248.77 L130.26 248.60 L131.18 248.42 L132.09 248.24 L133.01 248.07 L133.93 247.89 L134.85 247.72 L135.77 247.54 L136.69 247.36 L137.61 247.19 L138.53 247.01 L139.44 246.84 L140.36 246.66 L141.28 246.48 L142.20 246.31 L143.12 246.13 L144.04 245.95 L144.96 245.78 L145.88 245.60 L146.79 245.43 L147.71 245.25 L148.63 245.07 L149.55 244.90 L150.47 244.72 L151.39 244.55 L152.31 244.37 L153.22 244.19 L154.14 244.02 L155.06 243.84 L155.98 243.67 L156.90 243.49 L157.82 243.31 L158.74 243.14 L159.66 242.96 L160.57 242.78 L161.49 242.61 L162.41 242.43 L163.33 242.26 L164.25 242.08 L165.17 241.90 L166.09 241.73 L167.01 241.55 L167.93 241.38 L168.84 241.20 L169.76 241.02 L170.68 240.85 L171.60 240.67 L172.52 240.50 L173.44 240.32 L174.36 240.14 L175.28 239.97 L176.19 239.79 L177.11 239.61 L178.03 239.44 L178.95 239.26 L179.87 239.09 L180.79 238.91 L181.71 238.73 L182.62 238.56 L183.54 238.38 L184.46 238.21 L185.38 238.03 L186.30 237.85 L187.22 237.68 L188.14 237.50 L189.06 237.33 L189.97 237.15 L190.89 236.97 L191.81 236.80 L192.73 236.62 L193.65 236.44 L194.57 236.27 L195.49 236.09 L196.41 235.92 L197.32 235.74 L198.24 235.56 L199.16 235.39 L200.08 235.21 L201.00 235.04 L201.92 234.86 L202.84 234.68 L203.76 234.51 L204.68 234.33 L205.59 234.16 L206.51 233.98 L207.43 233.80 L208.35 233.63 L209.27 233.45 L210.19 233.27 L211.11 233.10 L212.03 232.92 L212.94 232.75 L213.86 232.57 L214.78 232.39 L215.70 232.22 L216.62 232.04 L217.54 231.87 L218.46 231.69 L219.38 231.51 L220.29 231.34 L221.21 231.16 L222.13 230.99 L223.05 230.81 L223.97 230.63 L224.89 230.46 L225.81 230.28 L226.72 230.10 L227.64 229.93 L228.56 229.75 L229.48 229.58 L230.40 229.40 L231.32 229.22 L232.24 229.05 L233.16 228.87 L234.07 228.70 L234.99 228.52 L235.91 228.34 L236.83 228.17 L237.75 227.99 L238.67 227.81 L239.59 227.64 L240.51 227.46 L241.43 227.29 L242.34 227.11 L243.26 226.93 L244.18 226.76 L245.10 226.58 L246.02 226.41 L246.94 226.23 L247.86 226.05 L248.78 225.88 L249.69 225.70 L250.61 225.53 L251.53 225.35 L252.45 225.17 L253.37 225.00 L254.29 224.82 L255.21 224.64 L256.12 224.47 L257.04 224.29 L257.96 224.12 L258.88 223.94 L259.80 223.76 L260.72 223.59 L261.64 223.41 L262.56 223.24 L263.48 223.06 L264.39 222.88 L265.31 222.71 L266.23 222.53 L267.15 222.36 L268.07 222.18 L268.99 222.00 L269.91 221.83 L270.82 221.65 L271.74 221.47 L272.66 221.30 L273.58 221.12 L274.50 220.95 L275.42 220.77 L276.34 220.59 L277.26 220.42 L278.18 220.24 L279.09 220.07 L280.01 219.89 L280.93 219.71 L281.85 219.54 L282.77 219.36 L283.69 219.19 L284.61 219.01 L285.52 218.83 L286.44 218.66 L287.36 218.48 L288.28 218.30 L289.20 218.13 L290.12 217.95 L291.04 217.78 L291.96 217.60 L292.88 217.42 L293.79 217.25 L294.71 217.07 L295.63 216.90 L296.55 216.72 L297.47 216.54 L298.39 216.37 L299.31 216.19 L300.23 216.02 L301.14 215.84 L302.06 215.66 L302.98 215.49 L303.90 215.31 L304.82 215.13 L305.74 214.96 L306.66 214.78 L307.57 214.61 L308.49 214.43 L309.41 214.25 L310.33 214.08 L311.25 213.90 L312.17 213.73 L313.09 213.55 L314.01 213.37 L314.93 213.20 L315.84 213.02 L316.76 212.85 L317.68 212.67 L318.60 212.49 L319.52 212.32 L320.44 212.14 L321.36 211.96 L322.27 211.79 L323.19 211.61 L324.11 211.44 L325.03 211.26 L325.95 211.08 L326.87 210.91 L327.79 210.73 L328.71 210.56 L329.62 210.38 L330.54 210.20 L331.46 210.03 L332.38 209.85 L333.30 209.68 L334.22 209.50 L335.14 209.32 L336.06 209.15 L336.98 208.97 L337.89 208.79 L338.81 208.62 L339.73 208.44 L340.65 208.27 L341.57 208.09 L342.49 207.91 L343.41 207.74 L344.32 207.56 L345.24 207.39 L346.16 207.21 L347.08 207.03 L348.00 206.86"></path><path class="limit-curve" d="M348.00 206.86 L348.92 207.03 L349.84 207.21 L350.76 207.39 L351.68 207.56 L352.59 207.74 L353.51 207.91 L354.43 208.09 L355.35 208.27 L356.27 208.44 L357.19 208.62 L358.11 208.79 L359.02 208.97 L359.94 209.15 L360.86 209.32 L361.78 209.50 L362.70 209.68 L363.62 209.85 L364.54 210.03 L365.46 210.20 L366.38 210.38 L367.29 210.56 L368.21 210.73 L369.13 210.91 L370.05 211.08 L370.97 211.26 L371.89 211.44 L372.81 211.61 L373.73 211.79 L374.64 211.96 L375.56 212.14 L376.48 212.32 L377.40 212.49 L378.32 212.67 L379.24 212.85 L380.16 213.02 L381.07 213.20 L381.99 213.37 L382.91 213.55 L383.83 213.73 L384.75 213.90 L385.67 214.08 L386.59 214.25 L387.51 214.43 L388.43 214.61 L389.34 214.78 L390.26 214.96 L391.18 215.13 L392.10 215.31 L393.02 215.49 L393.94 215.66 L394.86 215.84 L395.77 216.02 L396.69 216.19 L397.61 216.37 L398.53 216.54 L399.45 216.72 L400.37 216.90 L401.29 217.07 L402.21 217.25 L403.12 217.42 L404.04 217.60 L404.96 217.78 L405.88 217.95 L406.80 218.13 L407.72 218.30 L408.64 218.48 L409.56 218.66 L410.48 218.83 L411.39 219.01 L412.31 219.19 L413.23 219.36 L414.15 219.54 L415.07 219.71 L415.99 219.89 L416.91 220.07 L417.82 220.24 L418.74 220.42 L419.66 220.59 L420.58 220.77 L421.50 220.95 L422.42 221.12 L423.34 221.30 L424.26 221.47 L425.18 221.65 L426.09 221.83 L427.01 222.00 L427.93 222.18 L428.85 222.36 L429.77 222.53 L430.69 222.71 L431.61 222.88 L432.52 223.06 L433.44 223.24 L434.36 223.41 L435.28 223.59 L436.20 223.76 L437.12 223.94 L438.04 224.12 L438.96 224.29 L439.88 224.47 L440.79 224.64 L441.71 224.82 L442.63 225.00 L443.55 225.17 L444.47 225.35 L445.39 225.53 L446.31 225.70 L447.23 225.88 L448.14 226.05 L449.06 226.23 L449.98 226.41 L450.90 226.58 L451.82 226.76 L452.74 226.93 L453.66 227.11 L454.57 227.29 L455.49 227.46 L456.41 227.64 L457.33 227.81 L458.25 227.99 L459.17 228.17 L460.09 228.34 L461.01 228.52 L461.93 228.70 L462.84 228.87 L463.76 229.05 L464.68 229.22 L465.60 229.40 L466.52 229.58 L467.44 229.75 L468.36 229.93 L469.27 230.10 L470.19 230.28 L471.11 230.46 L472.03 230.63 L472.95 230.81 L473.87 230.99 L474.79 231.16 L475.71 231.34 L476.62 231.51 L477.54 231.69 L478.46 231.87 L479.38 232.04 L480.30 232.22 L481.22 232.39 L482.14 232.57 L483.06 232.75 L483.98 232.92 L484.89 233.10 L485.81 233.27 L486.73 233.45 L487.65 233.63 L488.57 233.80 L489.49 233.98 L490.41 234.16 L491.32 234.33 L492.24 234.51 L493.16 234.68 L494.08 234.86 L495.00 235.04 L495.92 235.21 L496.84 235.39 L497.76 235.56 L498.68 235.74 L499.59 235.92 L500.51 236.09 L501.43 236.27 L502.35 236.44 L503.27 236.62 L504.19 236.80 L505.11 236.97 L506.02 237.15 L506.94 237.33 L507.86 237.50 L508.78 237.68 L509.70 237.85 L510.62 238.03 L511.54 238.21 L512.46 238.38 L513.38 238.56 L514.29 238.73 L515.21 238.91 L516.13 239.09 L517.05 239.26 L517.97 239.44 L518.89 239.61 L519.81 239.79 L520.73 239.97 L521.64 240.14 L522.56 240.32 L523.48 240.50 L524.40 240.67 L525.32 240.85 L526.24 241.02 L527.16 241.20 L528.08 241.38 L528.99 241.55 L529.91 241.73 L530.83 241.90 L531.75 242.08 L532.67 242.26 L533.59 242.43 L534.51 242.61 L535.42 242.78 L536.34 242.96 L537.26 243.14 L538.18 243.31 L539.10 243.49 L540.02 243.67 L540.94 243.84 L541.86 244.02 L542.77 244.19 L543.69 244.37 L544.61 244.55 L545.53 244.72 L546.45 244.90 L547.37 245.07 L548.29 245.25 L549.21 245.43 L550.12 245.60 L551.04 245.78 L551.96 245.95 L552.88 246.13 L553.80 246.31 L554.72 246.48 L555.64 246.66 L556.56 246.84 L557.48 247.01 L558.39 247.19 L559.31 247.36 L560.23 247.54 L561.15 247.72 L562.07 247.89 L562.99 248.07 L563.91 248.24 L564.83 248.42 L565.74 248.60 L566.66 248.77 L567.58 248.95 L568.50 249.12 L569.42 249.30 L570.34 249.48 L571.26 249.65 L572.17 249.83 L573.09 250.01 L574.01 250.18 L574.93 250.36 L575.85 250.53 L576.77 250.71 L577.69 250.89 L578.61 251.06 L579.52 251.24 L580.44 251.41 L581.36 251.59 L582.28 251.77 L583.20 251.94 L584.12 252.12 L585.04 252.30 L585.96 252.47 L586.88 252.65 L587.79 252.82 L588.71 253.00 L589.63 253.18 L590.55 253.35 L591.47 253.53 L592.39 253.70 L593.31 253.88 L594.23 254.06 L595.14 254.23 L596.06 254.41 L596.98 254.58 L597.90 254.76 L598.82 254.94 L599.74 255.11 L600.66 255.29 L601.58 255.47 L602.49 255.64 L603.41 255.82 L604.33 255.99 L605.25 256.17 L606.17 256.35 L607.09 256.52 L608.01 256.70 L608.92 256.87 L609.84 257.05 L610.76 257.23 L611.68 257.40 L612.60 257.58 L613.52 257.75 L614.44 257.93 L615.36 258.11 L616.27 258.28 L617.19 258.46 L618.11 258.64 L619.03 258.81 L619.95 258.99 L620.87 259.16 L621.79 259.34 L622.71 259.52 L623.62 259.69 L624.54 259.87 L625.46 260.04 L626.38 260.22 L627.30 260.40 L628.22 260.57 L629.14 260.75 L630.06 260.92 L630.98 261.10 L631.89 261.28 L632.81 261.45 L633.73 261.63 L634.65 261.81 L635.57 261.98 L636.49 262.16 L637.41 262.33 L638.33 262.51 L639.24 262.69 L640.16 262.86 L641.08 263.04 L642.00 263.21"></path><circle class="limit-open" cx="348.00" cy="206.86" r="5.4"></circle><circle class="limit-closed" cx="348.00" cy="37.79" r="5.4"></circle></g><text x="650" y="300">x</text><text x="42" y="14">y</text></svg><figcaption>Read the nearby height separately from the filled point.</figcaption></figure><div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label>
 <label>Function value f(3)<input autocomplete="off" maxlength="60" name="value" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="precision"><legend>Problem 2</legend>
 <p>For f(x) = 4x + 1 near x = 2, give the largest δ ensuring |f(x) − 9| &lt; 0.08 for |x − 2| &lt; δ.</p>
 <div class="fields">
 <label>Input radius δ<input autocomplete="off" maxlength="60" name="delta" placeholder="Decimal or fraction" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="sides"><legend>Problem 3</legend>
-<p>For f(x) = x + 4 if x &lt; 0 and f(x) = 2x − 1 if x ≥ 0, give both one-sided limits as x approaches 0.</p><p class="format-note">Left means x approaches from smaller inputs; right means x approaches from larger inputs. Give each limit separately.</p>
+<p>Find both one-sided limits at 0.</p><div class="equation limit-cases"><span aria-label="Piecewise function" class="limit-case-layout" role="group"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo></math><svg aria-hidden="true" class="limit-case-brace" focusable="false" preserveaspectratio="none" viewbox="0 0 16 100"><path d="M15 1 C5 1 8 16 8 33 C8 45 6 49 1 50 C6 51 8 55 8 67 C8 84 5 99 15 99" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"></path></svg><math xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left left" columnspacing="1.1em"><mtr><mtd><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr></mtable></math></span></div><p class="format-note">Left means x approaches from smaller inputs; right means x approaches from larger inputs. Give each limit separately.</p>
 <div class="fields">
 <label>Left-hand limit<input autocomplete="off" maxlength="60" name="left" required="" spellcheck="false"/></label>
 <label>Right-hand limit<input autocomplete="off" maxlength="60" name="right" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="continuity"><legend>Problem 4</legend>
-<p>For f(x) = kx + 2 if x &lt; 2, and f(x) = x² + 2 if x ≥ 2, find k so the function is continuous at x = 2.</p>
+<p>Find k so the function is continuous at 2.</p><div class="equation limit-cases"><span aria-label="Piecewise function" class="limit-case-layout" role="group"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo></math><svg aria-hidden="true" class="limit-case-brace" focusable="false" preserveaspectratio="none" viewbox="0 0 16 100"><path d="M15 1 C5 1 8 16 8 33 C8 45 6 49 1 50 C6 51 8 55 8 67 C8 84 5 99 15 99" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"></path></svg><math xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left left" columnspacing="1.1em"><mtr><mtd><mrow><mi>k</mi><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>&lt;</mo><mn>2</mn></mrow></mtd></mtr><mtr><mtd><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>≥</mo><mn>2</mn></mrow></mtd></mtr></mtable></math></span></div>
 <div class="fields">
 <label>k<input autocomplete="off" maxlength="60" name="k" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="factor"><legend>Problem 5</legend>
-<p>Find lim x→5 of (x² − 25)/(x − 5).</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>5</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(x^2-25)/(x-5)"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="radical"><legend>Problem 6</legend>
-<p>Find lim x→0 of (√(x + 4) − 2)/x.</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(sqrt(x+4)-2)/x"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="infinity"><legend>Problem 7</legend>
-<p>Find lim x→∞ of (9x² − 1)/(3x² + x + 2).</p>
+<p>Evaluate the limit.</p><div class="equation limit-display"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>∞</mn></mrow></munder></math><span class="limit-inline-math" data-notation="(9x^2-1)/(3x^2+x+2)"></span></div>
 <div class="fields">
 <label>Limit (number or fraction)<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
 <fieldset data-assessment="asymptote"><legend>Problem 8</legend>
-<p>For f(x) = 2/(x + 3) − 4, find the asymptotes and the right-hand limit at the vertical asymptote.</p><p class="format-note">Enter the x-coordinate of the vertical asymptote and the y-coordinate of the horizontal asymptote.</p>
+<p>Find the asymptotes and the right-hand limit at the vertical asymptote.</p><div class="equation" data-notation="f(x)=2/(x+3)-4"></div><p class="format-note">Enter the x-coordinate of the vertical asymptote and the y-coordinate of the horizontal asymptote.</p>
 <div class="fields">
 <label>x =<input autocomplete="off" maxlength="60" name="h" required="" spellcheck="false"/></label>
 <label>y =<input autocomplete="off" maxlength="60" name="k" required="" spellcheck="false"/></label>
@@ -95,10 +123,19 @@
 <option value="+inf">+∞</option>
 <option value="-inf">−∞</option></select></label></div>
 <p class="feedback" role="status"></p></fieldset>
+
+<fieldset data-assessment="extension-analysis"><legend>Problem 9 — A removable hole and a pole</legend><p>Analyse f(x) = <span data-notation="((x-2)(2x+3))/((x-2)(x+1))"></span>. Find the hole height at x = 2, the vertical asymptote, its left-hand infinite limit and the horizontal asymptote. Write the original domain in your notebook.</p><div class="fields"><label>Hole height<input autocomplete="off" maxlength="60" name="hole" required="" spellcheck="false"/></label><label>Vertical asymptote x =<input autocomplete="off" maxlength="60" name="vertical" required="" spellcheck="false"/></label><label>Left-hand limit<select name="left" required=""><option value="">Choose…</option><option value="+inf">+∞</option><option value="-inf">−∞</option></select></label><label>Horizontal asymptote y =<input autocomplete="off" maxlength="60" name="horizontal" required="" spellcheck="false"/></label></div><p class="feedback" role="status"></p></fieldset>
+
+<fieldset data-assessment="continuity-joins"><legend>Problem 10 — Find both parameters</legend><p>Find a and b for continuity, and give f(2). Show the two joining equations in your notebook.</p><div class="equation limit-cases"><span aria-label="Piecewise function" class="limit-case-layout" role="group"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo></math><svg aria-hidden="true" class="limit-case-brace" focusable="false" preserveaspectratio="none" viewbox="0 0 16 100"><path d="M15 1 C5 1 8 16 8 33 C8 45 6 49 1 50 C6 51 8 55 8 67 C8 84 5 99 15 99" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"></path></svg><math xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left left" columnspacing="1.1em"><mtr><mtd><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>≤</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></mtd><mtd><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>4</mn></mrow></mtd></mtr><mtr><mtd><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>≥</mo><mn>4</mn></mrow></mtd></mtr></mtable></math></span></div><div class="fields"><label>Slope a<input autocomplete="off" maxlength="60" name="a" required="" spellcheck="false"/></label><label>Intercept b<input autocomplete="off" maxlength="60" name="b" required="" spellcheck="false"/></label><label>f(2)<input autocomplete="off" maxlength="60" name="middle" required="" spellcheck="false"/></label></div><p class="feedback" role="status"></p></fieldset>
+
+<fieldset data-assessment="transfer-quotient"><legend>Problem 11 — A difference quotient without a method given</legend><p>Let <span class="limit-inline-math" data-notation="f(x)=1/(x+1)"></span>. Simplify <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math> for h ≠ 0. Express the quotient in the form <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>C</mi></mrow><mrow><mn>4</mn><mo>(</mo><mi>h</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mfrac></math> and enter the constant C. Then find the limit as h approaches zero.</p><div class="fields"><label>Constant C<input autocomplete="off" maxlength="60" name="coefficient" required="" spellcheck="false"/></label><label>Limit<input autocomplete="off" maxlength="60" name="limit" required="" spellcheck="false"/></label></div><p class="feedback" role="status"></p></fieldset>
+
 <button class="primary" type="submit">Submit assessment</button>
-<p class="feedback" id="assessment-result" role="status"></p></form></section>
+<p class="feedback" id="assessment-result" role="status"></p></form>
+
+</section>
+
 <div class="lesson-end">
 <p aria-live="polite" id="lesson-completion">Progress is saved automatically.</p>
 <a class="secondary" href="limits-4.html">← Previous lesson</a>
 <a class="primary" href="index.html">All courses →</a></div></main></div></body></html>
-

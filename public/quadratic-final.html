@@ -3,6 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Final assessment | Axion</title>
 <link href="assets/course.css" rel="stylesheet"/>
@@ -14,11 +32,14 @@
 <script defer="" src="assets/expression.js"></script>
 <script defer="" src="assets/math-field.js"></script>
 <script defer="" src="assets/course-notebook-ui.js"></script>
-<script defer="" src="assets/course.js"></script>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/><script defer="" src="assets/workshop-math.js"></script><script defer="" src="assets/notebook-notation.js"></script><script defer="" src="assets/quadratic-foundations.js"></script><script defer="" src="assets/quadratic-course-tools.js"></script><script defer="" src="assets/course.js"></script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
 </head>
-<body data-lesson="quadratic-final" data-page="lesson">
+<body data-lesson="quadratic-final" data-page="lesson" class="axion-interface">
 <header id="course-header"></header>
-<div class="lesson-shell">
+<div class="lesson-shell ax-learning-shell">
 <aside class="course-sidebar">
 <a class="back-link" href="index.html">← All courses</a>
 <details class="course-outline" open="">
@@ -52,12 +73,12 @@
 <div class="breadcrumb"><a href="index.html">Algebra</a> / Quadratic functions and equations</div>
 <p class="eyebrow">Course assessment</p>
 <h1>Final assessment</h1>
-<p class="lead">Demonstrate what you have learned across the whole course. This assessment has ten independent problems.</p>
+<p class="lead">Ten independent problems covering the skills of all five lessons. Use the notebook for your reasoning; the final assessment checks your submitted mathematical answers.</p>
 <div class="prerequisites"><strong>Before starting:</strong> Complete the five lessons. <a href="applications.html">Previous lesson</a>.</div>
 <p class="connection-status" id="connection-status" role="status">
 </p>
 </div>
-<div class="definition">
+<div class="quad-intro"><strong>Before you begin</strong><p>Use the assessment to identify topics you need to review. You should be able to determine a quadratic’s vertex, change its algebraic form, solve an equation, describe a solution set and interpret a model. The questions are independent; you can return to any question before submitting.</p><div class="quad-actions"><a href="quadratic.html">Functions</a><a href="completing-square.html">Completing the square</a><a href="quadratic-equations.html">Equations</a><a href="quadratic-inequalities.html">Inequalities</a><a href="applications.html">Applications</a></div></div><div class="definition">
 <h3>Writing solution sets</h3>
 <p>Use parentheses for excluded endpoints and square brackets for included endpoints: (−2, 3) and [−2, 3]. Write <code>inf</code> or ∞ for infinity (always use a parenthesis). Join separate intervals with <code>U</code>. For a single point write <code>{2}</code>; for no solution write <code>empty</code>; for all real numbers write <code>all</code>. Use <code>sqrt(3)</code> for √3.</p>
 </div>
@@ -70,7 +91,7 @@
 <form id="assessment-form">
 <fieldset data-assessment="vertex">
 <legend>1. Vertex</legend>
-<p>Find the vertex of 2x² + 8x + 11.</p><p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p>
+<p>Find the vertex of 2x² + 8x + 11.</p><p class="format-note">Enter the coordinates h and k separately.</p>
 <div class="fields">
 <label>h (vertex x)<input autocomplete="off" maxlength="60" name="h" required="" spellcheck="false"/></label>
 <label>k (vertex y)<input autocomplete="off" maxlength="60" name="k" required="" spellcheck="false"/></label>
@@ -90,7 +111,7 @@
 </fieldset>
 <fieldset data-assessment="square">
 <legend>3. Complete the square</legend>
-<p>Rewrite x² + 7x + 10 in the form (x − h)² + k.</p><p class="format-note">Enter the two coordinates separately; write the y-intercept as a height if requested.</p>
+<p>Rewrite x² + 7x + 10 in the form (x − h)² + k.</p><p class="format-note">In (x − h)² + k, enter h with its actual sign and enter k. Fractions are accepted.</p>
 <div class="fields">
 <label>h (vertex x)<input autocomplete="off" maxlength="60" name="h" required="" spellcheck="false"/></label>
 <label>k (vertex y)<input autocomplete="off" maxlength="60" name="k" required="" spellcheck="false"/></label>
@@ -184,4 +205,3 @@
 </div>
 </body>
 </html>
-

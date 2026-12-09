@@ -1,0 +1,37 @@
+/* Differential Calculus uses the analytical-course reading layout. */
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .lesson-section, :is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) [id^="problem-"], .limit-problem-index { scroll-margin-top: 92px; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .lesson-main { line-height: 1.65; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) math { font-family: 'Cambria Math', Cambria, 'STIX Two Math', serif; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .equation { line-height: 1.45; padding: 12px 4px; overflow-x: auto; overflow-wrap: normal; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .equation math { font-size: 1.25rem; math-style: normal; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-inline-math math { font-size: 1.06em; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem > p.limit-task-level { font-size: .75rem; letter-spacing: .045em; font-weight: 600; margin-top: 12px; margin-bottom: 4px; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem > p { font-weight: 400; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem > .equation, :is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) fieldset > .equation { background: var(--subtle); border-radius: 6px; margin-top: 10px; margin-bottom: 14px; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 14px; align-items: start; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .fields label { line-height: 1.4; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .fields .math-toolbar { display: none; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .fields .math-editor:focus-within .math-toolbar { display: flex; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .math-editor .math-run { min-height: 1.35em; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .math-editor .math-surface { min-height: 43px; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .math-editor .math-run:focus { background: var(--accent-soft); }
+body[data-module="practice"]:is([data-lesson^="derivative-"], [data-lesson^="integral-"]) .lesson-main > .limit-problem-index { display: block !important; }
+body[data-module="practice"]:is([data-lesson^="derivative-"], [data-lesson^="integral-"]) .limit-practice-group > h2 { display: block !important; font-size: 1.15rem; margin: 20px 0 14px; }
+@media(max-width: 600px){ .limit-problem-index{padding:12px;} .limit-index-entry{padding:9px;} :is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .equation math{font-size:1.05rem;} .limit-index-head h2{font-size:1rem;} .limit-task-graph svg text{font-size:16px;} }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem > .quad-notebook { margin: 14px 20px; }
+:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem > p.limit-reason-prompt { font-weight: 400; }
+@media(max-width:520px){:is(body[data-lesson^="derivative-"], body[data-lesson^="integral-"]) .limit-problem > .quad-notebook{margin-inline:12px;}}
+.diff-comparison { stroke: #b57924; stroke-width: 2.3; stroke-dasharray: 7 4; fill: none; stroke-linecap: round; }
+.diff-optional { margin: 24px 0; }
+.diff-optional h3 { margin-top: 0; }
+.diff-problem .limit-figure svg { max-height: 340px; }
+.diff-part-check { margin: 10px 0 8px; }
+.diff-part-check .secondary { padding: 6px 10px; font-size: .82rem; }
+.diff-part-results { margin: 8px 0; padding-left: 20px; font-size: .85rem; }
+.diff-part-results:empty { display: none; }
+.diff-part-results .good { color: var(--good); }
+.diff-part-results .bad { color: var(--bad); }
+.diff-problem .fields input[data-interval] { font-family: Cambria, Georgia, serif; }
+.diff-problem .limit-reason-prompt { margin-bottom: 8px; }
+
+.diff-circle { max-width: 460px; margin-inline: auto; }
