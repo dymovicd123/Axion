@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam center | Axion</title>
+<link rel="stylesheet" href="assets/course.css"><link rel="stylesheet" href="assets/math-field.css"><link rel="stylesheet" href="assets/quadratic-foundations.css?v=20261209-fix1"><link rel="stylesheet" href="assets/vectors.css"><link rel="stylesheet" href="assets/axion-design.css"><link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1"><link rel="stylesheet" href="assets/exam-center.css?v=20261209-revision">
+<script defer src="assets/expression.js"></script><script defer src="assets/math-field.js"></script><script defer src="assets/workshop-math.js"></script><script defer src="assets/vector-symbolic.js"></script><script defer src="assets/notebook-notation.js"></script><script defer src="assets/quadratic-foundations.js"></script><script defer src="assets/exam-diagrams.js"></script><script defer src="assets/exam-center.js?v=20261209-revision"></script><script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-page="exams" class="axion-interface">
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">A</span>Axion</a><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Courses</a><a href="exam-center.html" aria-current="page">Exam center</a><a href="course-progress.html?view=review">Review</a><a href="course-progress.html">Progress</a></nav><button class="theme-toggle" id="exam-theme" type="button">Dark mode</button></div></header>
+<main class="exam-shell" id="exam-app" aria-live="polite"><p>Loading exam center…</p></main>
+<section id="exam-print" aria-hidden="true"></section>
+</body></html>

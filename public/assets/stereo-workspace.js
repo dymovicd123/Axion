@@ -240,7 +240,7 @@
                     }
                     view = v;
                     fallback.dispose?.();
-                    content.querySelector('#renderer-status').textContent = 'WebGL · Three.js';
+                    content.querySelector('#renderer-status').textContent = v.fallback ? 'Three.js · SVG renderer' : 'WebGL · Three.js';
                     drawScene();
                 }).catch(() => {
                     if (host.isConnected)

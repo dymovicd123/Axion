@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Triple product and volumes | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+<script defer="" src="assets/course-vectors-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/vector-math.js">
+</script>
+<script defer="" src="assets/vector-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+<link rel="stylesheet" href="assets/visual-lessons.css?v=20261209-fix1">
+<script defer src="assets/visual-lessons.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="vectors-6" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Vectors and coordinate geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="vectors-1.html">
+        1. Points, vectors and coordinates
+       </a>
+</li>
+<li>
+<a href="vectors-2.html">
+        2. Vector operations and linear combinations
+       </a>
+</li>
+<li>
+<a href="vectors-3.html">
+        3. Dot product, angles and projections
+       </a>
+</li>
+<li>
+<a href="vectors-4.html">
+        4. Coordinates and lines in space
+       </a>
+</li>
+<li>
+<a href="vectors-5.html">
+        5. Cross product, area and planes
+       </a>
+</li>
+<li class="current">
+<a href="vectors-6.html">
+        6. Triple product and volumes
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#volume">
+         Base area times perpendicular height
+        </a>
+<a href="#coplanarity">
+         Coplanarity and tetrahedra
+        </a>
+<a href="#design">
+         Design with fixed volume
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="vectors-final.html">
+        Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="7" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Vectors and coordinate geometry / Lesson 6
+     </p>
+<h1>
+      Triple product and volumes
+     </h1>
+<p class="lead">
+      Turn three spatial vectors into a solid. The scalar triple product connects orientation, area, perpendicular height and volume.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+
+
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Compute and interpret the scalar triple product; find tetrahedron volume and design distinct solids with the same volume.
+     </p>
+</div>
+<section class="lesson-section" id="volume">
+<h2>
+      1. Base area times perpendicular height
+     </h2>
+<div class="vector-theory">
+<p>
+       A parallelepiped is the solid generated by three adjacent edge vectors u, v and w, all starting at O. Its eight vertices are O, u, v, w, u + v, u + w, v + w and u + v + w. A slanted edge w is not generally the perpendicular height.
+      </p>
+<div class="vector-scene" data-config='{"u": [2, 0, 1], "v": [0, 3, 0], "w": [1, 1, 3], "extent": 6}' data-vector-scene="solid">
+</div>
+<p>
+       The base spanned by u and v has area ‖u × v‖. Project w onto its normal n = u × v: the perpendicular height is |w · n| / ‖n‖. Multiplying the base area by this height cancels ‖n‖.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+          V
+         </mi>
+<mo>
+          =
+         </mo>
+<mo>
+          |
+         </mo>
+<mo>
+          (
+         </mo>
+<mi>
+          u
+         </mi>
+<mo>
+          ×
+         </mo>
+<mi>
+          v
+         </mi>
+<mo>
+          )
+         </mo>
+<mo>
+          ·
+         </mo>
+<mi>
+          w
+         </mi>
+<mo>
+          |
+         </mo>
+</mrow>
+</math>
+</div>
+<p>
+       The cross product alone gives
+       <strong>
+        area
+       </strong>
+       , not volume. The scalar triple product gives signed volume; the absolute value gives geometric volume. Swapping two edges reverses the sign, but preserves volume. A cube of the same volume has side length ∛V, though the parallelepiped need not be a cube.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Example — an oblique solid
+       </h3>
+<p>
+        u = ⟨2, 0, 1⟩, v = ⟨0, 3, 0⟩, w = ⟨1, 1, 3⟩. Then u × v = ⟨−3, 0, 6⟩, so the signed volume is −3 + 18 = 15. The base area is 3√5 and perpendicular height is √5; their product is 15.
+       </p>
+</div>
+<div class="worked limit-worked"><h3>Working with a parameter</h3><p>Adding a multiple of either base vector to w does not change the signed triple product: n · (w + a u + b v) = n · w because n · u = n · v = 0. This explains why shearing a solid parallel to its base preserves volume.</p></div></div>
+
+<details class="visual-lesson" data-visual-lesson="vectors" id="visual-explanation" open>
+<summary><span class="visual-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span class="visual-heading"><strong>Video explanation: Cross product and the volume of a solid</strong><small>Visual explanation · 55 seconds · 5 chapters</small></span></summary>
+<div class="visual-body"><p>Connect the cross product, perpendicular height and volume; then shear the solid. Pause, replay or jump to any chapter. This video is optional and has no audio.</p>
+<video controls playsinline preload="metadata" poster="videos/visual-vectors.jpg" aria-label="Cross product and the volume of a solid"><source src="videos/visual-vectors.mp4" type="video/mp4"/>Your browser cannot play this video. Read the transcript below.</video>
+<p class="visual-media-fallback" role="status" hidden>Video could not be played. <a href="videos/visual-vectors.mp4" target="_blank" rel="noopener">Open the MP4 directly</a> or read the explanation below.</p>
+<div class="visual-chapters" aria-label="Video chapters"><button type="button" data-start="0.00">0:00 · Build the base</button><button type="button" data-start="11.25">0:11 · Use the normal</button><button type="button" data-start="22.50">0:22 · Add a third edge</button><button type="button" data-start="33.75">0:33 · Multiply area by height</button><button type="button" data-start="45.00">0:45 · Shear without changing volume</button></div>
+<details class="visual-transcript"><summary>Read the explanation</summary><ol><li><strong>Build the base.</strong> Two nonparallel vectors form a parallelogram. Its area is the magnitude of their cross product. The base area is 6 square units.</li><li><strong>Use the normal.</strong> The cross product is perpendicular to both base edges. Its magnitude is the base area; the arrow in the picture is scaled. The normal tells us which direction measures height.</li><li><strong>Add a third edge.</strong> The third vector w = (1, 0, 2) is slanted. The perpendicular height is 2, not the length of w. Only the perpendicular component contributes to volume.</li><li><strong>Multiply area by height.</strong> The area and height formulas combine into the scalar triple product. The absolute value removes the orientation sign.</li><li><strong>Shear without changing volume.</strong> Change w to (2, 1, 2). The top face moves parallel to the base. The normal component remains 2. Same base and perpendicular height, same volume.</li></ol></details></div></details>
+<form class="exercise limit-problem vector-problem" data-exercise="volume" id="problem-volume">
+<div class="exercise-head">
+<h3>
+        From area and height to volume
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        u = ⟨2, 0, 1⟩, v = ⟨0, 3, 0⟩, w = ⟨0, 2, 2⟩. Find base area, perpendicular height and volume.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Base area
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Height
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Find the cross product first, then dot it with w. Height is not ‖w‖.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="orientation" id="problem-orientation">
+<div class="exercise-head">
+<h3>
+        Change orientation without changing volume
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        The scalar triple product (u × v) · w = −18. Find the volume and the signed triple product (v × u) · w.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Reversed signed triple product
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        The sign describes orientation, not a negative physical volume.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="symbolic-volume" id="problem-symbolic-volume"><div class="exercise-head"><h3>Change the shape without changing the volume</h3><span class="exercise-state"></span></div><p class="limit-task-level">Symbolic reasoning</p><div class="vector-task"><p>Let u = ⟨2, 0, 1⟩, v = ⟨0, 3, 0⟩ and w = ⟨t, s, t/2 + 2⟩. Find the normal u × v and the signed triple product for every real t and s. Explain in the text line why changing either parameter does not change the volume.</p><p class="small">Use the notebook to define named vectors, carry out the operations and write your result. In the answer, use the variable letters shown in the question; vector components can contain fractions and algebraic expressions.</p></div><div class="fields vector-fields"><label class="vector-symbolic-field">Base normal<input autocomplete="off" data-vector-line="true" maxlength="60" name="a1" required="" spellcheck="false" type="text"/></label><label class="vector-symbolic-field">Signed triple product<input autocomplete="off" data-vector-line="true" maxlength="60" name="a2" required="" spellcheck="false" type="text"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Calculate the normal first. When taking its dot product with w, collect the t terms; the y-component has coefficient zero.</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form></section>
+<section class="lesson-section" id="coplanarity">
+<h2>
+      2. Coplanarity and tetrahedra
+     </h2>
+<div class="vector-theory">
+<p>
+       If u and v are nonparallel, the triple product is zero exactly when w lies in their plane. The perpendicular height vanishes. If u and v are already parallel, the triple product is zero for every w; the three vectors cannot span space.
+      </p>
+<p>
+       The tetrahedron with vertices O, u, v, w has base triangle area ½‖u × v‖ and height equal to the parallelepiped height. The pyramid formula gives one third of base area times height, hence one sixth of the parallelepiped volume.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<msub>
+<mi>
+           V
+          </mi>
+<mi>
+           tetrahedron
+          </mi>
+</msub>
+<mo>
+          =
+         </mo>
+<mfrac>
+<mrow>
+<mo>
+            |
+           </mo>
+<mo>
+            (
+           </mo>
+<mi>
+            u
+           </mi>
+<mo>
+            ×
+           </mo>
+<mi>
+            v
+           </mi>
+<mo>
+            )
+           </mo>
+<mo>
+            ·
+           </mo>
+<mi>
+            w
+           </mi>
+<mo>
+            |
+           </mo>
+</mrow>
+<mrow>
+<mn>
+            6
+           </mn>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+<div class="worked limit-worked">
+<h3>
+        Example — recover a missing coordinate
+       </h3>
+<p>
+        Let u = ⟨1, 0, 1⟩ and v = ⟨0, 2, 0⟩. Their normal is ⟨−2, 0, 2⟩. For w = ⟨3, 4, k⟩, coplanarity requires −6 + 2k = 0, giving k = 3.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem" data-exercise="coplanar" id="problem-coplanar">
+<div class="exercise-head">
+<h3>
+        Force three vectors into a plane
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        u = ⟨1, 2, 0⟩, v = ⟨0, 1, 1⟩, w = ⟨2, 1, k⟩. Find k for zero volume.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        k
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Set the signed triple product to zero.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="tetra" id="problem-tetra">
+<div class="exercise-head">
+<h3>
+        Volume from four points
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        A = (1, 1, 1), B = (3, 1, 1), C = (1, 4, 1), D = (2, 2, 5). Find the tetrahedron volume.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use three edges from the same vertex and divide by 6.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="design">
+<h2>
+      3. Design with fixed volume
+     </h2>
+<div class="vector-theory">
+<p>
+       Adding any vector parallel to the base to w changes the top face position but not the perpendicular height. Algebraically, (u × v) · (w + a u + b v) = (u × v) · w, since the normal is perpendicular to both base directions. This is the reason shearing a solid parallel to its base preserves volume.
+      </p>
+<div class="vector-note">
+       The laboratory asks you to use that invariant to construct two genuinely different solids. Calculate the normal and the volume constraint first. The 3D models show your own edge choices; they are a geometric check, not a replacement for the calculation.
+      </div>
+</div>
+<form class="exercise limit-problem vector-problem" data-exercise="shear" id="problem-shear">
+<div class="exercise-head">
+<h3>
+        Find the missing edge coordinate
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Challenge
+      </p>
+<div class="vector-task">
+<p>
+        u = ⟨2, 0, 1⟩, v = ⟨0, 3, 0⟩, w = ⟨2, 0, z⟩. Find z so that the signed volume is +18.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        z
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use the normal and the signed volume, not the length of w.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="volume-design" id="problem-volume-design">
+<div class="exercise-head">
+<h3>
+        Design two equal-volume solids
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Lab
+      </p>
+<div class="vector-task">
+<p>
+        Use the fixed base u = ⟨2, 0, 1⟩, v = ⟨0, 3, 0⟩. Design two solids of signed volume +12. Choose two different top-edge vectors w₁ and w₂ with integer components between −4 and 4, and different x-components. Give your calculated base area and common perpendicular height. Inspect both 3D constructions and compare with an equal-volume cube.
+       </p>
+<div class="vector-lab-intro"><strong>What you are designing</strong><p>Keep the base fixed. Choose two different top edges (integer coordinates from −4 to 4), each with signed triple product +12. The top edge is not the perpendicular height.</p><p><strong>1.</strong> Calculate or place the endpoints. <strong>2.</strong> Inspect the shapes and record measurements. <strong>3.</strong> Use the notebook to calculate the base area and common height; enter these below the model.</p></div></div>
+<div class="fields vector-fields volume-fields">
+<fieldset class="vector-edge-group">
+<legend>
+         Construction A — top edge
+        </legend>
+<label>
+         w₁ x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         w₁ y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         w₁ z
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</fieldset>
+<fieldset class="vector-edge-group">
+<legend>
+         Construction B — top edge
+        </legend>
+<label>
+         w₂ x
+         <input autocomplete="off" maxlength="60" name="a4" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         w₂ y
+         <input autocomplete="off" maxlength="60" name="a5" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         w₂ z
+         <input autocomplete="off" maxlength="60" name="a6" required="" spellcheck="false" type="text"/>
+</label>
+</fieldset>
+
+</div>
+<div class="vector-scene" data-config='{"u": [2, 0, 1], "v": [0, 3, 0], "extent": 7}' data-vector-scene="design">
+</div><div class="fields vector-fields vector-final-fields"><fieldset class="vector-edge-group vector-final-fields">
+<legend>
+         Calculated geometry
+        </legend>
+<label>
+         Base area
+         <input autocomplete="off" maxlength="60" name="a7" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Common height
+         <input autocomplete="off" maxlength="60" name="a8" required="" spellcheck="false" type="text"/>
+</label>
+</fieldset></div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Exact expressions such as fractions and square roots are accepted. Use the notebook for your calculations.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="volume">
+<legend>
+        Problem 1 — Signed and geometric volume
+       </legend>
+<p>
+        Find the signed triple product and volume for u = ⟨2, 0, 0⟩, v = ⟨0, 4, 0⟩, w = ⟨1, 2, −3⟩.
+       </p>
+<div class="fields vector-fields">
+<label>
+         Signed product
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="coplanar">
+<legend>
+        Problem 2 — Coplanarity
+       </legend>
+<p>
+        u = ⟨2, 0, 0⟩, v = ⟨0, 3, 0⟩. For which k is w = ⟨1, 2, k⟩ coplanar?
+       </p>
+<div class="fields vector-fields">
+<label>
+         k
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="tetra">
+<legend>
+        Problem 3 — Tetrahedron volume
+       </legend>
+<p>
+        Edges from a common vertex are ⟨3, 0, 0⟩, ⟨0, 2, 0⟩ and ⟨1, 1, 5⟩. Find the tetrahedron volume.
+       </p>
+<div class="fields vector-fields">
+<label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="vectors-final.html">
+      Next: Final assessment →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

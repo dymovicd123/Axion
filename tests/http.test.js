@@ -139,10 +139,10 @@ test(
             assert.equal((await step.json()).correct, true);
             assert.equal((await (await request(url + '/api/course/limits-3')).json()).solved, 0);
             const notebookList = await (await request(limits + '/notebooks')).json();
-            assert.equal(notebookList.length, 0);
+            assert.ok(notebookList.some(task => task.id === 'limit-first-hole'));
             const notebookUrl = url + '/api/course/limits-3';
             const items = await (await request(notebookUrl + '/notebooks')).json();
-            assert.equal(items.length, 6);
+            assert.ok(items.some(task => task.id === 'limit-radical-conjugate'));
             const notebook = await request(notebookUrl + '/notebook', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

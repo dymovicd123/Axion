@@ -1,0 +1,1221 @@
+[
+  {
+    "id": "vectors-1",
+    "title": "Points, vectors and coordinates",
+    "practice": {
+      "displacement": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          6,
+          -4
+        ],
+        "feedback": "Subtract P from Q: ⟨6, −4⟩.",
+        "hint": "Use end minus start, not the coordinates of Q.",
+        "fieldHints": {
+          "a1": "Use end minus start, not the coordinates of Q.",
+          "a2": "Use end minus start, not the coordinates of Q."
+        }
+      },
+      "same-arrow": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          0,
+          0
+        ],
+        "feedback": "AB⃗ = ⟨3, −2⟩, so D = C + ⟨3, −2⟩ = (0, 0).",
+        "hint": "First find the common displacement; then add it to C.",
+        "fieldHints": {
+          "a1": "First find the common displacement; then add it to C.",
+          "a2": "First find the common displacement; then add it to C."
+        }
+      },
+      "length": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          10
+        ],
+        "feedback": "The displacement is ⟨6, −8⟩; √(36 + 64) = 10.",
+        "hint": "Find the displacement before using Pythagoras.",
+        "fieldHints": {
+          "a1": "Find the displacement before using Pythagoras."
+        }
+      },
+      "normalise": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          0.38461538461538464,
+          -0.9230769230769231
+        ],
+        "feedback": "The magnitude is 13; divide both components by 13.",
+        "hint": "The signs must be preserved. The new magnitude must equal 1.",
+        "fieldHints": {
+          "a1": "The signs must be preserved. The new magnitude must equal 1.",
+          "a2": "The signs must be preserved. The new magnitude must equal 1."
+        }
+      },
+      "recover": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          -2
+        ],
+        "feedback": "A = B − v = (5, −2).",
+        "hint": "Subtract the displacement from the endpoint.",
+        "fieldHints": {
+          "a1": "Subtract the displacement from the endpoint.",
+          "a2": "Subtract the displacement from the endpoint."
+        }
+      },
+      "midpoint": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          6,
+          -5,
+          11.313708498984761
+        ],
+        "feedback": "B = 2M − A = (6, −5), so AB⃗ = ⟨8, −8⟩ and the length is 8√2.",
+        "hint": "The midpoint is half of the displacement from A.",
+        "fieldHints": {
+          "a1": "The midpoint is half of the displacement from A.",
+          "a2": "The midpoint is half of the displacement from A.",
+          "a3": "The midpoint is half of the displacement from A."
+        }
+      },
+      "symbolic-displacement": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "vectorExpression",
+            "expression": "⟨t,2*t⟩"
+          },
+          {
+            "type": "vectorExpression",
+            "expression": "5*t^2"
+          }
+        ],
+        "feedback": "The displacement is ⟨t, 2t⟩; its squared length is t² + 4t² = 5t². The sign of t changes the direction, not the length.",
+        "hint": "Subtract the starting point from the ending point. Square the two components and add. Do not choose a numerical value for t.",
+        "fieldHints": {
+          "a1": "Subtract the starting point from the ending point. Square the two components and add. Do not choose a numerical value for t.",
+          "a2": "Subtract the starting point from the ending point. Square the two components and add. Do not choose a numerical value for t."
+        }
+      }
+    },
+    "assessment": {
+      "components": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -4,
+          6
+        ],
+        "feedback": "Subtract start from end.",
+        "hint": "Use Q − P.",
+        "fieldHints": {
+          "a1": "Use Q − P.",
+          "a2": "Use Q − P."
+        }
+      },
+      "unit": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -0.47058823529411764,
+          -0.8823529411764706
+        ],
+        "feedback": "The length is 17.",
+        "hint": "Divide by the magnitude.",
+        "fieldHints": {
+          "a1": "Divide by the magnitude.",
+          "a2": "Divide by the magnitude."
+        }
+      },
+      "endpoint": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          4,
+          3
+        ],
+        "feedback": "Add components to the start.",
+        "hint": "Use A + v.",
+        "fieldHints": {
+          "a1": "Use A + v.",
+          "a2": "Use A + v."
+        }
+      }
+    }
+  },
+  {
+    "id": "vectors-2",
+    "title": "Vector operations and linear combinations",
+    "practice": {
+      "sum": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          2,
+          2,
+          -6,
+          8
+        ],
+        "feedback": "Add or subtract corresponding components.",
+        "hint": "The subtraction reverses every component of v.",
+        "fieldHints": {
+          "a1": "The subtraction reverses every component of v.",
+          "a2": "The subtraction reverses every component of v.",
+          "a3": "The subtraction reverses every component of v.",
+          "a4": "The subtraction reverses every component of v."
+        }
+      },
+      "path": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          12,
+          0
+        ],
+        "feedback": "Lengths 3 + 4 + 5 = 12; the start and end coincide.",
+        "hint": "Sum lengths for distance; subtract the starting point from the ending point for net displacement.",
+        "fieldHints": {
+          "a1": "Sum lengths for distance; subtract the starting point from the ending point for net displacement.",
+          "a2": "Sum lengths for distance; subtract the starting point from the ending point for net displacement."
+        }
+      },
+      "scale": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -7,
+          -7
+        ],
+        "feedback": "2u = ⟨2, −4⟩; 3v = ⟨9, 3⟩. Subtraction gives ⟨−7, −7⟩.",
+        "hint": "Scale each vector before subtracting.",
+        "fieldHints": {
+          "a1": "Scale each vector before subtracting.",
+          "a2": "Scale each vector before subtracting."
+        }
+      },
+      "parallel": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -3,
+          15
+        ],
+        "feedback": "The x component fixes −3, so k = (−3)(−5) = 15.",
+        "hint": "The same multiplier must work in both components.",
+        "fieldHints": {
+          "a1": "The same multiplier must work in both components.",
+          "a2": "The same multiplier must work in both components."
+        }
+      },
+      "coefficients": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          3.3333333333333335,
+          2.3333333333333335
+        ],
+        "feedback": "2a + b = 9 and a − b = 1, giving a = 10/3 and b = 7/3.",
+        "hint": "Write one equation for each component.",
+        "fieldHints": {
+          "a1": "Write one equation for each component.",
+          "a2": "Write one equation for each component."
+        }
+      },
+      "route": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          2,
+          1,
+          1,
+          3
+        ],
+        "feedback": "The component equations 2a − b = −1 and a + 2b = 7 give a = 1, b = 3. W = (2, 1).",
+        "hint": "The first leg must be parallel to u and the remaining displacement parallel to v. Solve 2a − b = −1 and a + 2b = 7.",
+        "fieldHints": {
+          "a1": "The first leg must be parallel to u and the remaining displacement parallel to v. Solve 2a − b = −1 and a + 2b = 7.",
+          "a2": "The first leg must be parallel to u and the remaining displacement parallel to v. Solve 2a − b = −1 and a + 2b = 7.",
+          "a3": "The first leg must be parallel to u and the remaining displacement parallel to v. Solve 2a − b = −1 and a + 2b = 7.",
+          "a4": "The first leg must be parallel to u and the remaining displacement parallel to v. Solve 2a − b = −1 and a + 2b = 7."
+        }
+      },
+      "symbolic-combination": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "vectorExpression",
+            "expression": "⟨2*t+4,t-3⟩"
+          },
+          {
+            "type": "vectorExpression",
+            "expression": "2*t+4"
+          }
+        ],
+        "feedback": "The result is ⟨2t + 2, t + 1⟩ + ⟨2, −4⟩ = ⟨2t + 4, t − 3⟩.",
+        "hint": "Multiply each direction by its coefficient before adding. Subtracting a vector reverses both components.",
+        "fieldHints": {
+          "a1": "Multiply each direction by its coefficient before adding. Subtracting a vector reverses both components.",
+          "a2": "Multiply each direction by its coefficient before adding. Subtracting a vector reverses both components."
+        }
+      }
+    },
+    "assessment": {
+      "sum": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          2,
+          0
+        ],
+        "feedback": "Scale first, then add.",
+        "hint": "Double the second vector.",
+        "fieldHints": {
+          "a1": "Double the second vector.",
+          "a2": "Double the second vector."
+        }
+      },
+      "basis": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          3,
+          2
+        ],
+        "feedback": "a + 2b = 7, 2a − b = 4 gives 3 and 2.",
+        "hint": "Use the component equations.",
+        "fieldHints": {
+          "a1": "Use the component equations.",
+          "a2": "Use the component equations."
+        }
+      },
+      "parallel": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          -0.5
+        ],
+        "feedback": "Both components give −1/2.",
+        "hint": "Compare corresponding nonzero components.",
+        "fieldHints": {
+          "a1": "Compare corresponding nonzero components."
+        }
+      }
+    }
+  },
+  {
+    "id": "vectors-3",
+    "title": "Dot product, angles and projections",
+    "practice": {
+      "dot": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -11,
+          "obtuse"
+        ],
+        "feedback": "−8 − 3 = −11. A negative dot product means an obtuse angle.",
+        "hint": "The sign of cos θ determines the angle type.",
+        "fieldHints": {
+          "a1": "The sign of cos θ determines the angle type.",
+          "a2": "The sign of cos θ determines the angle type."
+        }
+      },
+      "perp": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "12 − 2k = 0, giving k = 6.",
+        "hint": "The dot product must be zero.",
+        "fieldHints": {
+          "a1": "The dot product must be zero."
+        }
+      },
+      "angle": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -0.7071067811865475,
+          135
+        ],
+        "feedback": "The dot product is −6, the magnitudes are 3 and √8, so cos θ = −1/√2 and θ = 135°.",
+        "hint": "Use the lengths, then check whether the angle is obtuse.",
+        "fieldHints": {
+          "a1": "Use the lengths, then check whether the angle is obtuse.",
+          "a2": "Use the lengths, then check whether the angle is obtuse."
+        }
+      },
+      "projection": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          2,
+          4,
+          2,
+          -1
+        ],
+        "feedback": "v · u = 10, u · u = 5; the projection is ⟨2, 4⟩, leaving ⟨2, −1⟩.",
+        "hint": "Use the scalar multiplier (v · u)/(u · u), then subtract.",
+        "fieldHints": {
+          "a1": "Use the scalar multiplier (v · u)/(u · u), then subtract.",
+          "a2": "Use the scalar multiplier (v · u)/(u · u), then subtract.",
+          "a3": "Use the scalar multiplier (v · u)/(u · u), then subtract.",
+          "a4": "Use the scalar multiplier (v · u)/(u · u), then subtract."
+        }
+      },
+      "work": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          7,
+          1.4
+        ],
+        "feedback": "Work = 15 − 8 = 7 J. The distance is 5 m, so the signed component is 7/5 N.",
+        "hint": "The scalar projection uses the length of d, not its squared length.",
+        "fieldHints": {
+          "a1": "The scalar projection uses the length of d, not its squared length.",
+          "a2": "The scalar projection uses the length of d, not its squared length."
+        }
+      },
+      "closest": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          2.2,
+          5.4,
+          3.2,
+          0.8944271909999159
+        ],
+        "feedback": "Q − P = ⟨4, 3⟩. The projection coefficient is 11/5; the foot is (27/5, 16/5) and the distance is 2/√5.",
+        "hint": "Project Q − P onto u, then calculate the length of the perpendicular remainder.",
+        "fieldHints": {
+          "a1": "Project Q − P onto u, then calculate the length of the perpendicular remainder.",
+          "a2": "Project Q − P onto u, then calculate the length of the perpendicular remainder.",
+          "a3": "Project Q − P onto u, then calculate the length of the perpendicular remainder.",
+          "a4": "Project Q − P onto u, then calculate the length of the perpendicular remainder."
+        }
+      },
+      "symbolic-projection": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "vectorExpression",
+            "expression": "⟨(t+3)/2,(t+3)/2⟩"
+          },
+          {
+            "type": "vectorExpression",
+            "expression": "⟨(t-3)/2,(3-t)/2⟩"
+          }
+        ],
+        "feedback": "The parallel component is ⟨(t+3)/2, (t+3)/2⟩. The remainder is ⟨(t−3)/2, (3−t)/2⟩. Its two components sum to zero, so it is perpendicular to v.",
+        "hint": "Use (u · v)/(v · v) times v. The remainder should have dot product zero with v.",
+        "fieldHints": {
+          "a1": "Use (u · v)/(v · v) times v. The remainder should have dot product zero with v.",
+          "a2": "Use (u · v)/(v · v) times v. The remainder should have dot product zero with v."
+        }
+      }
+    },
+    "assessment": {
+      "dot": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          2
+        ],
+        "feedback": "−10 + 12 = 2.",
+        "hint": "Multiply matching components.",
+        "fieldHints": {
+          "a1": "Multiply matching components."
+        }
+      },
+      "orthogonal": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "2k − 12 = 0.",
+        "hint": "Set the dot product to zero.",
+        "fieldHints": {
+          "a1": "Set the dot product to zero."
+        }
+      },
+      "projection": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          3,
+          0
+        ],
+        "feedback": "Projection is ⟨3, 0⟩.",
+        "hint": "The direction is horizontal.",
+        "fieldHints": {
+          "a1": "The direction is horizontal.",
+          "a2": "The direction is horizontal."
+        }
+      }
+    }
+  },
+  {
+    "id": "vectors-4",
+    "title": "Coordinates and lines in space",
+    "practice": {
+      "space-distance": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          4,
+          3,
+          0,
+          5
+        ],
+        "feedback": "The displacement is ⟨4, 3, 0⟩ and its length is 5.",
+        "hint": "Subtract each coordinate, including z.",
+        "fieldHints": {
+          "a1": "Subtract each coordinate, including z.",
+          "a2": "Subtract each coordinate, including z.",
+          "a3": "Subtract each coordinate, including z.",
+          "a4": "Subtract each coordinate, including z."
+        }
+      },
+      "projection": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          -3,
+          0,
+          -2,
+          4
+        ],
+        "feedback": "The xz-plane has y = 0; the distance is |4|.",
+        "hint": "Set only y to zero.",
+        "fieldHints": {
+          "a1": "Set only y to zero.",
+          "a2": "Set only y to zero.",
+          "a3": "Set only y to zero.",
+          "a4": "Set only y to zero."
+        }
+      },
+      "unit3": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          0.2857142857142857,
+          0.42857142857142855,
+          -0.8571428571428571
+        ],
+        "feedback": "Length √49 = 7. Divide each component by 7.",
+        "hint": "Use all three components.",
+        "fieldHints": {
+          "a1": "Use all three components.",
+          "a2": "Use all three components.",
+          "a3": "Use all three components."
+        }
+      },
+      "orthogonal3": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          1
+        ],
+        "feedback": "3 − 4 + k = 0, hence k = 1.",
+        "hint": "Set the three-component dot product to zero.",
+        "fieldHints": {
+          "a1": "Set the three-component dot product to zero."
+        }
+      },
+      "parametric": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          0,
+          3,
+          6
+        ],
+        "feedback": "P + 2d = (0, 3, 6).",
+        "hint": "Use the same t for all components.",
+        "fieldHints": {
+          "a1": "Use the same t for all components.",
+          "a2": "Use the same t for all components.",
+          "a3": "Use the same t for all components."
+        }
+      },
+      "intersection": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          2,
+          7,
+          0,
+          0
+        ],
+        "feedback": "4 − 2t = 0 gives t = 2 and (7, 0, 0).",
+        "hint": "The xy-plane has z = 0.",
+        "fieldHints": {
+          "a1": "The xy-plane has z = 0.",
+          "a2": "The xy-plane has z = 0.",
+          "a3": "The xy-plane has z = 0.",
+          "a4": "The xy-plane has z = 0."
+        }
+      },
+      "symbolic-line": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "vectorExpression",
+            "expression": "⟨2-2*t,-1+4*t,3+t⟩"
+          },
+          {
+            "type": "vectorExpression",
+            "expression": "⟨-2*t,4*t,t⟩"
+          }
+        ],
+        "feedback": "OQ = ⟨2−2t, −1+4t, 3+t⟩ and PQ = ⟨−2t, 4t, t⟩. At t = 0, Q coincides with P.",
+        "hint": "Position is P + t d. Displacement is position minus P.",
+        "fieldHints": {
+          "a1": "Position is P + t d. Displacement is position minus P.",
+          "a2": "Position is P + t d. Displacement is position minus P."
+        }
+      }
+    },
+    "assessment": {
+      "distance": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          3
+        ],
+        "feedback": "√(4 + 4 + 1) = 3.",
+        "hint": "Use all three differences.",
+        "fieldHints": {
+          "a1": "Use all three differences."
+        }
+      },
+      "dot3": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          -4
+        ],
+        "feedback": "4 − 2 − 6 = −4.",
+        "hint": "Multiply corresponding components.",
+        "fieldHints": {
+          "a1": "Multiply corresponding components."
+        }
+      },
+      "line": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          3
+        ],
+        "feedback": "t = 3 satisfies all coordinates.",
+        "hint": "Verify all three coordinates.",
+        "fieldHints": {
+          "a1": "Verify all three coordinates."
+        }
+      }
+    }
+  },
+  {
+    "id": "vectors-5",
+    "title": "Cross product, area and planes",
+    "practice": {
+      "cross": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          6,
+          -3,
+          1
+        ],
+        "feedback": "The components are (2·3 − 0·1, 0·0 − 1·3, 1·1 − 2·0) = ⟨6, −3, 1⟩.",
+        "hint": "Use the cyclic component formula. Check both dot products are zero.",
+        "fieldHints": {
+          "a1": "Use the cyclic component formula. Check both dot products are zero.",
+          "a2": "Use the cyclic component formula. Check both dot products are zero.",
+          "a3": "Use the cyclic component formula. Check both dot products are zero."
+        }
+      },
+      "order": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          -4,
+          10,
+          -8
+        ],
+        "feedback": "Scaling v by 2 doubles the result; swapping the order negates it.",
+        "hint": "Use anti-commutativity and scalar multiplication.",
+        "fieldHints": {
+          "a1": "Use anti-commutativity and scalar multiplication.",
+          "a2": "Use anti-commutativity and scalar multiplication.",
+          "a3": "Use anti-commutativity and scalar multiplication."
+        }
+      },
+      "triangle": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          3.3541019662496847
+        ],
+        "feedback": "AB⃗ × AC⃗ = ⟨−3, 0, 6⟩ with length 3√5; halve it.",
+        "hint": "Use two edges starting at A, then take half the cross-product length.",
+        "fieldHints": {
+          "a1": "Use two edges starting at A, then take half the cross-product length."
+        }
+      },
+      "degenerate": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          -3
+        ],
+        "feedback": "C must be three times B, so k = −3.",
+        "hint": "Zero area means the two edge vectors are parallel.",
+        "fieldHints": {
+          "a1": "Zero area means the two edge vectors are parallel."
+        }
+      },
+      "plane": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          12
+        ],
+        "feedback": "n · P = 2 − 2 + 12 = 12.",
+        "hint": "Substitute the point into the left-hand side.",
+        "fieldHints": {
+          "a1": "Substitute the point into the left-hand side."
+        }
+      },
+      "plane-distance": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          2
+        ],
+        "feedback": "The numerator is |2 − 2 + 6| = 6, and normal length is 3.",
+        "hint": "Divide the absolute plane expression by the normal length.",
+        "fieldHints": {
+          "a1": "Divide the absolute plane expression by the normal length."
+        }
+      },
+      "symbolic-normal": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "vectorExpression",
+            "expression": "⟨6,-3*t,t⟩"
+          },
+          {
+            "type": "vectorExpression",
+            "expression": "0"
+          }
+        ],
+        "feedback": "n = ⟨6, −3t, t⟩; n · u = 6t − 6t = 0 for every t.",
+        "hint": "Compute the components in order. Pay special attention to the middle component; verify by dotting with u.",
+        "fieldHints": {
+          "a1": "Compute the components in order. Pay special attention to the middle component; verify by dotting with u.",
+          "a2": "Compute the components in order. Pay special attention to the middle component; verify by dotting with u."
+        }
+      }
+    },
+    "assessment": {
+      "cross": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          0,
+          3,
+          -6
+        ],
+        "feedback": "Use the cyclic formula.",
+        "hint": "Check perpendicularity.",
+        "fieldHints": {
+          "a1": "Check perpendicularity.",
+          "a2": "Check perpendicularity.",
+          "a3": "Check perpendicularity."
+        }
+      },
+      "area": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "Cross product length 12; triangle area 6.",
+        "hint": "Halve the parallelogram area.",
+        "fieldHints": {
+          "a1": "Halve the parallelogram area."
+        }
+      },
+      "plane": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          -3
+        ],
+        "feedback": "2 − 2 − 3 = −3.",
+        "hint": "Evaluate n · P.",
+        "fieldHints": {
+          "a1": "Evaluate n · P."
+        }
+      }
+    }
+  },
+  {
+    "id": "vectors-6",
+    "title": "Triple product and volumes",
+    "practice": {
+      "volume": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          6.708203932499369,
+          1.7888543819998317,
+          12
+        ],
+        "feedback": "n = ⟨−3, 0, 6⟩, area = 3√5, signed volume = 12, height = 12/(3√5).",
+        "hint": "Find the cross product first, then dot it with w. Height is not ‖w‖.",
+        "fieldHints": {
+          "a1": "Find the cross product first, then dot it with w. Height is not ‖w‖.",
+          "a2": "Find the cross product first, then dot it with w. Height is not ‖w‖.",
+          "a3": "Find the cross product first, then dot it with w. Height is not ‖w‖."
+        }
+      },
+      "orientation": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          18,
+          18
+        ],
+        "feedback": "Take the absolute value for volume; exchanging u and v changes the sign.",
+        "hint": "The sign describes orientation, not a negative physical volume.",
+        "fieldHints": {
+          "a1": "The sign describes orientation, not a negative physical volume.",
+          "a2": "The sign describes orientation, not a negative physical volume."
+        }
+      },
+      "coplanar": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          -3
+        ],
+        "feedback": "u × v = ⟨2, −1, 1⟩. Dot with w: 4 − 1 + k = 0.",
+        "hint": "Set the signed triple product to zero.",
+        "fieldHints": {
+          "a1": "Set the signed triple product to zero."
+        }
+      },
+      "tetra": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          4
+        ],
+        "feedback": "AB⃗ × AC⃗ = ⟨0, 0, 6⟩; AD⃗ = ⟨1, 1, 4⟩; 24/6 = 4.",
+        "hint": "Use three edges from the same vertex and divide by 6.",
+        "fieldHints": {
+          "a1": "Use three edges from the same vertex and divide by 6."
+        }
+      },
+      "shear": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          4
+        ],
+        "feedback": "−3(2) + 6z = 18 gives z = 4.",
+        "hint": "Use the normal and the signed volume, not the length of w.",
+        "fieldHints": {
+          "a1": "Use the normal and the signed volume, not the length of w."
+        }
+      },
+      "volume-design": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        "answer": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          3,
+          6.708203932499369,
+          1.7888543819998317
+        ],
+        "feedback": "The normal is ⟨−3, 0, 6⟩. Both edges must satisfy −3x + 6z = 12. Base area is 3√5 and common perpendicular height is 4/√5. Different x-components produce distinct shears.",
+        "hint": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+        "fieldHints": {
+          "a1": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a2": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a3": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a4": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a5": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a6": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a7": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume.",
+          "a8": "Choose an integer z, solve −3x + 6z = 12 for x, and keep both components within the bounds. The y-component does not change volume."
+        },
+        "vectorModel": "equal-volume"
+      },
+      "symbolic-volume": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "vectorExpression",
+            "expression": "⟨-3,0,6⟩"
+          },
+          {
+            "type": "vectorExpression",
+            "expression": "12"
+          }
+        ],
+        "feedback": "n = ⟨−3, 0, 6⟩ and n · w = −3t + 6(t/2 + 2) = 12. The parameters only change the shear parallel to the base; the perpendicular height is fixed.",
+        "hint": "Calculate the normal first. When taking its dot product with w, collect the t terms; the y-component has coefficient zero.",
+        "fieldHints": {
+          "a1": "Calculate the normal first. When taking its dot product with w, collect the t terms; the y-component has coefficient zero.",
+          "a2": "Calculate the normal first. When taking its dot product with w, collect the t terms; the y-component has coefficient zero."
+        }
+      }
+    },
+    "assessment": {
+      "volume": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -24,
+          24
+        ],
+        "feedback": "Normal ⟨0, 0, 8⟩; signed product −24; volume 24.",
+        "hint": "Distinguish sign from physical volume.",
+        "fieldHints": {
+          "a1": "Distinguish sign from physical volume.",
+          "a2": "Distinguish sign from physical volume."
+        }
+      },
+      "coplanar": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          0
+        ],
+        "feedback": "The triple product is 6k.",
+        "hint": "Set the product to zero.",
+        "fieldHints": {
+          "a1": "Set the product to zero."
+        }
+      },
+      "tetra": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          5
+        ],
+        "feedback": "The parallelepiped volume is 30; divide by 6.",
+        "hint": "Use the scalar triple product.",
+        "fieldHints": {
+          "a1": "Use the scalar triple product."
+        }
+      }
+    }
+  },
+  {
+    "id": "vectors-final",
+    "title": "Final assessment",
+    "practice": {},
+    "assessment": {
+      "components": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          6,
+          -8,
+          10
+        ],
+        "feedback": "Q − P = ⟨6, −8⟩; length 10.",
+        "hint": "Use end minus start.",
+        "fieldHints": {
+          "a1": "Use end minus start.",
+          "a2": "Use end minus start.",
+          "a3": "Use end minus start."
+        }
+      },
+      "combination": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          4,
+          3
+        ],
+        "feedback": "2a − b = 5 and a + b = 7.",
+        "hint": "Solve the simultaneous equations.",
+        "fieldHints": {
+          "a1": "Solve the simultaneous equations.",
+          "a2": "Solve the simultaneous equations."
+        }
+      },
+      "projection": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          1,
+          2,
+          4,
+          -2
+        ],
+        "feedback": "The multiplier is 5/5 = 1.",
+        "hint": "Use the dot product.",
+        "fieldHints": {
+          "a1": "Use the dot product.",
+          "a2": "Use the dot product.",
+          "a3": "Use the dot product.",
+          "a4": "Use the dot product."
+        }
+      },
+      "line": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "feedback": "1 − t = 0, so t = 1.",
+        "hint": "Use the y-coordinate first.",
+        "fieldHints": {
+          "a1": "Use the y-coordinate first.",
+          "a2": "Use the y-coordinate first.",
+          "a3": "Use the y-coordinate first.",
+          "a4": "Use the y-coordinate first."
+        }
+      },
+      "cross": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          2,
+          -4,
+          -1,
+          4.58257569495584
+        ],
+        "feedback": "The cross product is ⟨2, −4, −1⟩ with length √21.",
+        "hint": "Calculate the normal, then its magnitude.",
+        "fieldHints": {
+          "a1": "Calculate the normal, then its magnitude.",
+          "a2": "Calculate the normal, then its magnitude.",
+          "a3": "Calculate the normal, then its magnitude.",
+          "a4": "Calculate the normal, then its magnitude."
+        }
+      },
+      "plane": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          1,
+          0.5773502691896258
+        ],
+        "feedback": "All three points satisfy d = 1; the distance is 1/√3.",
+        "hint": "Divide the absolute plane expression by normal length.",
+        "fieldHints": {
+          "a1": "Divide the absolute plane expression by normal length.",
+          "a2": "Divide the absolute plane expression by normal length."
+        }
+      },
+      "volume": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          6,
+          1
+        ],
+        "feedback": "u × v = ⟨−2, 0, 2⟩; triple product 6. Divide by 6 for the tetrahedron.",
+        "hint": "Cross then dot.",
+        "fieldHints": {
+          "a1": "Cross then dot.",
+          "a2": "Cross then dot."
+        }
+      },
+      "coplanar": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          5
+        ],
+        "feedback": "The normal is ⟨1, −1, 1⟩; 3 − k + 2 = 0.",
+        "hint": "Set the triple product to zero.",
+        "fieldHints": {
+          "a1": "Set the triple product to zero."
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Cross product, area and planes | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+<script defer="" src="assets/course-vectors-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/vector-math.js">
+</script>
+<script defer="" src="assets/vector-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="vectors-5" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Vectors and coordinate geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="vectors-1.html">
+        1. Points, vectors and coordinates
+       </a>
+</li>
+<li>
+<a href="vectors-2.html">
+        2. Vector operations and linear combinations
+       </a>
+</li>
+<li>
+<a href="vectors-3.html">
+        3. Dot product, angles and projections
+       </a>
+</li>
+<li>
+<a href="vectors-4.html">
+        4. Coordinates and lines in space
+       </a>
+</li>
+<li class="current">
+<a href="vectors-5.html">
+        5. Cross product, area and planes
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#cross">
+         An oriented perpendicular vector
+        </a>
+<a href="#area">
+         Area of a parallelogram and a triangle
+        </a>
+<a href="#plane">
+         Plane equations and distance
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="vectors-6.html">
+        6. Triple product and volumes
+       </a>
+</li>
+<li>
+<a href="vectors-final.html">
+        Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="7" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Vectors and coordinate geometry / Lesson 5
+     </p>
+<h1>
+      Cross product, area and planes
+     </h1>
+<p class="lead">
+      Two nonparallel spatial vectors determine a plane. The cross product tells us its normal direction and the area spanned by the vectors.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Compute a cross product, interpret its magnitude, obtain a plane equation and use the normal to measure distance.
+     </p>
+</div>
+<section class="lesson-section" id="cross">
+<h2>
+      1. An oriented perpendicular vector
+     </h2>
+<div class="vector-theory">
+<p>
+       Unlike the dot product, the cross product gives a vector. For two nonparallel vectors u and v, u × v is perpendicular to both. Its direction follows the right-hand rule: curl the fingers of the right hand from u towards v through the smaller angle; the thumb points along u × v. Reversing the order reverses the normal.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+          u
+         </mi>
+<mo>
+          ×
+         </mo>
+<mi>
+          v
+         </mi>
+<mo>
+          =
+         </mo>
+<mo>
+          ⟨
+         </mo>
+<msub>
+<mi>
+           u
+          </mi>
+<mi>
+           y
+          </mi>
+</msub>
+<msub>
+<mi>
+           v
+          </mi>
+<mi>
+           z
+          </mi>
+</msub>
+<mo>
+          −
+         </mo>
+<msub>
+<mi>
+           u
+          </mi>
+<mi>
+           z
+          </mi>
+</msub>
+<msub>
+<mi>
+           v
+          </mi>
+<mi>
+           y
+          </mi>
+</msub>
+<mo>
+          ,
+         </mo>
+<msub>
+<mi>
+           u
+          </mi>
+<mi>
+           z
+          </mi>
+</msub>
+<msub>
+<mi>
+           v
+          </mi>
+<mi>
+           x
+          </mi>
+</msub>
+<mo>
+          −
+         </mo>
+<msub>
+<mi>
+           u
+          </mi>
+<mi>
+           x
+          </mi>
+</msub>
+<msub>
+<mi>
+           v
+          </mi>
+<mi>
+           z
+          </mi>
+</msub>
+<mo>
+          ,
+         </mo>
+<msub>
+<mi>
+           u
+          </mi>
+<mi>
+           x
+          </mi>
+</msub>
+<msub>
+<mi>
+           v
+          </mi>
+<mi>
+           y
+          </mi>
+</msub>
+<mo>
+          −
+         </mo>
+<msub>
+<mi>
+           u
+          </mi>
+<mi>
+           y
+          </mi>
+</msub>
+<msub>
+<mi>
+           v
+          </mi>
+<mi>
+           x
+          </mi>
+</msub>
+<mo>
+          ⟩
+         </mo>
+</mrow>
+</math>
+</div>
+<p>
+       You can derive the components by imposing the two perpendicularity equations and choosing the magnitude ‖u‖‖v‖ sin θ. The component formula also implies u × u = 0 and u × v = −v × u. If two nonzero vectors are parallel, their cross product is zero, not a usable plane normal.
+      </p>
+<div class="vector-scene" data-config='{"u": [2, 0, 1], "v": [0, 3, 0], "extent": 6}' data-vector-scene="base">
+</div>
+<div class="worked limit-worked">
+<h3>
+        Example — calculate and verify
+       </h3>
+<p>
+        u = ⟨2, 0, 1⟩ and v = ⟨0, 3, 0⟩. The three components of the cross product are −3, 0, 6. Check (−3, 0, 6) · u = −6 + 6 = 0 and (−3, 0, 6) · v = 0.
+       </p>
+</div>
+<div class="worked limit-worked"><h3>Working with a parameter</h3><p>A symbolic normal can be checked without choosing sample values. For u = ⟨a, 0, 1⟩ and v = ⟨0, 1, 0⟩, u × v = ⟨−1, 0, a⟩; both dot products vanish identically.</p></div></div>
+<form class="exercise limit-problem vector-problem" data-exercise="cross" id="problem-cross">
+<div class="exercise-head">
+<h3>
+        Find the normal
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<div class="vector-task">
+<p>
+        Compute ⟨1, 2, 0⟩ × ⟨0, 1, 3⟩.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Normal x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Normal y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Normal z
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use the cyclic component formula. Check both dot products are zero.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="order" id="problem-order">
+<div class="exercise-head">
+<h3>
+        Reverse the order
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        If u × v = ⟨2, −5, 4⟩, find (2v) × u.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        z
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use anti-commutativity and scalar multiplication.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="symbolic-normal" id="problem-symbolic-normal"><div class="exercise-head"><h3>A normal for a moving edge</h3><span class="exercise-state"></span></div><p class="limit-task-level">Symbolic reasoning</p><div class="vector-task"><p>Let u = ⟨t, 2, 0⟩ and v = ⟨0, 1, 3⟩. Calculate n = u × v. Then calculate n · u as an expression in t to verify that the cross product is perpendicular to the first edge.</p><p class="small">Use the notebook to define named vectors, carry out the operations and write your result. In the answer, use the variable letters shown in the question; vector components can contain fractions and algebraic expressions.</p></div><div class="fields vector-fields"><label class="vector-symbolic-field">Normal n<input autocomplete="off" data-vector-line="true" maxlength="60" name="a1" required="" spellcheck="false" type="text"/></label><label class="vector-symbolic-field">Dot product n · u<input autocomplete="off" data-vector-line="true" maxlength="60" name="a2" required="" spellcheck="false" type="text"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Compute the components in order. Pay special attention to the middle component; verify by dotting with u.</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form></section>
+<section class="lesson-section" id="area">
+<h2>
+      2. Area of a parallelogram and a triangle
+     </h2>
+<div class="vector-theory">
+<p>
+       The parallelogram with adjacent edges u and v has base length ‖u‖ and perpendicular height ‖v‖ sin θ. Therefore its area equals ‖u × v‖. A triangle with the same two adjacent edges occupies half that area.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+          A
+         </mi>
+<mo>
+          =
+         </mo>
+<mo>
+          ‖
+         </mo>
+<mi>
+          u
+         </mi>
+<mo>
+          ×
+         </mo>
+<mi>
+          v
+         </mi>
+<mo>
+          ‖
+         </mo>
+<mo>
+          ;
+         </mo>
+<msub>
+<mi>
+           A
+          </mi>
+<mi>
+           triangle
+          </mi>
+</msub>
+<mo>
+          =
+         </mo>
+<mfrac>
+<mrow>
+<mo>
+            ‖
+           </mo>
+<mi>
+            u
+           </mi>
+<mo>
+            ×
+           </mo>
+<mi>
+            v
+           </mi>
+<mo>
+            ‖
+           </mo>
+</mrow>
+<mrow>
+<mn>
+            2
+           </mn>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+<p>
+       For planar vectors, embed them in space by setting z = 0. Their cross product points along the z-axis, and the signed z-component is uₓvᵧ − uᵧvₓ. Taking the absolute value gives area.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Example — from points to area
+       </h3>
+<p>
+        A = (1, 1, 0), B = (4, 1, 0), C = (2, 5, 0). vector AB = ⟨3, 0, 0⟩, vector AC = ⟨1, 4, 0⟩, so vector AB × vector AC = ⟨0, 0, 12⟩. Triangle area = 6.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem" data-exercise="triangle" id="problem-triangle">
+<div class="exercise-head">
+<h3>
+        Calculate a triangle area
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        A = (1, 0, 0), B = (3, 0, 1), C = (1, 3, 0). Find the triangle area.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Area
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use two edges starting at A, then take half the cross-product length.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="degenerate" id="problem-degenerate">
+<div class="exercise-head">
+<h3>
+        Detect collinear points
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Challenge
+      </p>
+<div class="vector-task">
+<p>
+        A = (0, 0, 0), B = (2, 1, −1), C = (6, 3, k). Find k for the triangle to have zero area.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        k
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Zero area means the two edge vectors are parallel.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="plane">
+<h2>
+      3. Plane equations and distance
+     </h2>
+<div class="vector-theory">
+<p>
+       A plane through P with nonzero normal n contains exactly those points X whose displacement X − P is perpendicular to n. The equation n · (X − P) = 0 describes all of them. If n = ⟨a, b, c⟩ and P = (x₀, y₀, z₀), then ax + by + cz = n · P.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+          n
+         </mi>
+<mo>
+          ·
+         </mo>
+<mo>
+          (
+         </mo>
+<mi>
+          X
+         </mi>
+<mo>
+          −
+         </mo>
+<mi>
+          P
+         </mi>
+<mo>
+          )
+         </mo>
+<mo>
+          =
+         </mo>
+<mn>
+          0
+         </mn>
+</mrow>
+</math>
+</div>
+<p>
+       When three noncollinear points are given, compute two edge vectors and their cross product to find a normal. Multiplying the entire plane equation by any nonzero constant describes the same plane. For distance from Q to the plane, project Q − P onto the unit normal and take its absolute length.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+          d
+         </mi>
+<mo>
+          =
+         </mo>
+<mfrac>
+<mrow>
+<mo>
+            |
+           </mo>
+<mi>
+            n
+           </mi>
+<mo>
+            ·
+           </mo>
+<mo>
+            (
+           </mo>
+<mi>
+            Q
+           </mi>
+<mo>
+            −
+           </mo>
+<mi>
+            P
+           </mi>
+<mo>
+            )
+           </mo>
+<mo>
+            |
+           </mo>
+</mrow>
+<mrow>
+<mo>
+            ‖
+           </mo>
+<mi>
+            n
+           </mi>
+<mo>
+            ‖
+           </mo>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+<div class="worked limit-worked">
+<h3>
+        Example — from a normal to a plane
+       </h3>
+<p>
+        A plane through P = (1, 2, 0) has n = ⟨2, −1, 3⟩. Then n · P = 0, so 2x − y + 3z = 0. Q = (0, 0, 2) lies at distance 6/√14 from the plane.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem" data-exercise="plane" id="problem-plane">
+<div class="exercise-head">
+<h3>
+        Find the constant in a plane equation
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        A plane has normal ⟨1, −2, 3⟩ and contains P = (2, 1, 4). Find d in x − 2y + 3z = d.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        d
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Substitute the point into the left-hand side.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="plane-distance" id="problem-plane-distance">
+<div class="exercise-head">
+<h3>
+        Distance to a plane
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        Find the distance of Q = (1, 2, 3) from the plane 2x − y + 2z = 0.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Distance
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Divide the absolute plane expression by the normal length.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Exact expressions such as fractions and square roots are accepted. Use the notebook for your calculations.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="cross">
+<legend>
+        Problem 1 — Cross product
+       </legend>
+<p>
+        Find ⟨0, 2, 1⟩ × ⟨3, 0, 0⟩.
+       </p>
+<div class="fields vector-fields">
+<label>
+         x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         z
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="area">
+<legend>
+        Problem 2 — Triangle area
+       </legend>
+<p>
+        Triangle edges from one vertex are ⟨4, 0, 0⟩ and ⟨2, 3, 0⟩. Find its area.
+       </p>
+<div class="fields vector-fields">
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="plane">
+<legend>
+        Problem 3 — Plane constant
+       </legend>
+<p>
+        A plane through (2, −1, 3) has normal ⟨1, 2, −1⟩. Find d in x + 2y − z = d.
+       </p>
+<div class="fields vector-fields">
+<label>
+         d
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="vectors-6.html">
+      Next: Triple product and volumes →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

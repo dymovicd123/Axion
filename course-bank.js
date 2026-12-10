@@ -1,32 +1,57 @@
 const { gradeWorkshop } = require('./revolution-workshop-grade');
 const Algebra = require('./course-algebra');
+const { rationalEquivalent } = require('./course-notebook');
 const Intervals = require('./course-intervals');
 const Model = require('./public/assets/course-model');
 const { inequalities, applications, final } = require('./course-final');
 const limits = require('./course-limits.json');
 const applied = require('./course-applied');
 const revolution = require('./course-revolution');
+const calculus = require('./course-calculus.json');
+const vectors = require('./course-vectors.json');
+const curved = require('./course-curved.json');
+const plane = require('./course-plane.json');
+const PlaneModel = require('./public/assets/plane-model');
+const { gradeCurved } = require('./curved-grade');
+const VectorSymbolic = require('./public/assets/vector-symbolic');
+const MotionMath = require('./public/assets/motion-math');
+const RatesModel = require('./public/assets/rates-model');
 const { completing, equations } = require('./course-quadratics');
 const lesson = {
     id: 'quadratic-1',
     title: 'Quadratic functions',
     practice: {
+        mapping: {
+            keys: ['negative', 'positive', 'zero'], answer: [3, 3, 0],
+            feedback: 'g(−1) = (−1)² − 2(−1) = 3; g(3) = 9 − 6 = 3; g(0) = 0.',
+            fieldHints: { negative: 'Put −1 in parentheses before squaring; subtracting 2(−1) adds 2.', positive: 'Square 3 before subtracting 2 × 3.', zero: 'Replace both occurrences of x with zero.' },
+            hint: 'Replace every x with the indicated input, including the x in −2x.'
+        },
+        differences: {
+            keys: ['first', 'second', 'delta', 'a'], answer: [3, 7, 4, 2],
+            feedback: 'The first differences are 3, 7, 11. The second difference is 4 = 2a, so a = 2.',
+            fieldHints: { first: 'Subtract the first output from the second.', second: 'Subtract the second output from the third.', delta: 'Subtract the first change from the second change.', a: 'For unit input steps the second difference is twice a.' },
+            hint: 'Calculate consecutive changes before comparing those changes.'
+        },
         classify: {
-            keys: ['quadratic'],
-            answer: ['yes'],
+            keys: ['first', 'second', 'quadratic'],
+            answer: [{ type: 'polynomial', coefficients: [4, 3, 1], expanded: true }, { type: 'polynomial', coefficients: [4, 4], expanded: true }, 'yes'],
+            fieldHints: { first: 'Expand (x + 2)(x + 2), then subtract x and collect like terms.', second: 'Expand the square and cancel x². What degree remains?', quadratic: 'The simplified rule must have a nonzero squared term.' },
+            hint: 'Multiply both terms of the first bracket by both terms of the second bracket before collecting terms.',
             feedback: 'Expanding (x + 2)² − x gives x² + 3x + 4, so it is quadratic. In (x + 2)² − x², the squared terms cancel, leaving 4x + 4.'
         },
         table: {
             keys: ['left', 'center', 'right'],
             answer: [1, -1, 1],
+            fieldHints: { left: 'At x = 0 the squared part is (−1)² = 1.', center: 'At x = 1 the squared part is zero.', right: 'The point at x = 2 is as far from the axis as x = 0.' },
             feedback: 'Substitute each x into 2(x − 1)² − 1. The two points at the same distance from x = 1 have the same height.'
         },
         features: {
-            keys: ['h', 'k', 'intercept'], answer: [2, -3, 5], feedback: 'In 2(x − 2)² − 3, the vertex is (2, −3). Set x = 0 to get the y-intercept: 2·4 − 3 = 5.'
+            keys: ['h', 'k', 'intercept'], answer: [2, -3, 5], fieldHints: { h: 'Find the input that makes (x − 2) zero.', k: 'At the vertex the squared part is zero; only the outside constant remains.', intercept: 'Set x = 0 in the original function, not x = h.' }, feedback: 'In 2(x − 2)² − 3, the vertex is (2, −3). Set x = 0 to get the y-intercept: 2·4 − 3 = 5.'
         },
-        standard: { keys: ['h', 'k'], answer: [2, 1], feedback: 'For −x² + 4x − 3, use h = −b/(2a) = 2, then f(2) = −4 + 8 − 3 = 1.' },
+        standard: { keys: ['h', 'k'], answer: [2, 1], fieldHints: { h: 'Use h = −b/(2a) with a = −1 and b = 4, keeping both signs.', k: 'Substitute your calculated vertex input into −x² + 4x − 3.' }, feedback: 'For −x² + 4x − 3, use h = −b/(2a) = 2, then f(2) = −4 + 8 − 3 = 1.' },
         construct: {
-            keys: ['h', 'k', 'a'], answer: [-1, 2, -2], feedback: 'The maximum fixes the vertex (−1, 2). Substituting (1, −6) gives −6 = 4a + 2, so a = −2.'
+            keys: ['h', 'k', 'a'], answer: [-1, 2, -2], fieldHints: { h: 'The maximum is attained at x = −1.', k: 'The maximum output is 2.', a: 'Use the second point: −6 = a(1 − (−1))² + 2. A maximum requires a negative coefficient.' }, feedback: 'The maximum fixes the vertex (−1, 2). Substituting (1, −6) gives −6 = 4a + 2, so a = −2.'
         }
     },
     assessment: {
@@ -64,7 +89,7 @@ function numeric(value) {
         return Number(fraction[1]) / Number(fraction[2]);
     return Algebra.constant(s);
 }
-const lessons = Object.fromEntries([lesson, completing, equations, inequalities, applications, final, ...limits, ...applied, ...revolution].map(item => [item.id, item]));
+const lessons = Object.fromEntries([lesson, completing, equations, inequalities, applications, final, ...limits, ...applied, ...revolution, ...calculus, ...vectors, ...plane, ...curved].map(item => [item.id, item]));
 function getLesson(id = lesson.id) {
     if (!Object.hasOwn(lessons, id))
         throw Error('Unknown lesson.');
@@ -73,6 +98,27 @@ function getLesson(id = lesson.id) {
 function grade(question, submitted) {
     if (!submitted || typeof submitted !== 'object' || Array.isArray(submitted))
         throw Error('Enter an answer.');
+    if (question.planeConstruction) {
+        const construction = PlaneModel.grade(question.planeConstruction, submitted.construction);
+        const answers = grade({...question, planeConstruction: null}, submitted);
+        return {...answers, correct: construction.correct && answers.correct, diagnostic: construction.diagnostic || answers.diagnostic || null};
+    }
+    if (question.curvedModel) return gradeCurved(question.curvedModel, question, submitted, numeric);
+    if (question.vectorModel === 'equal-volume') {
+        const a = question.keys.map(key => numeric(submitted[key]));
+        const w1 = a.slice(0, 3), w2 = a.slice(3, 6);
+        const validEdge = w => w.every(n => Number.isInteger(n) && Math.abs(n) <= 4) && -3*w[0] + 6*w[2] === 12;
+        const distinct = w1[0] !== w2[0];
+        const first = validEdge(w1), second = validEdge(w2) && distinct;
+        const fields = Object.fromEntries(question.keys.map((key, i) => [key, i < 3 ? first : i < 6 ? second : Algebra.close(a[i], i === 6 ? 3*Math.sqrt(5) : 4/Math.sqrt(5))]));
+        const correct = Object.values(fields).every(Boolean);
+        const diagnostic = !first ? 'The first edge must have integer components from −4 to 4 and signed triple product +12.' : !second ? 'Check the second edge: it needs the same positive signed volume and a different x-component.' : !fields.a7 || !fields.a8 ? 'Check the base area and perpendicular height. The length of the top edge is not its perpendicular height.' : null;
+        return { correct, fields, feedback: question.feedback, hint: question.hint, diagnostic };
+    }
+    if (question.ratesInquiry && submitted.format === 'rates-investigation')
+        return RatesModel.grade(question.ratesInquiry, submitted);
+    if (question.motionInquiry && submitted.format === 'investigation')
+        return MotionMath.grade(question.motionInquiry, submitted);
     if (question.rotationWorkshop) return gradeWorkshop(question.rotationWorkshop, submitted, numeric);
     if (question.designModel) {
         const a = numeric(submitted.start), b = numeric(submitted.end), c = numeric(submitted.inner);
@@ -104,10 +150,10 @@ function grade(question, submitted) {
         let correct = false;
         let failed = [];
         if (question.limitModel === 'precision') {
-            if (delta < .03 || delta > .1)
-                failed.push('The radius must be between 0.03 and 0.1.');
-            if (delta >= .03 && delta <= .1 && ((2 + delta) ** 2 > 4.2 + 1e-12 || (2 - delta) ** 2 < 3.8 - 1e-12))
-                failed.push('The input interval extends beyond the permitted output band.');
+            if (delta <= 0)
+                failed.push('The radius must be positive.');
+            else if (delta > Math.sqrt(4.2) - 2 + 1e-12)
+                failed.push('The symmetric input interval extends beyond the upper permitted output. Compare its radius with √4.2 − 2.');
         }
         else if (question.limitModel === 'piecewise') {
             if (Math.abs(m1) <= 1e-8 || Math.abs(m2) <= 1e-8)
@@ -171,6 +217,18 @@ function grade(question, submitted) {
             const expression = expected.variable === 'y' ? (typeof value === 'string' && !/x/i.test(value) ? value.replace(/y/g, 'x') : typeof value === 'number' ? value : '') : value;
             fields[key] = Algebra.equivalent(expression, expected.coefficients, expected.factored, expected.expanded);
         }
+        else if (expected?.type === 'vectorExpression') {
+            fields[key] = VectorSymbolic.equivalent(String(value), expected.expression, true);
+        }
+        else if (expected?.type === 'exactExpression') {
+            fields[key] = VectorSymbolic.constantEquivalent(String(value), expected.expression);
+        }
+        else if (expected?.type === 'rational') {
+            fields[key] = rationalEquivalent(String(value), expected.expression);
+        }
+        else if (expected?.type === 'vertex') {
+            fields[key] = Algebra.vertexEquivalent(value, expected.coefficients);
+        }
         else if (expected?.type === 'interval') {
             fields[key] = Intervals.equivalent(value, expected.value);
         }
@@ -187,7 +245,11 @@ function grade(question, submitted) {
             fields[key] = typeof expected === 'number' ? Algebra.close(numeric(value), expected) : value === expected;
         }
     }
-    return { correct: Object.values(fields).every(Boolean), fields, feedback: question.feedback, hint: question.hint || null };
+    const correct = Object.values(fields).every(Boolean);
+    const diagnostic = !correct && question.fieldHints
+        ? Object.keys(fields).filter(key => !fields[key]).map(key => question.fieldHints[key]).filter(Boolean).join(' ')
+        : null;
+    return { correct, fields, feedback: question.feedback, hint: question.hint || null, ...(diagnostic ? { diagnostic } : {}) };
 }
 function checkPractice(id, answer, lessonId) {
     const lesson = getLesson(lessonId);
@@ -196,6 +258,16 @@ function checkPractice(id, answer, lessonId) {
     return grade(lesson.practice[id], answer);
 }
 function checkPracticeStep(id, key, value, lessonId) {
+    if (typeof lessonId === 'string' && /^(?:(?:derivative|integral)-[1-4]|vectors-[1-6])$/.test(lessonId)) {
+        const lesson = getLesson(lessonId);
+        if (!Object.hasOwn(lesson.practice, id)) throw Error('Unknown exercise.');
+        const question = lesson.practice[id];
+        if (question.vectorModel) throw Error('Check the complete construction.');
+        const index = question.keys.indexOf(key);
+        if (index < 0) throw Error('Unknown answer field.');
+        const result = grade({ keys: [key], answer: [question.answer[index]] }, { [key]: value });
+        return { correct: result.correct, message: result.correct ? 'This step is correct. Continue with the next part.' : question.fieldHints[key] };
+    }
     if (typeof lessonId === 'string' && /^(?:applied|revolution)-[123]$/.test(lessonId)) {
         const lesson = getLesson(lessonId);
         if (!Object.hasOwn(lesson.practice, id)) throw Error('Unknown exercise.');

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Cylinders: sections, capacity and surfaces | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/vectors.css" rel="stylesheet"/>
+  <link href="assets/curved.css" rel="stylesheet"/>
+  <script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+  <script defer="" src="assets/course-curved-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/vector-symbolic.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/curved-model.js">
+  </script>
+  <script defer="" src="assets/curved-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="curved-1" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Geometry of curved solids
+     </summary>
+     <ol class="outline-lessons">
+      <li class="current">
+       <a href="curved-1.html">
+        1. Cylinders: sections, capacity and surfaces
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#sections">
+         Read the geometry of a cylinder
+        </a>
+        <a href="#volume">
+         Volume and capacity
+        </a>
+        <a href="#surface">
+         Unroll the curved surface
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="curved-2.html">
+        2. Cones and frustums: similarity and nets
+       </a>
+      </li>
+      <li>
+       <a href="curved-3.html">
+        3. Spheres and spherical sections
+       </a>
+      </li>
+      <li>
+       <a href="curved-4.html">
+        4. Composite and hollow solids
+       </a>
+      </li>
+      <li>
+       <a href="curved-5.html">
+        5. From geometry to calculus
+       </a>
+      </li>
+      <li>
+       <a href="curved-final.html">
+        6. Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main">
+    <header class="lesson-header">
+     <p class="breadcrumb">
+      Geometry of curved solids / Lesson 1
+     </p>
+     <h1>
+      Cylinders: sections, capacity and surfaces
+     </h1>
+     <p class="lead">
+      A cylinder is formed by rotating a rectangle about one of its sides. Learn to read its dimensions and distinguish material, capacity and area.
+     </p>
+     <p class="feedback" id="connection-status">
+     </p>
+    </header>
+    <div class="limit-entry vector-entry">
+     <strong>
+      Learning goal
+     </strong>
+     <p>
+      Use a section or a net to recover dimensions; calculate volume and exposed surface area.
+     </p>
+     <p>
+      For exact answers, use π and fractions rather than rounding. The mathematical notebook accepts named quantities and exact calculations.
+     </p>
+    </div>
+    <section class="lesson-section" id="sections">
+     <h2>
+      1. Read the geometry of a cylinder
+     </h2>
+     <div class="vector-theory">
+      <p>
+       A right circular cylinder has two congruent circular bases in parallel planes. Its axis joins their centres. The
+       <strong>
+        height
+       </strong>
+       h is the perpendicular distance between the bases; the
+       <strong>
+        radius
+       </strong>
+       r is half the diameter. A cut perpendicular to the axis gives a circle (or a disk if the solid is filled). A plane through the axis gives a rectangle of width 2r and height h. Its diagonal is the hypotenuse of a right triangle.
+      </p>
+      <div class="curved-formula" data-notation="d=sqrt((2r)^2+h^2)">
+      </div>
+      <p>
+       Do not confuse the diagonal of an axial section with a diameter. The diagonal joins points on opposite bases. All the horizontal sections of a cylinder have the same area.
+      </p>
+      <div class="curved-scene" data-curved-scene='{"kind": "cylinder", "r": 3, "h": 8, "section": "axial"}'>
+      </div>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        A cylinder has an axial section 6 cm wide and 8 cm high. Its radius is 3 cm and the section diagonal is √(36 + 64) = 10 cm.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="axial" id="problem-axial">
+      <div class="exercise-head">
+       <h3>
+        Read the axial section
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       The diagonal of an axial rectangle is 13 cm and its height is 12 cm. Find the radius and area of the rectangle.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "cylinder", "r": 2.5, "h": 12, "section": "axial", "labels": false}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Radius (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Section area (cm²)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Find the width before dividing by two.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="chord" id="problem-chord">
+      <div class="exercise-head">
+       <h3>
+        Cut away from the axis
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A cylinder has radius 5 cm and height 7 cm. A plane parallel to its axis is 3 cm from the axis. Find the width and area of the rectangular section.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "cylinder", "r": 5, "h": 7, "section": "chord", "offset": 3, "labels": false}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Section width (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Section area (cm²)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Draw the perpendicular from the centre to the chord.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="volume">
+     <h2>
+      2. Volume and capacity
+     </h2>
+     <div class="vector-theory">
+      <p>
+       Imagine stacking disks of equal area. If the thickness of each disk is Δh, the volume of a stack is its base area multiplied by its total height. This is why every right cylinder has volume
+      </p>
+      <div class="curved-formula" data-notation="V=π*r^2*h">
+      </div>
+      <p>
+       For a container, use the
+       <em>
+        internal
+       </em>
+       radius and height. Volume is measured in cubic units, not square units. One litre equals 1000 cm³. Multiplying every length by a factor k multiplies area by k² and volume by k³.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        A tank with internal radius 4 cm and height 10 cm has capacity 160π cm³. A similar tank twice as large in every direction has capacity 1280π cm³, not 320π.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="capacity" id="problem-capacity">
+      <div class="exercise-head">
+       <h3>
+        Recover a liquid depth
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A cylindrical vessel of internal radius 4 cm contains 96π cm³ of liquid. How deep is the liquid? How much additional volume is needed to reach 10 cm?
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "cylinder", "r": 4, "h": 10, "liquid": 6, "labels": false}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Liquid depth (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Additional volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Divide volume by the area of the base.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="scale" id="problem-scale">
+      <div class="exercise-head">
+       <h3>
+        Compare similar containers
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A model has volume 24π cm³ and exterior surface area 20π cm². A similar vessel has every linear dimension multiplied by 3. Find its volume and surface area.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Area (cm²)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Apply different scale factors for area and volume.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="surface">
+     <h2>
+      3. Unroll the curved surface
+     </h2>
+     <div class="vector-theory">
+      <p>
+       Cut the curved wall along a generator and open it flat. The wall becomes a rectangle with height h and width equal to the circumference 2πr, not the diameter. Each base is a disk of area πr².
+      </p>
+      <div class="curved-formula" data-notation="A=2π*r*h+2π*r^2">
+      </div>
+      <p>
+       This is the total area of a
+       <em>
+        closed
+       </em>
+       cylinder. An open container has only one base; a sleeve has none. When calculating material for a composite solid, internal joining faces do not count as exposed area.
+      </p>
+      <div class="curved-scene" data-curved-scene='{"kind": "cylinder-net", "r": 3, "h": 5}'>
+      </div>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        For r = 3 and h = 8, the wall needs 48π cm². A closed cylinder needs 66π cm²; an open cylinder needs 57π cm².
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="open" id="problem-open">
+      <div class="exercise-head">
+       <h3>
+        Material for an open can
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A can of internal radius 3 cm and height 10 cm has a bottom but no lid. Ignoring thickness, calculate its material area and capacity.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Material area (cm²)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Capacity (cm³)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Include exactly one disk.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="net" id="problem-net">
+      <div class="exercise-head">
+       <h3>
+        Choose the seam
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Challenge
+      </p>
+      <div class="curved-task">
+       A rectangular sheet is 12π cm by 8 cm. Without overlap, it can be rolled in two ways. Calculate the volume when the circumference is 12π, and the volume when the circumference is 8. Which arrangement holds more?
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "cylinder-net", "r": 6, "h": 8}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        First volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Second volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Larger arrangement
+        <select name="a3" required="">
+         <option value="">
+          Choose
+         </option>
+         <option value="first">
+          First
+         </option>
+         <option value="second">
+          Second
+         </option>
+        </select>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Divide the chosen circumference by 2π. The other side is the height.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <h2>
+      Assessment
+     </h2>
+     <p>
+      Solve these independently. The notebook is available for your working. Exact expressions involving π and square roots are accepted where the question asks for an exact result.
+     </p>
+     <form id="assessment-form">
+      <fieldset data-assessment="axial">
+       <legend>
+        Axial geometry
+       </legend>
+       <div class="curved-task">
+        An axial rectangle has sides 8 and 15 cm. The cylinder axis is parallel to the longer side. Find the radius and section diagonal.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Radius (cm)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Diagonal (cm)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="volume">
+       <legend>
+        Recover height
+       </legend>
+       <div class="curved-task">
+        A closed cylinder has volume 100π cm³ and radius 5 cm. Find the height and total surface area.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Height (cm)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Total area (cm²)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="material">
+       <legend>
+        Open sleeve
+       </legend>
+       <div class="curved-task">
+        A sleeve of diameter 10 cm is 6 cm long, with no ends. Find its lateral area.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Area (cm²)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="curved-2.html">
+      Next: Cones and frustums: similarity and nets →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Final assessment | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<link href="assets/plane.css" rel="stylesheet"/>
+<script defer="" src="assets/course-plane-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/plane-model.js">
+</script>
+<script defer="" src="assets/plane-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="plane-final" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Plane geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="plane-1.html">
+        1. Points, lines and angles
+       </a>
+</li>
+<li>
+<a href="plane-2.html">
+        2. Triangles and congruence
+       </a>
+</li>
+<li>
+<a href="plane-3.html">
+        3. Similarity and right triangles
+       </a>
+</li>
+<li>
+<a href="plane-4.html">
+        4. Quadrilaterals, polygons and areas
+       </a>
+</li>
+<li>
+<a href="plane-5.html">
+        5. Circles, chords and tangents
+       </a>
+</li>
+<li>
+<a href="plane-6.html">
+        6. Coordinate geometry
+       </a>
+</li>
+<li class="current">
+<a href="plane-final.html">
+        7. Final assessment
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Plane geometry / Final assessment
+     </p>
+<h1>
+      Final assessment
+     </h1>
+<p class="lead">
+      Use geometric definitions, theorems, coordinates and exact arithmetic.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Show that you can independently select the right method.
+     </p>
+<p>
+      Read the given facts, choose a geometric property, then calculate. Use the notebook for exact fractions, π and radicals.
+     </p>
+</div>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Use the notebook for your calculations; give exact answers unless the question requests rounding.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="f-angles">
+<legend>
+        Parallel-line reasoning
+       </legend>
+<div class="plane-task">
+        Two same-side interior angles between parallel lines are 7x and 2x+18°. Find x and the larger angle.
+       </div>
+<div class="fields vector-fields">
+<label>
+         x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Larger angle (°)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-triangle">
+<legend>
+        Isosceles construction
+       </legend>
+<div class="plane-task">
+        An isosceles triangle has base 10 and equal sides 13. Find the altitude from its apex and the area.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Height
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-similar">
+<legend>
+        Parallel section
+       </legend>
+<div class="plane-task">
+        DE ∥ BC. AD=6, AB=15, and area ABC=100. Find the area of ADE and DE if BC=25.
+       </div>
+<figure class="plane-diagram">
+<svg aria-label="D and E lie on AB and AC. DE is parallel to BC." role="img" viewbox="0 0 520 290">
+<polygon class="plane-face" points="260.000,40.000 50.000,250.000 470.000,250.000">
+</polygon>
+<line class="plane-edge" x1="134.000" x2="386.000" y1="166.000" y2="166.000">
+</line>
+<circle class="plane-dot" cx="260.0" cy="40.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="269.0" y="30.0">
+          A
+         </text>
+<circle class="plane-dot" cx="50.0" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="39.0" y="267.0">
+          B
+         </text>
+<circle class="plane-dot" cx="470.0" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="479.0" y="267.0">
+          C
+         </text>
+<circle class="plane-dot" cx="134.0" cy="166.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="123.0" y="183.0">
+          D
+         </text>
+<circle class="plane-dot" cx="386.0" cy="166.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="395.0" y="183.0">
+          E
+         </text>
+</svg>
+<figcaption>Schematic of a parallel cut. The scale factor comes from the given lengths, not the drawing.</figcaption>
+</figure>
+<div class="fields vector-fields">
+<label>
+         Area ADE
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         DE
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-trig">
+<legend>
+        Angle of elevation
+       </legend>
+<div class="plane-task">
+        A ramp rises at 30° and its inclined length is 10. Find its rise and horizontal run exactly.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Rise
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Run
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-area">
+<legend>
+        Compound area
+       </legend>
+<div class="plane-task">
+        A trapezoid has bases 12 and 20 and height 9. A disk of radius 2 is removed entirely from its interior. Find remaining area exactly.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-circle">
+<legend>
+        Chord and tangent
+       </legend>
+<div class="plane-task">
+        A circle has radius 10. A chord has distance 6 from the centre. An external point is 26 from the centre. Find the chord length and tangent length.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Chord
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Tangent
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-cyclic">
+<legend>
+        Angles of a cyclic quadrilateral
+       </legend>
+<div class="plane-task">
+        Opposite angles A and C are 3x and x+20°. Find x and angle C.
+       </div>
+<div class="fields vector-fields">
+<label>
+         x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         ∠C (°)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="f-coordinate">
+<legend>
+        Coordinate triangle
+       </legend>
+<div class="plane-task">
+        A=(0,0), B=(6,2), C=(2,6). Find the triangle area and the midpoint of BC.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Midpoint x
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Midpoint y
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="stereometry.html">
+      Continue to solid geometry →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

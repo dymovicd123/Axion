@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Quadrilaterals, polygons and areas | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<link href="assets/plane.css" rel="stylesheet"/>
+<script defer="" src="assets/course-plane-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/plane-scenes.js"></script><script defer="" src="assets/plane-model.js">
+</script>
+<script defer="" src="assets/plane-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="plane-4" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Plane geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="plane-1.html">
+        1. Points, lines and angles
+       </a>
+</li>
+<li>
+<a href="plane-2.html">
+        2. Triangles and congruence
+       </a>
+</li>
+<li>
+<a href="plane-3.html">
+        3. Similarity and right triangles
+       </a>
+</li>
+<li class="current">
+<a href="plane-4.html">
+        4. Quadrilaterals, polygons and areas
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#quads">
+         Classifying quadrilaterals
+        </a>
+<a href="#area">
+         Area through decomposition
+        </a>
+<a href="#polygons">
+         Polygons and regular shapes
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="plane-5.html">
+        5. Circles, chords and tangents
+       </a>
+</li>
+<li>
+<a href="plane-6.html">
+        6. Coordinate geometry
+       </a>
+</li>
+<li>
+<a href="plane-final.html">
+        7. Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Plane geometry / Lesson 4
+     </p>
+<h1>
+      Quadrilaterals, polygons and areas
+     </h1>
+<p class="lead">
+      Decompose figures into familiar parts, recognise geometric constraints, and distinguish area from perimeter.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Use properties of quadrilaterals, polygon angle sums and area decomposition.
+     </p>
+<p>
+      Read the given facts, choose a geometric property, then calculate. Use the notebook for exact fractions, π and radicals.
+     </p>
+</div>
+<section class="lesson-section" id="quads">
+<h2>
+      1. Classifying quadrilaterals
+     </h2>
+<div class="vector-theory">
+<p>
+       A quadrilateral is a simple polygon with four sides. Its interior angles sum to 360° because one diagonal splits a convex quadrilateral into two triangles. A parallelogram has two pairs of parallel opposite sides; its opposite sides and opposite angles are equal, and its diagonals bisect each other. A rectangle is a parallelogram with right angles; a rhombus is a parallelogram with all sides equal; a square satisfies both definitions.
+      </p>
+<p>
+       In a parallelogram, congruence of the triangles across a diagonal follows from alternate interior angles and the shared diagonal. Conversely, a quadrilateral whose diagonals bisect each other is a parallelogram. Rectangles have equal diagonals; rhombi have perpendicular diagonals. Neither equal diagonals alone nor perpendicular diagonals alone proves that an arbitrary quadrilateral is a square.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A rectangle has sides 5 and 12. Both diagonals measure 13 and each is bisected by their intersection. In a rhombus with diagonals 10 and 24, a side is √(5²+12²)=13.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="diag" id="problem-diag">
+<div class="exercise-head">
+<h3>
+        Rhombus measurements
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A rhombus has perpendicular diagonals of lengths 16 and 30. Find its side and perimeter.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="4-diag">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Side
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Perimeter
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>A rhombus has perpendicular diagonals that bisect each other. Use their halves as the legs of a right triangle.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="parallelogram" id="problem-parallelogram">
+<div class="exercise-head">
+<h3>
+        Find the fourth angle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       In a parallelogram, ∠A=3x and ∠B=x+20°. Find x and ∠C.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="4-parallelogram">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        ∠C (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Consecutive angles are supplementary; opposite angles are equal.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="area">
+<h2>
+      2. Area through decomposition
+     </h2>
+<div class="vector-theory">
+<p>
+       Area is measured in square units. A parallelogram can be cut and rearranged into a rectangle with the same base and perpendicular height. A triangle occupies half of a parallelogram obtained from two congruent copies. A trapezoid (one pair of parallel sides, using the inclusive definition) can be paired with a congruent rotated copy to form a parallelogram whose base is the sum of the two parallel sides.
+      </p>
+<div class="equation plane-equation" data-notation="S=b*h">
+</div>
+<div class="equation plane-equation" data-notation="S=(a+b)*h/2">
+</div>
+<p>
+       The first formula applies to a parallelogram; the second to a trapezoid. For a triangle use half its base times perpendicular height. A rhombus has area d₁d₂/2 because its perpendicular diagonals divide it into four right triangles. When combining shapes, add areas of non-overlapping parts and subtract holes. A shared internal boundary does not contribute to the outside perimeter.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="Perpendicular height, not the sloping side, determines the area of a parallelogram." role="img" viewbox="0 0 520 290">
+<polygon class="plane-face" points="47.500,230.000 387.500,230.000 472.500,60.000 132.500,60.000">
+</polygon>
+<line class="plane-aux" x1="132.500" x2="132.500" y1="60.000" y2="230.000">
+</line>
+<circle class="plane-dot" cx="47.5" cy="230.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="36.5" y="247.0">
+         A
+        </text>
+<circle class="plane-dot" cx="387.5" cy="230.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="396.5" y="247.0">
+         B
+        </text>
+<circle class="plane-dot" cx="472.5" cy="60.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="481.5" y="50.0">
+         C
+        </text>
+<circle class="plane-dot" cx="132.5" cy="60.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="121.5" y="50.0">
+         D
+        </text>
+<circle class="plane-dot" cx="132.5" cy="230.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="121.5" y="247.0">
+         H
+        </text>
+<text class="plane-dimension" text-anchor="middle" x="217.5" y="253.375">
+         base b
+        </text>
+<text class="plane-dimension" text-anchor="middle" x="107.0" y="145.0">
+         h
+        </text>
+</svg>
+<figcaption>
+        Perpendicular height, not the sloping side, determines the area of a parallelogram.
+       </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A trapezoid with bases 6 and 14 and height 5 has area (6+14)×5/2=50. Its slanted side lengths are not needed to find the area.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="height" id="problem-height">
+<div class="exercise-head">
+<h3>
+        Height of a trapezoid
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A trapezoid has parallel sides 7 and 15 cm and area 66 cm². Find its height.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="4-height">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Height (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Use the trapezoid area formula: half the sum of the parallel sides times the perpendicular height.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="compound" id="problem-compound">
+<div class="exercise-head">
+<h3>
+        Area and boundary
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A 12 cm by 9 cm rectangle has a 4 cm by 3 cm rectangular corner removed. Find the remaining area and outside perimeter.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="4-compound">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Area (cm²)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Perimeter (cm)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Subtract the area of the removed rectangle. Trace the entire remaining boundary; removing a corner replaces two outer pieces with two inner pieces.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="polygons">
+<h2>
+      3. Polygons and regular shapes
+     </h2>
+<div class="vector-theory">
+<p>
+       A simple convex polygon with n sides can be triangulated from one vertex into n−2 triangles. Therefore the interior angle sum is (n−2)·180°. In a regular polygon all sides and interior angles are equal, so each interior angle is the sum divided by n. Walking around a convex polygon, the exterior turns add to 360°.
+      </p>
+<p>
+       A regular polygon can be split from its centre into n congruent isosceles triangles. The apothem is the perpendicular distance from the centre to a side. Adding the triangle areas yields half the perimeter times the apothem. For a regular hexagon the central angle is 60°, so each triangle is equilateral and its side equals the circumradius.
+      </p>
+<div class="equation plane-equation" data-notation="S=P*a/2">
+</div>
+<p>
+       These formulas for a regular polygon do not apply to an arbitrary irregular polygon without further information.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A regular hexagon of side 4 consists of six equilateral triangles of area 4√3 each, so its total area is 24√3.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="n" id="problem-n">
+<div class="exercise-head">
+<h3>
+        Recover the polygon
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A regular polygon has interior angles of 150°. Find the number of sides and exterior turn.
+      </div>
+<div class="fields vector-fields">
+<label>
+        Sides
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Exterior (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>The exterior turn and the interior angle are supplementary. All exterior turns total 360°.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="hex" id="problem-hex">
+<div class="exercise-head">
+<h3>
+        A regular hexagon
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A regular hexagon has side 6. Find the apothem and area exactly.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="4-hex">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Apothem
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Area
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Join the centre to the vertices, then construct the midpoint of a side. Six equilateral triangles partition the hexagon.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Use the notebook for your calculations; give exact answers unless the question requests rounding.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="diagonal">
+<legend>
+        Rectangle
+       </legend>
+<div class="plane-task">
+        A rectangle has diagonal 25 and side 7. Find its area.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="trap">
+<legend>
+        Trapezoid
+       </legend>
+<div class="plane-task">
+        A trapezoid has height 8 and bases 5 and 11. Find its area.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="polygon">
+<legend>
+        Polygon angles
+       </legend>
+<div class="plane-task">
+        A regular polygon has 15 sides. Find its interior and exterior angles.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Interior (°)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Exterior (°)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="plane-5.html">
+      Next: Circles, chords and tangents →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

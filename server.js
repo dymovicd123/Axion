@@ -12,6 +12,7 @@ const dataFile = process.env.AXION_DATA_FILE || path.join(__dirname, 'data', 'db
 const auth = createAuth(dataFile);
 app.disable('x-powered-by');
 app.use('/api/drafts', express.json({ limit: '5mb' }));
+app.use('/api/exams', express.json({ limit: '100kb' }));
 app.use(express.json({ limit: '25kb' }));
 const route = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
 app.use(
@@ -71,6 +72,29 @@ app.use('/api', (req, res, next) => {
     req.store = createStore(dataFile, req.user.profileId);
     next();
 });
+// Exam variants are generated and graded on the server, independently of course progress.
+const { createExamStore } = require('./exam-store');
+const ExamBank = require('./exam-bank');
+const exam = req => createExamStore(dataFile, req.user.profileId);
+app.get('/api/exams/handbook', (req,res) => res.json({topics:ExamBank.topics, entries:ExamBank.handbook()}));
+app.get('/api/exams', (req,res) => res.json(exam(req).list()));
+app.post('/api/exams', (req,res) => res.status(201).json(exam(req).create(req.body)));
+app.get('/api/exams/assignments', (req,res) => res.json(exam(req).listAssignments()));
+app.get('/api/exams/assignments/recipients', (req,res) => res.json(exam(req).findRecipients(req.query.q)));
+app.get('/api/exams/assignments/inbox', (req,res) => res.json(exam(req).inbox()));
+app.get('/api/exams/assignments/unstarted', (req,res) => res.json(exam(req).inboxCount()));
+app.get('/api/exams/assignments/:code', (req,res) => res.json(exam(req).previewAssignment(req.params.code)));
+app.post('/api/exams/assignments/:code/join', (req,res) => res.status(200).json(exam(req).joinAssignment(req.params.code)));
+app.post('/api/exams/assignments/:code/close', (req,res) => res.json(exam(req).revokeAssignment(req.params.code)));
+app.post('/api/exams/:id/share', (req,res) => res.status(201).json(exam(req).share(req.params.id, req.body)));
+app.get('/api/exams/revision', (req,res) => res.json(exam(req).revision()));
+app.post('/api/exams/revision/start', (req,res) => res.status(201).json(exam(req).startRevision(req.body)));
+app.put('/api/exams/revision/bookmarks/:id/:question', (req,res) => res.json(exam(req).bookmark(req.params.id,req.params.question,req.body?.saved)));
+app.delete('/api/exams/revision/bookmarks/:id', (req,res) => res.json(exam(req).unbookmark(req.params.id)));
+app.get('/api/exams/:id', (req,res) => res.json(exam(req).get(req.params.id)));
+app.put('/api/exams/:id', (req,res) => res.json(exam(req).save(req.params.id,req.body)));
+app.post('/api/exams/:id/submit', (req,res) => res.json(exam(req).submit(req.params.id,req.body)));
+app.delete('/api/exams/:id', (req,res) => res.json(exam(req).remove(req.params.id)));
 app.get('/api/workshops/results', route(async (req, res) => res.json(await req.store.workshopResults())));
 app.post('/api/workshops/check', route(async (req, res) => res.json(await req.store.workshopSubmit(req.body))));
 app.get('/api/stereo/results', route(async (req, res) => res.json(await req.store.stereoResults())));

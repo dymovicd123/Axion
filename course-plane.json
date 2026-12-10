@@ -1,0 +1,805 @@
+[
+  {
+    "id": "plane-1",
+    "title": "Points, lines and angles",
+    "practice": {
+      "mid": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          26
+        ],
+        "feedback": "Equate 3x−2 and x+8: x=5; each half is 13.",
+        "hint": "A midpoint divides a segment into two equal lengths. Equate the two given expressions, then add the lengths."
+      },
+      "between": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          13,
+          14.5
+        ],
+        "feedback": "BC=13; AM=8+13/2=29/2.",
+        "hint": "Subtract AB from AC. Construct the midpoint of BC, then add AB and BM."
+      },
+      "linear": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          25,
+          70
+        ],
+        "feedback": "6x+30=180 gives x=25. The two angles are 110° and 70°.",
+        "hint": "The two angles form a straight angle. Their sum is 180°."
+      },
+      "vertical": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          45,
+          135
+        ],
+        "feedback": "Vertical angles are equal: 2x+15=5x−30, x=15. The adjacent angle is 135°.",
+        "hint": "Opposite angles at an intersection are equal. Adjacent angles sum to 180°."
+      },
+      "alternate": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          20,
+          95
+        ],
+        "feedback": "5x−5=3x+35 gives x=20; both are 95°.",
+        "hint": "Identify the alternate interior angle pair. Parallel lines make those angles equal."
+      },
+      "converse": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          "yes",
+          185
+        ],
+        "feedback": "118+62=180 proves parallelism by the converse. 118+67=185.",
+        "hint": "Use the converse of the same-side interior angle theorem: add the two angles and compare with 180°."
+      }
+    },
+    "assessment": {
+      "mid": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          13
+        ],
+        "feedback": "DB=12; add 6 to AD.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "angles": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          104
+        ],
+        "feedback": "5x+10=180, x=34; larger=104°.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "parallel": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          109,
+          "yes"
+        ],
+        "feedback": "Equal corresponding angles imply parallelism; supplement is 109°.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  },
+  {
+    "id": "plane-2",
+    "title": "Triangles and congruence",
+    "practice": {
+      "angles": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          74,
+          64
+        ],
+        "feedback": "Exterior C=A+B, so B=74; interior C=180−116=64.",
+        "hint": "An exterior angle equals the sum of the two non-adjacent interior angles. The adjacent interior angle is supplementary."
+      },
+      "valid": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          19
+        ],
+        "feedback": "|12−7|<x<12+7; equality would collapse the triangle.",
+        "hint": "The third side must be strictly greater than the difference and strictly less than the sum of the other two sides."
+      },
+      "iso": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          44,
+          22
+        ],
+        "feedback": "Base angles are equal; A=44°, and AM bisects A.",
+        "hint": "Equal sides imply equal base angles. The median from the apex also bisects the apex angle."
+      },
+      "criterion": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          "SAS",
+          6
+        ],
+        "feedback": "SAS fixes the triangle. All corresponding sides are equal.",
+        "hint": "The angle is between the two known sides. Which congruence criterion uses that information?"
+      },
+      "median": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          10,
+          5
+        ],
+        "feedback": "AG:GM=2:1; 15/3=5.",
+        "hint": "The centroid divides each median in a 2:1 ratio, starting at the vertex."
+      },
+      "circumcircle": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          3
+        ],
+        "feedback": "The two perpendicular bisectors meet at (0,1); OA=OB=OC=5. The centre is 3 units above AB.",
+        "hint": "A point on a perpendicular bisector is equidistant from the side endpoints. Two such bisectors are enough.",
+        "planeConstruction": "circumcircle"
+      }
+    },
+    "assessment": {
+      "sum": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          86.66666666666667,
+          43.333333333333336
+        ],
+        "feedback": "A+C=130, A=2C, so C=130/3.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "iso": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          54,
+          36
+        ],
+        "feedback": "Base angles=(180−72)/2=54; altitude bisects apex.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "centre": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          9
+        ],
+        "feedback": "The circumcentre lies at the hypotenuse midpoint.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  },
+  {
+    "id": "plane-3",
+    "title": "Similarity and right triangles",
+    "practice": {
+      "parallel": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          6,
+          8
+        ],
+        "feedback": "AD/AB=4/10=2/5, so AE=6 and DE=8.",
+        "hint": "Triangles ADE and ABC are similar by AA. Use AD/AB as the scale factor for corresponding lengths."
+      },
+      "scale": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          15,
+          1.5
+        ],
+        "feedback": "Length scale=√(81/36)=3/2; 10·3/2=15.",
+        "hint": "The ratio of areas is the square of the ratio of corresponding lengths."
+      },
+      "distance": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          15,
+          120
+        ],
+        "feedback": "Other side=√(289−64)=15; area=8·15.",
+        "hint": "Draw a diagonal. It is the hypotenuse of a right triangle whose legs are the rectangle sides."
+      },
+      "classify": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          "yes",
+          7.2
+        ],
+        "feedback": "9²+12²=15²; equate areas 9·12/2=15h/2.",
+        "hint": "Test the Pythagorean equality. Draw the altitude to the longest side and express the area in two ways."
+      },
+      "ratios": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          0.38461538461538464,
+          0.4166666666666667
+        ],
+        "feedback": "Opposite=5, adjacent=12, hypotenuse=13.",
+        "hint": "Label the opposite, adjacent and hypotenuse relative to θ. Sine and tangent use different denominators."
+      },
+      "tower": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "6sqrt(3)"
+          },
+          11.99
+        ],
+        "feedback": "18 tan 30°=6√3≈10.3923; add 1.6 to obtain 11.99.",
+        "hint": "Draw the horizontal line from the observer’s eye to the tower. Use tangent in the right triangle above this line, then add the eye height."
+      }
+    },
+    "assessment": {
+      "similar": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          150
+        ],
+        "feedback": "Scale factor 5/2; 24·25/4=150.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "right": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          25,
+          84
+        ],
+        "feedback": "√625=25; area=84.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "trig": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          10,
+          {
+            "type": "exactExpression",
+            "expression": "10sqrt(3)"
+          }
+        ],
+        "feedback": "sin30=1/2, cos30=√3/2.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  },
+  {
+    "id": "plane-4",
+    "title": "Quadrilaterals, polygons and areas",
+    "practice": {
+      "diag": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          17,
+          68
+        ],
+        "feedback": "Half-diagonals are 8 and 15; side=17; P=68.",
+        "hint": "A rhombus has perpendicular diagonals that bisect each other. Use their halves as the legs of a right triangle."
+      },
+      "parallelogram": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          40,
+          120
+        ],
+        "feedback": "Adjacent angles sum to 180; 4x+20=180. Opposite angles are equal.",
+        "hint": "Consecutive angles are supplementary; opposite angles are equal."
+      },
+      "height": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "66=(7+15)h/2=11h; h=6.",
+        "hint": "Use the trapezoid area formula: half the sum of the parallel sides times the perpendicular height."
+      },
+      "compound": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          96,
+          42
+        ],
+        "feedback": "Area=108−12=96. Removing the corner replaces 4 and 3 of outside edges by equal lengths, so P=42.",
+        "hint": "Subtract the area of the removed rectangle. Trace the entire remaining boundary; removing a corner replaces two outer pieces with two inner pieces."
+      },
+      "n": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          12,
+          30
+        ],
+        "feedback": "Exterior=180−150=30; n=360/30=12.",
+        "hint": "The exterior turn and the interior angle are supplementary. All exterior turns total 360°."
+      },
+      "hex": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "3sqrt(3)"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "54sqrt(3)"
+          }
+        ],
+        "feedback": "Each central triangle is equilateral. Apothem=3√3; area=36·3√3/2=54√3.",
+        "hint": "Join the centre to the vertices, then construct the midpoint of a side. Six equilateral triangles partition the hexagon."
+      }
+    },
+    "assessment": {
+      "diagonal": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          168
+        ],
+        "feedback": "Other side=24; area=168.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "trap": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          64
+        ],
+        "feedback": "Area=(5+11)·8/2=64.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "polygon": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          156,
+          24
+        ],
+        "feedback": "Exterior=360/15=24; interior=156.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  },
+  {
+    "id": "plane-5",
+    "title": "Circles, chords and tangents",
+    "practice": {
+      "chord": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          24
+        ],
+        "feedback": "Half chord=√(169−25)=12; double it.",
+        "hint": "The perpendicular from the centre bisects a chord. Join the centre to one chord endpoint to make a right triangle."
+      },
+      "sector": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "4π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "18π"
+          }
+        ],
+        "feedback": "80/360=2/9; arc=(2/9)18π=4π; area=(2/9)81π=18π.",
+        "hint": "The fraction of a full revolution is the angle divided by 360°. Apply that fraction to circumference and area separately."
+      },
+      "arc": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          62,
+          118
+        ],
+        "feedback": "Half of 124 is 62; half of 236 is 118.",
+        "hint": "An inscribed angle is half its intercepted arc. The major and minor arcs together measure 360°."
+      },
+      "cyclic": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          35,
+          100
+        ],
+        "feedback": "Opposite angles sum to 180: 5x+5=180, x=35.",
+        "hint": "Opposite angles in a cyclic quadrilateral sum to 180°."
+      },
+      "tangent": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          12
+        ],
+        "feedback": "PT=√(225−81)=12.",
+        "hint": "The radius to a tangency point is perpendicular to the tangent. OP is the hypotenuse of the resulting right triangle."
+      },
+      "construct": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          4,
+          4.8
+        ],
+        "feedback": "M=(2.5,0), contact points (1.8,±2.4); PT=4 and the chord is 4.8. The contact chord is perpendicular to OP.",
+        "hint": "The circle with diameter OP gives right angles at its intersections with the original circle. Join each contact point to P.",
+        "planeConstruction": "tangents"
+      }
+    },
+    "assessment": {
+      "chord": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          6
+        ],
+        "feedback": "Half chord=8; √(100−64)=6.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "angle": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          70
+        ],
+        "feedback": "An inscribed angle is half the intercepted arc.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "tangent": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          15
+        ],
+        "feedback": "√(289−64)=15.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  },
+  {
+    "id": "plane-6",
+    "title": "Coordinate geometry",
+    "practice": {
+      "length": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          10,
+          1,
+          5
+        ],
+        "feedback": "Differences 8 and 6 yield distance 10; average coordinates.",
+        "hint": "Construct the segment and its midpoint. Use coordinate differences for the distance and averages for the midpoint."
+      },
+      "missing": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          8,
+          -5
+        ],
+        "feedback": "B=2M−A=(8,−5).",
+        "hint": "Reflect A in M. Equivalently, solve each midpoint-coordinate equation for the missing endpoint."
+      },
+      "intersect": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          2,
+          4
+        ],
+        "feedback": "3x−2=−x+6; x=2; y=4.",
+        "hint": "At an intersection, the two line equations have the same y-value. Set the right sides equal."
+      },
+      "perp": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          -3,
+          14
+        ],
+        "feedback": "M=(4,2), AB slope=1/3. Perpendicular slope −3; 2=−12+b, b=14.",
+        "hint": "Find the midpoint and the negative reciprocal of the segment slope, then write the line equation."
+      },
+      "circle": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          -2,
+          4,
+          5
+        ],
+        "feedback": "Complete squares: (x+2)²+(y−4)²=25.",
+        "hint": "Complete the square in x and y separately. Read the centre and radius from the standard circle equation."
+      },
+      "det": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          14
+        ],
+        "feedback": "AB=(6,2), AC=(1,5). |30−2|/2=14.",
+        "hint": "Construct the triangle. Use half the absolute determinant of the two displacement vectors from one vertex."
+      }
+    },
+    "assessment": {
+      "length": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          10,
+          2
+        ],
+        "feedback": "Differences (6,8), distance 10, midpoint x=2.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "distance": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          3
+        ],
+        "feedback": "|9+16−10|/5=3.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "circle": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          1,
+          -3,
+          3
+        ],
+        "feedback": "(x−1)²+(y+3)²=9.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  },
+  {
+    "id": "plane-final",
+    "title": "Final assessment",
+    "practice": {},
+    "assessment": {
+      "f-angles": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          18,
+          126
+        ],
+        "feedback": "9x+18=180; x=18.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-triangle": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          12,
+          60
+        ],
+        "feedback": "Altitude bisects base; √(169−25)=12. Area=60.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-similar": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          16,
+          10
+        ],
+        "feedback": "Scale 2/5, area factor 4/25. DE=10.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-trig": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          {
+            "type": "exactExpression",
+            "expression": "5sqrt(3)"
+          }
+        ],
+        "feedback": "Opposite=10 sin30=5; adjacent=10 cos30=5√3.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-area": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "144-4π"
+          }
+        ],
+        "feedback": "Trapezoid area=144; subtract 4π.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-circle": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          16,
+          24
+        ],
+        "feedback": "Chord=2√(100−36)=16; tangent=√(676−100)=24.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-cyclic": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          40,
+          60
+        ],
+        "feedback": "4x+20=180; x=40.",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      },
+      "f-coordinate": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          16,
+          4,
+          4
+        ],
+        "feedback": "Area=|36−4|/2=16; midpoint=(4,4).",
+        "hint": "Identify the given quantities and the geometric property that connects them."
+      }
+    }
+  }
+]

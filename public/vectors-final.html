@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Final assessment | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/vectors.css" rel="stylesheet"/>
+  <script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+  <script defer="" src="assets/course-vectors-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/vector-symbolic.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/vector-math.js"></script>
+  <script defer="" src="assets/vector-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="vectors-final" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Vectors and coordinate geometry
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="vectors-1.html">
+        1. Points, vectors and coordinates
+       </a>
+      </li>
+      <li>
+       <a href="vectors-2.html">
+        2. Vector operations and linear combinations
+       </a>
+      </li>
+      <li>
+       <a href="vectors-3.html">
+        3. Dot product, angles and projections
+       </a>
+      </li>
+      <li>
+       <a href="vectors-4.html">
+        4. Coordinates and lines in space
+       </a>
+      </li>
+      <li>
+       <a href="vectors-5.html">
+        5. Cross product, area and planes
+       </a>
+      </li>
+      <li>
+       <a href="vectors-6.html">
+        6. Triple product and volumes
+       </a>
+      </li>
+      <li class="current">
+       <a href="vectors-final.html">
+        Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main">
+    <header class="lesson-header">
+     <p class="breadcrumb">
+      Vectors and coordinate geometry / Final assessment
+     </p>
+     <h1>
+      Final assessment
+     </h1>
+     <p class="lead">
+      Solve a mixed set of vector and coordinate problems without being told which method to use.
+     </p>
+     <p class="feedback" id="connection-status">
+     </p>
+    </header>
+    <section class="lesson-section" id="assessment">
+     <h2>
+      Assessment
+     </h2>
+     <p>
+      Work independently. Exact expressions such as fractions and square roots are accepted. Use the notebook for your calculations.
+     </p>
+     <form id="assessment-form">
+      <fieldset data-assessment="components">
+       <legend>
+        Problem 1 — Displacement and distance
+       </legend>
+       <p>
+        Find PQ⃗ and its length for P = (−2, 1), Q = (4, −7).
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Length
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="combination">
+       <legend>
+        Problem 2 — Resolve a displacement
+       </legend>
+       <p>
+        Find a, b with a⟨2, 1⟩ + b⟨−1, 1⟩ = ⟨5, 7⟩.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         a
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         b
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="projection">
+       <legend>
+        Problem 3 — Projection and remainder
+       </legend>
+       <p>
+        Project ⟨5, 0⟩ onto ⟨1, 2⟩. Find the projection and remainder.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         Projection x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Projection y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Remainder x
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Remainder y
+         <input autocomplete="off" maxlength="60" name="a4" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="line">
+       <legend>
+        Problem 4 — Spatial line meets a plane
+       </legend>
+       <p>
+        Find t and the point where (0, 1, 2) + t⟨2, −1, 1⟩ meets y = 0.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         t
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         x
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         y
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         z
+         <input autocomplete="off" maxlength="60" name="a4" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="cross">
+       <legend>
+        Problem 5 — Normal and area
+       </legend>
+       <p>
+        Compute ⟨2, 1, 0⟩ × ⟨1, 0, 2⟩ and the area of the parallelogram.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         Normal x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Normal y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Normal z
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a4" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="plane">
+       <legend>
+        Problem 6 — Find a plane through three points
+       </legend>
+       <p>
+        A = (1, 0, 0), B = (0, 1, 0), C = (0, 0, 1). Find d in x + y + z = d and distance from O to this plane.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         d
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Distance
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="volume">
+       <legend>
+        Problem 7 — Spatial volume
+       </legend>
+       <p>
+        u = ⟨1, 0, 1⟩, v = ⟨0, 2, 0⟩, w = ⟨2, 0, 5⟩. Find the parallelepiped and tetrahedron volumes.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         Parallelepiped volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Tetrahedron volume
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="coplanar">
+       <legend>
+        Problem 8 — Unknown coordinate
+       </legend>
+       <p>
+        For u = ⟨1, 1, 0⟩, v = ⟨0, 1, 1⟩, w = ⟨3, k, 2⟩, find k for coplanarity.
+       </p>
+       <div class="fields vector-fields">
+        <label>
+         k
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

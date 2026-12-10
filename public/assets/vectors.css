@@ -1,0 +1,56 @@
+.vector-equation{font-family:Cambria Math,STIX Two Math,serif;font-size:1.23rem;text-align:center;padding:12px 5px;overflow-wrap:anywhere;line-height:1.9}
+.vector-equation math{font-size:1.08em;vertical-align:middle}.vector-note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:4px;margin:16px 0}
+.vector-grid,.vector-scene{margin:14px 0;background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0;color:var(--ink)}
+.vector-grid svg{display:block;width:100%;max-height:360px;touch-action:manipulation}.vector-grid svg text{fill:currentColor;font-size:12px}.vector-grid .v-grid{stroke:currentColor;stroke-opacity:.13}.vector-grid .v-axis{stroke:currentColor;stroke-opacity:.65}.vector-grid .v-dash{stroke:currentColor;stroke-opacity:.45;stroke-dasharray:5 4;fill:none}.vector-grid .v-label{paint-order:stroke;stroke:var(--paper);stroke-width:4;stroke-linejoin:round;font-weight:600}.vector-grid svg[data-clickable]{cursor:crosshair}
+.vector-caption{font-size:.85rem;margin:7px 3px 0;color:var(--muted);line-height:1.5}.vector-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}.vector-toolbar button{font-size:.85rem}.vector-toolbar button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.vector-render{height:340px;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:6px;touch-action:none;min-width:0}.vector-render canvas,.vector-render svg{display:block;width:100%;height:100%}.vector-render .vector-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vector-label{position:absolute;transform:translate(5px,-110%);font-size:12px;font-weight:600;padding:1px 4px;background:var(--paper);border-radius:3px;white-space:nowrap}.vector-status{margin:10px 0;font-size:.9rem;line-height:1.5}.vector-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin-top:8px}.vector-metrics div{padding:8px;background:var(--accent-soft);border-radius:4px;min-width:0}.vector-metrics span{display:block;font-size:.75rem}.vector-metrics strong{display:block;font-size:1.05rem}.vector-fields{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important}.vector-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem}.vector-legend span::before{content:' ';display:inline-block;width:9px;height:9px;background:var(--swatch);border-radius:2px;margin-right:5px}
+body[data-module="practice"][data-lesson^="vectors-"] .lesson-main>.limit-problem-index,body[data-module="labs"][data-lesson^="vectors-"] .lesson-main>.limit-problem-index{display:block!important}body[data-module="practice"][data-lesson^="vectors-"] .limit-practice-group>h2{display:block!important;font-size:1.1rem}body[data-module="labs"][data-lesson^="vectors-"] .quad-notebook{display:block}
+@media(max-width:600px){.vector-render{height:290px}.vector-fields{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))!important}.vector-equation{font-size:1.05rem}.vector-grid,.vector-scene{padding:6px}.vector-toolbar button{font-size:.78rem;padding:7px}}
+.volume-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}.vector-edge-group{border:1px solid var(--border);border-radius:6px;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;margin:0}.vector-edge-group legend{font-weight:600;font-size:.9rem}.vector-edge-group:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.vector-edge-group label{min-width:0}.vector-edge-group .math-editor{min-width:0}.vector-edge-group label input{width:100%}@media(max-width:680px){.volume-fields{grid-template-columns:1fr!important}.vector-edge-group:last-child{grid-column:auto}}
+.vector-label{transform:none}.vector-equation,.vector-equation math{font-family:'Cambria Math','STIX Two Math','DejaVu Math TeX Gyre','DejaVu Sans',system-ui,sans-serif}.vector-entry{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:5px}.vector-entry p{margin:6px 0 0}.vector-problem .fields .math-toolbar,.vector-edge-group .math-toolbar{display:none}.vector-problem .fields .math-editor:focus-within .math-toolbar,.vector-edge-group .math-editor:focus-within .math-toolbar{display:flex}.vector-problem>.quad-notebook{margin:14px 20px}.vector-problem .math-surface{min-height:43px}.vector-problem .fields label{line-height:1.4}.vector-problem .limit-task-level{font-size:.76rem;letter-spacing:.04em;font-weight:600}.vector-equation{background:var(--subtle);border-radius:6px;margin:12px 0}.vector-problem .math-editor{min-width:0}@media(max-width:520px){.vector-problem>.quad-notebook{margin-inline:12px}}
+.vector-placement{border-top:1px solid var(--border);margin:12px 0 0;padding-top:10px}.vector-placement summary{color:var(--accent);cursor:pointer;font-weight:600;font-size:.9rem}.vector-placement .vector-toolbar{margin-top:10px}.vector-placement .vector-grid{max-width:420px;margin-inline:auto}.vector-placement[hidden]{display:none}
+/* Vector notebooks: component slots and operation chooser. */
+.math-vector { gap:.18em; padding-inline:.12em; }
+.math-vector > .math-slot { min-width:1em; justify-content:center; }
+.math-vector .vector-bracket { font-size:1.35em; color:var(--muted); }
+.math-vector .vector-comma { margin-right:.14em; }
+.vector-note-tools { flex-basis:100%; min-width:0; border-top:1px solid var(--border); padding-top:8px; }
+.vector-note-tools > summary { color:var(--accent); font-size:.84rem; cursor:pointer; font-weight:600; }
+.vector-note-names { display:flex; flex-wrap:wrap; gap:5px; margin:9px 0; }
+.vector-name { border:1px solid var(--border); background:var(--subtle); border-radius:5px; padding:4px 8px; max-width:100%; overflow-x:auto; }
+.vector-name .math-display { font-size:1rem; }
+.vector-op-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; align-items:center; margin:8px 0; }
+.vector-op-controls > select:first-child { grid-column:1/-1; }
+.vector-op-controls > button { grid-column:1/-1; justify-self:start; }
+.vector-op-controls select { width:100%; min-width:0; padding:7px; border:1px solid var(--border); color:var(--ink); background:var(--paper); border-radius:5px; font:inherit; font-size:.84rem; }
+.vector-note-tools .small { margin:5px 0; }
+.vector-note-tools > button { margin:4px 5px 0 0; }
+.quad-note-plot .vector-grid { border:0; padding:0; }
+.vector-lab-intro { border-left:3px solid var(--accent); background:var(--subtle); padding:10px 12px; border-radius:5px; margin:10px 0; }
+.vector-lab-intro p { margin:4px 0; }
+.vector-lab-tools { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.vector-lab-tools button { font-size:.84rem; }
+.vector-compare-table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.88rem; }
+.vector-compare-table th,.vector-compare-table td { text-align:left; border-bottom:1px solid var(--border); padding:7px; vertical-align:top; }
+.vector-compare-table th { background:var(--subtle); }
+.vector-compare-table td:first-child { font-weight:600; }
+.vector-lab-checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.vector-lab-checks > div { border:1px solid var(--border); border-radius:5px; padding:8px; }
+.vector-lab-checks strong { display:block; font-size:.83rem; margin-bottom:4px; }
+.vector-lab-checks span { font-size:.84rem; }
+.vector-lab-checks .good { color:var(--good); }
+.vector-lab-checks .bad { color:var(--bad); }
+.vector-placement[open] .vector-grid { max-width:460px; }
+.vector-edge-group[hidden] { display:none!important; }
+.vector-symbolic-field .math-editor .math-toolbar { display:flex!important; }
+@media(max-width:480px) { .vector-op-controls{grid-template-columns:1fr;} .vector-lab-checks{grid-template-columns:1fr;} .vector-compare-table{font-size:.78rem;} .vector-compare-table td,.vector-compare-table th{padding:5px;} }
+/* Both edge groups have identical sizing; calculated geometry is separate. */
+.volume-fields > .vector-edge-group:last-child { grid-column:auto; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.vector-final-fields > .vector-edge-group { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.vector-note-line-menu > summary { font-size:.78rem; color:var(--muted); cursor:pointer; padding:6px 4px; }
+.vector-note-line-menu .quad-actions { padding-top:5px; }
+.vector-note-tools .vector-solver { border-top:1px solid var(--border); padding-top:8px; margin-top:10px; }
+.vector-solver label { font-size:.82rem; display:block; }
+.vector-solver input { width:100%; font:inherit; }
+.vector-solver .quad-actions { margin:6px 0; }
+@media(min-width:850px) { .vector-scene[data-vector-scene="design"] .vector-render { height:390px; } }

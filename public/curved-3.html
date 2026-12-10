@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Spheres and spherical sections | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/vectors.css" rel="stylesheet"/>
+  <link href="assets/curved.css" rel="stylesheet"/>
+  <script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+  <script defer="" src="assets/course-curved-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/vector-symbolic.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/curved-model.js">
+  </script>
+  <script defer="" src="assets/curved-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="curved-3" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Geometry of curved solids
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="curved-1.html">
+        1. Cylinders: sections, capacity and surfaces
+       </a>
+      </li>
+      <li>
+       <a href="curved-2.html">
+        2. Cones and frustums: similarity and nets
+       </a>
+      </li>
+      <li class="current">
+       <a href="curved-3.html">
+        3. Spheres and spherical sections
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#section">
+         Distance from a plane to the centre
+        </a>
+        <a href="#measure">
+         Volume and area of a sphere
+        </a>
+        <a href="#cap">
+         Spherical caps and a pair of cuts
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="curved-4.html">
+        4. Composite and hollow solids
+       </a>
+      </li>
+      <li>
+       <a href="curved-5.html">
+        5. From geometry to calculus
+       </a>
+      </li>
+      <li>
+       <a href="curved-final.html">
+        6. Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main">
+    <header class="lesson-header">
+     <p class="breadcrumb">
+      Geometry of curved solids / Lesson 3
+     </p>
+     <h1>
+      Spheres and spherical sections
+     </h1>
+     <p class="lead">
+      A sphere has no edges or flat faces. Its sections reveal how distances, circle radii and volumes are related.
+     </p>
+     <p class="feedback" id="connection-status">
+     </p>
+    </header>
+    <div class="limit-entry vector-entry">
+     <strong>
+      Learning goal
+     </strong>
+     <p>
+      Distinguish sphere and ball, determine circular sections and use surface and cap formulas.
+     </p>
+     <p>
+      For exact answers, use π and fractions rather than rounding. The mathematical notebook accepts named quantities and exact calculations.
+     </p>
+    </div>
+    <section class="lesson-section" id="section">
+     <h2>
+      1. Distance from a plane to the centre
+     </h2>
+     <div class="vector-theory">
+      <p>
+       A sphere is the surface consisting of all points at distance R from a fixed centre O. A ball is the solid region inside it, including the surface. A plane at perpendicular distance d from O cuts a circle of radius ρ, provided d &lt; R. The line from O to the centre H of that circle is perpendicular to the plane. A radius from O to any point P of the circle forms a right triangle OHP.
+      </p>
+      <div class="curved-formula" data-notation="ρ=sqrt(R^2-d^2)">
+      </div>
+      <p>
+       At d = 0 the section is a great circle. At d = R the plane is tangent and the section is a single point. At d &gt; R it does not intersect the ball. Two parallel planes at signed heights +d and −d have equal section areas, even though the caps on a chosen side can differ.
+      </p>
+      <div class="curved-scene" data-curved-scene='{"kind": "sphere", "R": 5, "z": 3}'>
+      </div>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        For R = 5 and d = 3, the section radius is √(25 − 9) = 4 and the area is 16π.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="section" id="problem-section">
+      <div class="exercise-head">
+       <h3>
+        An offset plane
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A sphere has radius 13 cm. A plane is 5 cm from its centre. Find the radius and circumference of the circular section.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "sphere", "R": 13, "z": 5}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Section radius (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Circumference (cm)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="recover" id="problem-recover">
+      <div class="exercise-head">
+       <h3>
+        Two equal sections
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A sphere of radius 10 cm is cut by two distinct parallel planes into equal circles of radius 8 cm. Find the distance between the planes.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Separation (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        The planes are on opposite sides of the centre.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="measure">
+     <h2>
+      2. Volume and area of a sphere
+     </h2>
+     <div class="vector-theory">
+      <p>
+       The volume of a ball is 4πR³/3. The area of its boundary is 4πR². A geometric way to understand the volume is Cavalieri’s principle: compare a ball of radius R with a cylinder of radius R and height 2R after removing two cones, each of height R. At signed height z the ball's section has area π(R² − z²), the same as the annulus left after removing the cone section. The volumes therefore agree.
+      </p>
+      <div class="curved-formula" data-notation="V=4π*R^3/3">
+      </div>
+      <p>
+       The surface formula counts the curved surface, not a disk. For a hemisphere, the curved area is 2πR², while the total area including its base is 3πR². Doubling a radius quadruples surface area and multiplies volume by eight.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        For a hemisphere of radius 3, the volume is 18π, curved area is 18π and total area is 27π. The equal numbers in the first two expressions have different units.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="hemisphere" id="problem-hemisphere">
+      <div class="exercise-head">
+       <h3>
+        Paint a hemisphere
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A solid hemisphere has radius 4 cm. Find its volume and total painted area including the flat circular face.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Total area (cm²)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="equal" id="problem-equal">
+      <div class="exercise-head">
+       <h3>
+        Equal material, different dimensions
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A sphere of radius 3 cm is melted and reshaped into eight identical smaller spheres without loss. Find each small radius and the ratio of the new total area to the old area.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Small radius (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Area ratio
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="cap">
+     <h2>
+      3. Spherical caps and a pair of cuts
+     </h2>
+     <div class="vector-theory">
+      <p>
+       A cap is the portion of the ball above or below a cutting plane. Its height h is measured from the plane to the nearest or chosen pole, not from the centre. With signed plane height z, the upper cap height is R − z.
+      </p>
+      <div class="curved-formula" data-notation="V=π*h^2*(R-h/3)">
+      </div>
+      <p>
+       The curved area of a cap is 2πRh; the base circle, if exposed, must be added separately. The volume formula follows by summing disk areas π(R² − z²) between z = R − h and z = R; the derivation is given in the last lesson. This formula works from h = 0 to h = 2R.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        For R=5 and a plane 3 above the centre, h=2. The upper cap volume is π·4·(5−2/3)=52π/3, and its curved area is 20π.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="cap" id="problem-cap">
+      <div class="exercise-head">
+       <h3>
+        A shallow bowl
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A spherical bowl is a cap of a sphere of radius 10 cm and cap height 4 cm. Find the radius of its opening and its capacity.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "sphere", "R": 10, "z": 6, "cap": true}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Opening radius (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Capacity (cm³)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="sphere-cut" id="problem-sphere-cut">
+      <div class="exercise-head">
+       <h3>
+        Locate two circular cuts
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Construction
+      </p>
+      <div class="curved-task">
+       <strong>
+        Design brief.
+       </strong>
+       A ball has radius 5 cm. Cut it by two parallel planes so that both circular sections have area 16π cm². The cuts must lie on opposite sides of the centre. Find their signed heights, build the sections, then determine the upper cap volume and the volume of the middle piece. Use the view controls to inspect the three pieces.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "sphere-lab"}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Lower plane height (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Upper plane height (cm)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Upper cap volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Middle volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a4" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Compute the section radius first; use the upper cap height 5−3.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <h2>
+      Assessment
+     </h2>
+     <p>
+      Solve these independently. The notebook is available for your working. Exact expressions involving π and square roots are accepted where the question asks for an exact result.
+     </p>
+     <form id="assessment-form">
+      <fieldset data-assessment="section">
+       <legend>
+        Circle radius
+       </legend>
+       <div class="curved-task">
+        A plane 12 cm from the centre cuts a ball of radius 13 cm. Find the area of the section.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="surface">
+       <legend>
+        Hemisphere
+       </legend>
+       <div class="curved-task">
+        A hemisphere of radius 6 is open along its base. Find its curved area and the volume of the corresponding half-ball.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Curved area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="cap">
+       <legend>
+        Spherical cap
+       </legend>
+       <div class="curved-task">
+        A ball of radius 6 is cut 4 units above its centre. Find the upper cap volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="curved-4.html">
+      Next: Composite and hollow solids →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

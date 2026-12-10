@@ -1,0 +1,133 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { createAuth } = require('../auth');
+const { createExamStore } = require('../exam-store');
+const { open } = require('../database');
+
+test('Assignments preserve questions, private results and independent deadlines', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'axion-assign-'));
+    const file = path.join(dir, 'db.sqlite');
+    try {
+        const auth = createAuth(file);
+        const users = [];
+        for (const username of ['alice','bob','carol']) users.push(await auth.register({username, displayName: username, password: 'password-123'}, ''));
+        let now = 1000000;
+        const [A,B,C] = users.map(u => createExamStore(file,u.user.profileId,()=>now));
+        const source = A.create({mode:'exam',subjects:['quadratic','curved','limits'],count:10,difficulty:'mixed',timed:true});
+        const db = open(file);
+        const original = JSON.parse(db.prepare('SELECT payload FROM exam_sessions WHERE id=?').get(source.id).payload);
+        db.close();
+        A.save(source.id,{answers:{[source.questions[0].id]:original.questions[0].fields.map(f=>f.answer)},marks:[source.questions[0].id]});
+        assert.throws(()=>B.share(source.id,{title:'Stolen'}),{status:404});
+        assert.throws(()=>A.share(source.id,{title:' '}),{status:400});
+        const a = A.share(source.id,{title:'Practice 1'});
+        assert.match(a.code,/^[A-F0-9]{24}$/);
+        assert.equal(a.minutes,30);
+        assert.equal(A.listAssignments().shared.length,1);
+        assert.deepEqual(B.listAssignments(),{shared:[],joined:[]});
+        const preview = B.previewAssignment(a.code.toLowerCase());
+        assert.equal(preview.title,'Practice 1');
+        assert.equal(preview.owner,false);
+        for (const k of ['questions','answers','marks','report','owner_id','sourceId']) assert.equal(preview[k],undefined);
+        assert.equal(B.list().length,0);
+        now += 400000;
+        A.remove(source.id);
+        const b = B.joinAssignment(a.code), c = C.joinAssignment(a.code);
+        assert.equal(b.deadline,now+30*60000);
+        assert.deepEqual(b.questions,source.questions);
+        assert.deepEqual(b.answers,{});
+        assert.deepEqual(b.marks,[]);
+        assert.notEqual(b.id,source.id);
+        assert.notEqual(c.id,b.id);
+        assert.deepEqual(c.questions,b.questions);
+        assert.equal(B.joinAssignment(a.code).id,b.id);
+        assert.equal(B.listAssignments().joined[0].attemptId,b.id);
+        assert.throws(()=>A.get(b.id),{status:404});
+        assert.throws(()=>B.revokeAssignment(a.code),{status:404});
+        assert.throws(()=>B.share(b.id,{title:'Copy'}),{status:400});
+        const result = B.submit(b.id,{answers:Object.fromEntries(original.questions.map(q=>[q.id,q.fields.map(f=>f.answer)]))});
+        assert.equal(result.report.correct,10);
+        assert.ok(result.questions.every(q=>q.steps.length>=2));
+        assert.equal(C.get(c.id).report,undefined);
+        assert.ok(C.get(c.id).questions.every(q=>q.steps===undefined&&q.fields.every(f=>f.answer===undefined)));
+        A.revokeAssignment(a.code);
+        assert.equal(A.listAssignments().shared[0].revoked,true);
+        assert.throws(()=>A.joinAssignment(a.code),{status:410});
+        assert.equal(B.joinAssignment(a.code).status,'submitted');
+        now=c.deadline+1;
+        assert.equal(C.joinAssignment(a.code).reason,'time');
+        C.remove(c.id);
+        assert.throws(()=>C.previewAssignment(a.code),{status:410});
+        assert.throws(()=>B.previewAssignment('bad'),{status:400});
+        assert.throws(()=>B.previewAssignment('0'.repeat(24)),{status:404});
+    } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+});
+
+test('Shared worksheets remain untimed and can be restarted after deleting an attempt', async () => {
+    const dir=fs.mkdtempSync(path.join(os.tmpdir(),'axion-assign-'));
+    try {
+        const file=path.join(dir,'db.sqlite');
+        const u=await createAuth(file).register({username:'worksheet',displayName:'Worksheet',password:'password-123'},'');
+        const A=createExamStore(file,u.user.profileId);
+        const source=A.create({mode:'worksheet',subjects:['plane'],count:10,difficulty:'standard',timed:true});
+        const a=A.share(source.id,{title:'Geometry'});
+        assert.equal(a.minutes,null);
+        const e=A.joinAssignment(a.code);
+        assert.equal(e.deadline,null);
+        assert.equal(e.mode,'worksheet');
+        A.remove(e.id);
+        assert.notEqual(A.joinAssignment(a.code).id,e.id);
+    } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('Direct delivery is private, atomic and visible before a recipient starts', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'axion-direct-'));
+    try {
+        const file = path.join(dir, 'db.sqlite');
+        const auth = createAuth(file);
+        const users = [];
+        for (const username of ['alice','bobby','bob_jr','carol']) users.push(await auth.register({username, displayName: username, password: 'password-123'}, ''));
+        let now = 1000000;
+        const [A,B,C,D] = users.map(u => createExamStore(file,u.user.profileId,()=>now));
+        const source = A.create({mode:'exam',subjects:['quadratic','limits'],count:10,difficulty:'mixed',timed:true});
+        assert.deepEqual(A.findRecipients('@Bob'), [{username:'bob_jr',displayName:'bob_jr'},{username:'bobby',displayName:'bobby'}]);
+        assert.deepEqual(A.findRecipients('alice'), []);
+        assert.throws(()=>A.findRecipients('bo'),{status:400});
+        assert.throws(()=>A.share(source.id,{title:'Invalid',recipients:[]}),{status:400});
+        assert.throws(()=>A.share(source.id,{title:'Invalid',recipients:['bobby','missing']}),{status:400});
+        assert.throws(()=>A.share(source.id,{title:'Invalid',recipients:['alice']}),{status:400});
+        assert.equal(A.listAssignments().shared.length,0);
+        const a=A.share(source.id,{title:'Personal practice',recipients:['bobby','bob_jr','bobby']});
+        assert.equal(a.direct,true);
+        assert.equal(a.recipients.length,2);
+        assert.equal(A.inbox().length,0);
+        assert.equal(B.inbox()[0].title,a.title);
+        assert.deepEqual(B.inbox()[0].sender,{username:'alice',displayName:'alice'});
+        assert.equal(B.inbox()[0].recipients,undefined);
+        assert.equal(B.inbox()[0].attemptId,null);
+        assert.deepEqual(B.inboxCount(),{count:1});
+        assert.deepEqual(C.inboxCount(),{count:1});
+        assert.deepEqual(D.inbox(),[]);
+        assert.throws(()=>D.previewAssignment(a.code),{status:404});
+        assert.throws(()=>D.joinAssignment(a.code),{status:404});
+        assert.throws(()=>B.revokeAssignment(a.code),{status:404});
+        now+=10000;
+        const b=B.joinAssignment(a.code);
+        assert.deepEqual(b.questions,source.questions);
+        assert.deepEqual(B.inboxCount(),{count:0});
+        assert.equal(b.deadline,now+30*60000);
+        assert.equal(A.listAssignments().shared[0].recipients.find(u=>u.username==='bobby').status,'started');
+        assert.throws(()=>A.get(b.id),{status:404});
+        B.submit(b.id,{answers:{}});
+        assert.deepEqual(A.listAssignments().shared[0].recipients.find(u=>u.username==='bobby'),{username:'bobby',displayName:'bobby',status:'completed'});
+        A.revokeAssignment(a.code);
+        assert.equal(C.inbox()[0].revoked,true);
+        assert.deepEqual(C.inboxCount(),{count:0});
+        assert.throws(()=>C.joinAssignment(a.code),{status:410});
+        assert.equal(B.joinAssignment(a.code).status,'submitted');
+        assert.throws(()=>D.previewAssignment(a.code),{status:404});
+    } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Points, vectors and coordinates | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+<script defer="" src="assets/course-vectors-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/vector-math.js">
+</script>
+<script defer="" src="assets/vector-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="vectors-1" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Vectors and coordinate geometry
+     </summary>
+<ol class="outline-lessons">
+<li class="current">
+<a href="vectors-1.html">
+        1. Points, vectors and coordinates
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#coordinates">
+         Locations and displacements
+        </a>
+<a href="#length">
+         Length, direction and unit vectors
+        </a>
+<a href="#reconstruct">
+         Reconstruct missing coordinates
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="vectors-2.html">
+        2. Vector operations and linear combinations
+       </a>
+</li>
+<li>
+<a href="vectors-3.html">
+        3. Dot product, angles and projections
+       </a>
+</li>
+<li>
+<a href="vectors-4.html">
+        4. Coordinates and lines in space
+       </a>
+</li>
+<li>
+<a href="vectors-5.html">
+        5. Cross product, area and planes
+       </a>
+</li>
+<li>
+<a href="vectors-6.html">
+        6. Triple product and volumes
+       </a>
+</li>
+<li>
+<a href="vectors-final.html">
+        Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="7" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Vectors and coordinate geometry / Lesson 1
+     </p>
+<h1>
+      Points, vectors and coordinates
+     </h1>
+<p class="lead">
+      A point describes a location. A vector describes a change of location. Start by learning to distinguish them.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Read a coordinate diagram, recover a displacement, find its length and reconstruct a missing endpoint.
+     </p>
+</div>
+<section class="lesson-section" id="coordinates">
+<h2>
+      1. Locations and displacements
+     </h2>
+<div class="vector-theory">
+<p>
+       A coordinate system fixes an origin O, two perpendicular axes and a unit of length. The ordered pair (x, y) describes a
+       <strong>
+        point
+       </strong>
+       : x measures horizontal displacement from O and y vertical displacement. The order and the signs matter.
+      </p>
+<p>
+       A vector is a directed displacement. Its tail is a starting point and its head is an ending point. For A = (a₁, a₂) and B = (b₁, b₂), subtract the starting coordinates from the ending coordinates, component by component.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mover accent="true">
+<mi>
+           AB
+          </mi>
+<mo>
+           →
+          </mo>
+</mover>
+<mo>
+          =
+         </mo>
+<mo>
+          ⟨
+         </mo>
+<msub>
+<mi>
+           b
+          </mi>
+<mi>
+           1
+          </mi>
+</msub>
+<mo>
+          −
+         </mo>
+<msub>
+<mi>
+           a
+          </mi>
+<mi>
+           1
+          </mi>
+</msub>
+<mo>
+          ,
+         </mo>
+<msub>
+<mi>
+           b
+          </mi>
+<mi>
+           2
+          </mi>
+</msub>
+<mo>
+          −
+         </mo>
+<msub>
+<mi>
+           a
+          </mi>
+<mi>
+           2
+          </mi>
+</msub>
+<mo>
+          ⟩
+         </mo>
+</mrow>
+</math>
+</div>
+<div class="vector-grid" data-config='{"arrows": [{"tail": [-2, 1], "head": [2, 3], "label": "AB"}, {"tail": [-3, -3], "head": [1, -1], "label": "CD"}], "points": [[-2, 1, "A"], [2, 3, "B"], [-3, -3, "C"], [1, -1, "D"]]}' data-vector-grid="arrows">
+</div>
+<p>
+       Both arrows in the diagram move four units right and two up, so they represent the same free vector ⟨4, 2⟩. Their positions differ, but their direction and length agree. Reversing the arrow negates both components.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Example — displacement, not location
+       </h3>
+<p>
+        From P = (−3, 2) to Q = (1, −1), the changes are 1 − (−3) = 4 and −1 − 2 = −3. Therefore vector PQ = ⟨4, −3⟩, whereas vector QP = ⟨−4, 3⟩.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem" data-exercise="displacement" id="problem-displacement">
+<div class="exercise-head">
+<h3>
+        Read a displacement
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<div class="vector-task">
+<p>
+        A survey begins at P = (−4, 3) and ends at Q = (2, −1). Find vector PQ.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Horizontal change
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Vertical change
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Use end minus start, not the coordinates of Q.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="same-arrow" id="problem-same-arrow">
+<div class="exercise-head">
+<h3>
+        Recognise equal arrows
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        A = (1, 1), B = (4, −1), C = (−3, 2). Find D so that vector CD = vector AB.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        D coordinate x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        D coordinate y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        First find the common displacement; then add it to C.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="length">
+<h2>
+      2. Length, direction and unit vectors
+     </h2>
+<div class="vector-theory">
+<p>
+       The magnitude ‖v‖ is the distance travelled along the arrow, never negative. The components are signed legs of a right triangle. Pythagoras gives the length even when one or both components are negative.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mo>
+          ‖
+         </mo>
+<mi>
+          v
+         </mi>
+<mo>
+          ‖
+         </mo>
+<mo>
+          =
+         </mo>
+<msqrt>
+<mrow>
+<msup>
+<mrow>
+<msub>
+<mi>
+               v
+              </mi>
+<mi>
+               x
+              </mi>
+</msub>
+</mrow>
+<mn>
+             2
+            </mn>
+</msup>
+<mo>
+            +
+           </mo>
+<msup>
+<mrow>
+<msub>
+<mi>
+               v
+              </mi>
+<mi>
+               y
+              </mi>
+</msub>
+</mrow>
+<mn>
+             2
+            </mn>
+</msup>
+</mrow>
+</msqrt>
+</mrow>
+</math>
+</div>
+<div class="vector-grid" data-config='{"arrows": [{"tail": [0, 0], "head": [3, 4], "label": "v"}], "segments": [[[0, 0], [3, 0]], [[3, 0], [3, 4]]], "points": [[3, 4, "(3, 4)"]]}' data-vector-grid="arrows">
+</div>
+<p>
+       To retain the direction but change the length to 1, divide each component by the magnitude. The zero vector has no direction and cannot be normalised.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mover accent="true">
+<mi>
+           v
+          </mi>
+<mo>
+           ^
+          </mo>
+</mover>
+<mo>
+          =
+         </mo>
+<mfrac>
+<mrow>
+<mi>
+            v
+           </mi>
+</mrow>
+<mrow>
+<mo>
+            ‖
+           </mo>
+<mi>
+            v
+           </mi>
+<mo>
+            ‖
+           </mo>
+</mrow>
+</mfrac>
+<mo>
+          (
+         </mo>
+<mi>
+          v
+         </mi>
+<mo>
+          ≠
+         </mo>
+<mn>
+          0
+         </mn>
+<mo>
+          )
+         </mo>
+</mrow>
+</math>
+</div>
+<div class="worked limit-worked">
+<h3>
+        Example — unit direction
+       </h3>
+<p>
+        For v = ⟨−6, 8⟩, the length is √(36 + 64) = 10. The unit vector is ⟨−3/5, 4/5⟩. Its squared length is 9/25 + 16/25 = 1.
+       </p>
+</div>
+<div class="worked limit-worked"><h3>Working with a parameter</h3><p>Parameter example: A = (0, 1), B = (s, 1 − s). The vector AB is ⟨s, −s⟩ and its squared length is 2s². Keeping s symbolic gives a result valid for the whole family of points.</p></div></div>
+<form class="exercise limit-problem vector-problem" data-exercise="length" id="problem-length">
+<div class="exercise-head">
+<h3>
+        Distance between locations
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Foundation
+      </p>
+<div class="vector-task">
+<p>
+        Find the distance between P = (−1, 4) and Q = (5, −4).
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Distance
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Find the displacement before using Pythagoras.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="normalise" id="problem-normalise">
+<div class="exercise-head">
+<h3>
+        Find a unit direction
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        Normalise v = ⟨5, −12⟩. Give exact components.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Unit x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Unit y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        The signs must be preserved. The new magnitude must equal 1.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="symbolic-displacement" id="problem-symbolic-displacement"><div class="exercise-head"><h3>Moving endpoint</h3><span class="exercise-state"></span></div><p class="limit-task-level">Symbolic reasoning</p><div class="vector-task"><p>For every real t, let A = (1, −2) and B = (t + 1, 2t − 2). Write the displacement from A to B as a single vector and find its squared length as an expression in t.</p><p class="small">Use the notebook to define named vectors, carry out the operations and write your result. In the answer, use the variable letters shown in the question; vector components can contain fractions and algebraic expressions.</p></div><div class="fields vector-fields"><label class="vector-symbolic-field">Displacement AB<input autocomplete="off" data-vector-line="true" maxlength="60" name="a1" required="" spellcheck="false" type="text"/></label><label class="vector-symbolic-field">Squared length<input autocomplete="off" data-vector-line="true" maxlength="60" name="a2" required="" spellcheck="false" type="text"/></label></div><details class="optional-solution"><summary>Need a hint?</summary><p>Subtract the starting point from the ending point. Square the two components and add. Do not choose a numerical value for t.</p></details><button class="primary" type="submit">Check answer</button><p class="feedback" role="status"></p></form></section>
+<section class="lesson-section" id="reconstruct">
+<h2>
+      3. Reconstruct missing coordinates
+     </h2>
+<div class="vector-theory">
+<p>
+       A displacement acts on any starting point: B = A + v. A point and a vector can be added to give a point, but two locations are not displacements. A midpoint is a location halfway between endpoints; it is A + ½vector AB, which gives the coordinate average.
+      </p>
+<div class="vector-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow>
+<mi>
+          M
+         </mi>
+<mo>
+          =
+         </mo>
+<mo>
+          (
+         </mo>
+<mfrac>
+<mrow>
+<msub>
+<mi>
+             a
+            </mi>
+<mi>
+             1
+            </mi>
+</msub>
+<mo>
+            +
+           </mo>
+<msub>
+<mi>
+             b
+            </mi>
+<mi>
+             1
+            </mi>
+</msub>
+</mrow>
+<mrow>
+<mn>
+            2
+           </mn>
+</mrow>
+</mfrac>
+<mo>
+          ,
+         </mo>
+<mfrac>
+<mrow>
+<msub>
+<mi>
+             a
+            </mi>
+<mi>
+             2
+            </mi>
+</msub>
+<mo>
+            +
+           </mo>
+<msub>
+<mi>
+             b
+            </mi>
+<mi>
+             2
+            </mi>
+</msub>
+</mrow>
+<mrow>
+<mn>
+            2
+           </mn>
+</mrow>
+</mfrac>
+<mo>
+          )
+         </mo>
+</mrow>
+</math>
+</div>
+<div class="worked limit-worked">
+<h3>
+        Example — reverse a displacement
+       </h3>
+<p>
+        If the endpoint is (4, −2) and v = ⟨3, 5⟩, the starting point is (4 − 3, −2 − 5) = (1, −7). Checking by adding the vector recovers the endpoint.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem" data-exercise="recover" id="problem-recover">
+<div class="exercise-head">
+<h3>
+        Recover the starting point
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="vector-task">
+<p>
+        A vector ⟨−3, 7⟩ ends at (2, 5). Find its starting point.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        Start x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Start y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        Subtract the displacement from the endpoint.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem" data-exercise="midpoint" id="problem-midpoint">
+<div class="exercise-head">
+<h3>
+        Recover a missing endpoint
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Challenge
+      </p>
+<div class="vector-task">
+<p>
+        The midpoint of AB is (2, −1), and A = (−2, 3). Find B and the length of AB.
+       </p>
+</div>
+<div class="fields vector-fields">
+<label>
+        B coordinate x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        B coordinate y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Length
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>
+        The midpoint is half of the displacement from A.
+       </p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Exact expressions such as fractions and square roots are accepted. Use the notebook for your calculations.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="components">
+<legend>
+        Problem 1 — Displacement
+       </legend>
+<p>
+        Find the components from (3, −2) to (−1, 4).
+       </p>
+<div class="fields vector-fields">
+<label>
+         x component
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         y component
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="unit">
+<legend>
+        Problem 2 — Unit vector
+       </legend>
+<p>
+        Find the unit vector in the direction ⟨−8, −15⟩.
+       </p>
+<div class="fields vector-fields">
+<label>
+         x component
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         y component
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="endpoint">
+<legend>
+        Problem 3 — Recover a point
+       </legend>
+<p>
+        A vector ⟨7, −2⟩ starts at (−3, 5). Find its head.
+       </p>
+<div class="fields vector-fields">
+<label>
+         x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="vectors-2.html">
+      Next: Vector operations and linear combinations →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

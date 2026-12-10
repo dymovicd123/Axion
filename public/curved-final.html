@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Final assessment | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/vectors.css" rel="stylesheet"/>
+  <link href="assets/curved.css" rel="stylesheet"/>
+  <script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+  <script defer="" src="assets/course-curved-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/vector-symbolic.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/curved-model.js">
+  </script>
+  <script defer="" src="assets/curved-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="curved-final" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Geometry of curved solids
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="curved-1.html">
+        1. Cylinders: sections, capacity and surfaces
+       </a>
+      </li>
+      <li>
+       <a href="curved-2.html">
+        2. Cones and frustums: similarity and nets
+       </a>
+      </li>
+      <li>
+       <a href="curved-3.html">
+        3. Spheres and spherical sections
+       </a>
+      </li>
+      <li>
+       <a href="curved-4.html">
+        4. Composite and hollow solids
+       </a>
+      </li>
+      <li>
+       <a href="curved-5.html">
+        5. From geometry to calculus
+       </a>
+      </li>
+      <li class="current">
+       <a href="curved-final.html">
+        6. Final assessment
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main">
+    <header class="lesson-header">
+     <p class="breadcrumb">
+      Geometry of curved solids / Final assessment
+     </p>
+     <h1>
+      Final assessment
+     </h1>
+     <p class="lead">
+      Use geometry first and integration when necessary.
+     </p>
+     <p class="feedback" id="connection-status">
+     </p>
+    </header>
+    <div class="limit-entry vector-entry">
+     <strong>
+      Learning goal
+     </strong>
+     <p>
+      Solve problems from the whole course.
+     </p>
+     <p>
+      For exact answers, use π and fractions rather than rounding. The mathematical notebook accepts named quantities and exact calculations.
+     </p>
+    </div>
+    <section class="lesson-section" id="assessment">
+     <h2>
+      Assessment
+     </h2>
+     <p>
+      Solve these independently. The notebook is available for your working. Exact expressions involving π and square roots are accepted where the question asks for an exact result.
+     </p>
+     <form id="assessment-form">
+      <fieldset data-assessment="f-cylinder">
+       <legend>
+        Reconstruct a cylinder
+       </legend>
+       <div class="curved-task">
+        A closed cylinder has radius 3 and axial diagonal 10. Find its height, volume and total area.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Height
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-cone">
+       <legend>
+        Cone net
+       </legend>
+       <div class="curved-task">
+        A sector of radius 13 and angle 1800/13 degrees is used to make a cone. Find the base radius, height and curved area.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Radius
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Height
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Curved area
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-frustum">
+       <legend>
+        Frustum
+       </legend>
+       <div class="curved-task">
+        A frustum has radii 6 and 2 and height 3. Find the volume and lateral area.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Lateral area
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-sphere">
+       <legend>
+        Sphere section
+       </legend>
+       <div class="curved-task">
+        A sphere of radius 17 is cut by a plane 8 from its centre. Find the area of the circle.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-cap">
+       <legend>
+        Cap volume
+       </legend>
+       <div class="curved-task">
+        A sphere of radius 6 is cut at z=3. Find the upper cap volume and curved area.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Curved area
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-tank">
+       <legend>
+        Tank design
+       </legend>
+       <div class="curved-task">
+        A closed capsule has internal radius 3, outer radius 4 and cylindrical middle length 4. Find its capacity and material volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Capacity
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Material volume
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-disks">
+       <legend>
+        Cross-sectional integral
+       </legend>
+       <div class="curved-task">
+        A solid has radius 2+z for 0≤z≤2. Find the volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="f-shell">
+       <legend>
+        Shell integral
+       </legend>
+       <div class="curved-task">
+        Region 0≤x≤3, 0≤y≤3−x rotated about the y-axis. Find the volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

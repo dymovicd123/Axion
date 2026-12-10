@@ -14,7 +14,9 @@ const correct = {
     build: { a: 3, h: 2, k: -1 }
 };
 const practice = {
-    classify: { quadratic: 'yes' },
+    mapping: { negative: 3, positive: 3, zero: 0 },
+    differences: { first: 3, second: 7, delta: 4, a: 2 },
+    classify: { first: 'x^2+3x+4', second: '4x+4', quadratic: 'yes' },
     table: { left: 1, center: -1, right: 1 },
     features: { h: 2, k: -3, intercept: 5 },
     standard: { h: 2, k: 1 },
@@ -50,14 +52,14 @@ test('quadratic results and completion persist without modifying old progress', 
         await fs.writeFile(file, JSON.stringify({ progress: [{ activity: 'lesson:limits-basics' }] }));
         const store = createStore(file);
         assert.equal((await store.courseStatus()).solved, 0);
-        const wrong = await store.coursePractice({ id: 'classify', answer: { quadratic: 'no' } });
+        const wrong = await store.coursePractice({ id: 'classify', answer: { first: 'x^2+3x+4', second: '4x+4', quadratic: 'no' } });
         assert.equal(wrong.correct, false);
         await store.courseAssessment({ answers: correct });
         assert.equal((await store.courseStatus()).completed, false);
         await Promise.all(Object.entries(practice).map(([id, answer]) => store.coursePractice({ id, answer })));
         const restarted = createStore(file);
         const status = await restarted.courseStatus();
-        assert.equal(status.solved, 5);
+        assert.equal(status.solved, 7);
         assert.equal(status.completed, true);
         assert.equal(status.practice.classify.attempts, 2);
         assert.equal(status.assessmentAttempts, 1);
@@ -66,7 +68,18 @@ test('quadratic results and completion persist without modifying old progress', 
 });
 
 test('assessment and exercise identifiers are distinct', () => {
-    assert.equal(Object.keys(lesson.practice).length, 5);
+    assert.equal(Object.keys(lesson.practice).length, 7);
     assert.equal(Object.keys(lesson.assessment).length, 5);
-    assert.equal(new Set([...Object.keys(lesson.practice), ...Object.keys(lesson.assessment)]).size, 10);
+    assert.equal(new Set([...Object.keys(lesson.practice), ...Object.keys(lesson.assessment)]).size, 12);
+});
+
+test('quadratic foundation exercises identify signs, second differences and missing expansion', () => {
+    const incorrect = checkPractice('mapping', { negative: -1, positive: 3, zero: 0 });
+    assert.equal(incorrect.correct, false);
+    assert.match(incorrect.diagnostic, /parentheses/);
+    const differences = checkPractice('differences', { first: 3, second: 7, delta: 4, a: 4 });
+    assert.equal(differences.correct, false);
+    assert.match(differences.diagnostic, /twice a/);
+    assert.equal(checkPractice('classify', { first: '(x+2)^2-x', second: '4x+4', quadratic: 'yes' }).correct, false);
+    assert.equal(checkPractice('classify', { first: '4+3x+x^2', second: '4+4x', quadratic: 'yes' }).correct, true);
 });

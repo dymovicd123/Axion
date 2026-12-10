@@ -4,7 +4,7 @@ const { createDatabase, open, transaction } = require('./database');
 const derive = promisify(scrypt);
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const COOKIE = 'axion_session';
-const draftKey = /^axion-(?:(?:(?:quadratic|limits)-(?:[1-5]|final)|(?:applied|revolution)-(?:[1-3]|final))-draft|workshop-(?:graph|algebra)-[a-z0-9-]+|notebook-[a-z0-9_-]+|project-[a-z0-9_-]+|stereo-(?:progress-v2|work-v2|generator-current|generator-recent))$/i;
+const draftKey = /^axion-(?:(?:(?:quadratic|limits)-(?:[1-5]|final)|(?:derivative|integral)-(?:[1-4]|final)|(?:applied|revolution)-(?:[1-3]|final)|(?:vectors|plane)-(?:[1-6]|final)|curved-(?:[1-5]|final))-draft|workshop-(?:graph|algebra)-[a-z0-9-]+|notebook-[a-z0-9_-]+|project-[a-z0-9_-]+|stereo-(?:progress-v2|work-v2|generator-current|generator-recent))$/i;
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 const digest = token => createHash('sha256').update(token).digest('hex');
 const cookieToken = header => (header || '').split(';').map(s => s.trim()).find(s => s.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);

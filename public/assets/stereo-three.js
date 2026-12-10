@@ -2,9 +2,18 @@
     window.createStereoView = async function (host, onPick) {
         const T = await import('/vendor/three/three.module.js');
         const { OrbitControls } = await import('/vendor/three-addons/controls/OrbitControls.js');
-        const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-        renderer.domElement.className = 'stereo-webgl';
+        let renderer, fallback = false;
+        try {
+            renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        } catch {
+            const { SVGRenderer } = await import('/vendor/three-addons/renderers/SVGRenderer.js');
+            renderer = new SVGRenderer();
+            renderer.setQuality('high');
+            fallback = true;
+        }
+        renderer.domElement.setAttribute('class', 'stereo-webgl');
+        host.dataset.engine = fallback ? 'three-svg' : 'webgl';
         host.replaceChildren(renderer.domElement);
         const overlay = document.createElement('div');
         overlay.className = 'stereo-labels';
@@ -19,7 +28,9 @@
         scene.add(group);
         const ray = new T.Raycaster();
         function render() {
+            if (!host.clientWidth || !host.clientHeight) return;
             renderer.render(scene, camera);
+            if (fallback) renderer.domElement.style.backgroundColor = 'transparent';
             const w = host.clientWidth, h = host.clientHeight, occupied = [];
             const screen = p => {
                 const v = p.clone().project(camera);
@@ -27,6 +38,8 @@
             };
             for (const [el, p] of labels) {
                 const [x, y] = screen(p);
+                el.hidden = x < 0 || y < 0 || x > w || y > h;
+                if (el.hidden) continue;
                 el.style.left = x + 'px';
                 el.style.top = y + 'px';
                 occupied.push([x - 5, y - 20, x + 35, y + 8]);
@@ -54,6 +67,8 @@
             if (!w || !h)
                 return;
             renderer.setSize(w, h);
+            renderer.domElement.style.width = '100%';
+            renderer.domElement.style.height = '100%';
             const aspect = w / h, half = extent * .55 / Math.min(1, aspect);
             camera.left = -half * aspect;
             camera.right = half * aspect;
@@ -157,6 +172,7 @@
         return {
             set,
             reset,
+            fallback,
             dispose() {
                 observer.disconnect();
                 controls.dispose();
@@ -164,7 +180,8 @@
                     o.geometry?.dispose();
                     o.material?.dispose();
                 }
-                renderer.dispose();
+                renderer.dispose?.();
+                renderer.forceContextLoss?.();
             },
             zoomBy(f) {
                 camera.zoom = Math.max(.45, Math.min(4, camera.zoom * f));

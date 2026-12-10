@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Points, lines and angles | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<link href="assets/plane.css" rel="stylesheet"/>
+<script defer="" src="assets/course-plane-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/plane-scenes.js"></script><script defer="" src="assets/plane-model.js">
+</script>
+<script defer="" src="assets/plane-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="plane-1" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Plane geometry
+     </summary>
+<ol class="outline-lessons">
+<li class="current">
+<a href="plane-1.html">
+        1. Points, lines and angles
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#objects">
+         Points, segments and rays
+        </a>
+<a href="#angles">
+         Angles around a point
+        </a>
+<a href="#parallel">
+         Parallel lines and transversals
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="plane-2.html">
+        2. Triangles and congruence
+       </a>
+</li>
+<li>
+<a href="plane-3.html">
+        3. Similarity and right triangles
+       </a>
+</li>
+<li>
+<a href="plane-4.html">
+        4. Quadrilaterals, polygons and areas
+       </a>
+</li>
+<li>
+<a href="plane-5.html">
+        5. Circles, chords and tangents
+       </a>
+</li>
+<li>
+<a href="plane-6.html">
+        6. Coordinate geometry
+       </a>
+</li>
+<li>
+<a href="plane-final.html">
+        7. Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Plane geometry / Lesson 1
+     </p>
+<h1>
+      Points, lines and angles
+     </h1>
+<p class="lead">
+      Geometry begins with relationships, not formulas. Learn to identify what is given, what follows from a definition, and what must be proved.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Read a geometric drawing, distinguish objects and angle relationships, and use parallel-line reasoning.
+     </p>
+<p>
+      Read the given facts, choose a geometric property, then calculate. Use the notebook for exact fractions, π and radicals.
+     </p>
+</div>
+<section class="lesson-section" id="objects">
+<h2>
+      1. Points, segments and rays
+     </h2>
+<div class="vector-theory">
+<p>
+       A point specifies a position and has no size. A straight line extends without end in both directions; a ray has one endpoint; a segment has two endpoints. The notation AB can refer to a segment or its length, depending on context. A point M is the midpoint of segment AB only when M lies on AB and AM = MB.
+      </p>
+<p>
+       Geometry distinguishes
+       <strong>
+        given facts
+       </strong>
+       from things that merely look true in a drawing. A line that appears horizontal need not be parallel to another line. A picture can suggest a conjecture, but equality, perpendicularity and parallelism must be given or deduced.
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>AB</mi><mo>=</mo><mi>AM</mi><mo>+</mo><mi>MB</mi></mrow></math></div>
+<p>
+       This addition is valid when M is between A and B. The same rule cannot be used if M lies beyond an endpoint. The shortest path between two points is their straight segment.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="M lies between A and B. Equal halves identify a midpoint." role="img" viewbox="0 0 520 290">
+<line class="plane-edge" x1="47.500" x2="472.500" y1="145.000" y2="145.000">
+</line>
+<circle class="plane-dot" cx="47.5" cy="145.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="36.5" y="135.0">
+         A
+        </text>
+<circle class="plane-dot" cx="260.0" cy="145.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="269.0" y="135.0">
+         M
+        </text>
+<circle class="plane-dot" cx="472.5" cy="145.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="481.5" y="135.0">
+         B
+        </text>
+</svg>
+<figcaption>
+        M lies between A and B. Equal halves identify a midpoint.
+       </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A, M and B lie in that order. If AM = 2x + 1 and MB = x + 7, and M is the midpoint, then 2x + 1 = x + 7, so x = 6. Both halves are 13 and AB = 26.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="mid" id="problem-mid">
+<div class="exercise-head">
+<h3>
+        Recover a midpoint
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       M is the midpoint of AB. AM = 3x − 2 cm and MB = x + 8 cm. Find x and AB.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="1-mid">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        AB (cm)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>A midpoint divides a segment into two equal lengths. Equate the two given expressions, then add the lengths.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="between" id="problem-between">
+<div class="exercise-head">
+<h3>
+        Order on a line
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A, B and C lie on a line in that order. AC = 21 and AB = 8. M is the midpoint of BC. Find BC and AM.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="1-between">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        BC
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        AM
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Subtract AB from AC. Construct the midpoint of BC, then add AB and BM.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="angles">
+<h2>
+      2. Angles around a point
+     </h2>
+<div class="vector-theory">
+<p>
+       An angle measures the turn between two rays with the same endpoint. In ∠ABC the vertex is B. A right angle is 90°, a straight angle is 180° and a full turn is 360°. Adjacent angles share one side and a vertex. If their remaining rays form a straight line, the angles sum to 180°.
+      </p>
+<p>
+       When two straight lines intersect, opposite (vertical) angles are equal. To see why, call one angle α and its adjacent angle β. Then α + β = 180°. The angle opposite α also sums with β to 180°, so it equals α. Complementary angles sum to 90° and supplementary angles sum to 180°; they need not be adjacent.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        Two adjacent angles on a line are 3x and x + 20°. Their sum is 180°, so 4x = 160°, x = 40°. The angles are 120° and 60°.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="linear" id="problem-linear">
+<div class="exercise-head">
+<h3>
+        Adjacent angles
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Two adjacent angles on a straight line are 4x + 10° and 2x + 20°. Find x and the smaller angle.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="1-linear">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Smaller angle (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>The two angles form a straight angle. Their sum is 180°.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="vertical" id="problem-vertical">
+<div class="exercise-head">
+<h3>
+        Intersecting lines
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Lines AB and CD meet at O. ∠AOC = 2x + 15° and ∠BOD = 5x − 30°. Find ∠AOC and ∠COB.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="1-vertical">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        ∠AOC (°)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        ∠COB (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Opposite angles at an intersection are equal. Adjacent angles sum to 180°.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="parallel">
+<h2>
+      3. Parallel lines and transversals
+     </h2>
+<div class="vector-theory">
+<p>
+       Parallel lines in a plane never meet. A transversal crosses two lines. If the crossed lines are parallel, corresponding angles are equal, alternate interior angles are equal, and same-side interior angles sum to 180°. Conversely, any one of these angle conditions is sufficient to establish parallelism for two distinct coplanar lines cut by a transversal.
+      </p>
+<p>
+       Use the converse when the task asks you to prove that two lines are parallel. Do not assume the conclusion from how they are drawn. A perpendicular to one of two parallel lines is perpendicular to the other. This is a basic construction rule used again in triangles and spatial geometry.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="Parallel lines AB and CD cut by transversal PQ." role="img" viewbox="0 0 520 290">
+<line class="plane-edge" x1="155.000" x2="365.000" y1="92.500" y2="92.500">
+</line>
+<line class="plane-edge" x1="155.000" x2="365.000" y1="197.500" y2="197.500">
+</line>
+<line class="plane-edge" x1="207.500" x2="312.500" y1="40.000" y2="250.000">
+</line>
+<circle class="plane-dot" cx="155.0" cy="92.5" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="144.0" y="82.5">
+         A
+        </text>
+<circle class="plane-dot" cx="365.0" cy="92.5" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="374.0" y="82.5">
+         B
+        </text>
+<circle class="plane-dot" cx="155.0" cy="197.5" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="144.0" y="214.5">
+         C
+        </text>
+<circle class="plane-dot" cx="365.0" cy="197.5" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="374.0" y="214.5">
+         D
+        </text>
+<circle class="plane-dot" cx="233.75" cy="92.5" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="222.75" y="82.5">
+         P
+        </text>
+<circle class="plane-dot" cx="286.25" cy="197.5" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="295.25" y="214.5">
+         Q
+        </text>
+</svg>
+<figcaption>
+        Parallel lines AB and CD cut by transversal PQ.
+       </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        Alternate interior angles are 3x + 10° and 5x − 30°. If the lines are parallel, they are equal, so x = 20 and both angles are 70°.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="alternate" id="problem-alternate">
+<div class="exercise-head">
+<h3>
+        Find the unknown angle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Two parallel lines are crossed by a transversal. Alternate interior angles measure 5x − 5° and 3x + 35°. Find x and the angle.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="1-alternate">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Angle (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Identify the alternate interior angle pair. Parallel lines make those angles equal.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="converse" id="problem-converse">
+<div class="exercise-head">
+<h3>
+        Test parallelism
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Same-side interior angles of two lines cut by a transversal are 118° and 62°. Are the lines parallel? If the second angle were 67°, what would their sum be?
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="1-converse">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Parallel? (yes or no)
+        <select name="a1" required="">
+<option value="">
+          Choose
+         </option>
+<option value="yes">
+          yes
+         </option>
+<option value="no">
+          no
+         </option>
+</select>
+</label>
+<label>
+        New sum (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Use the converse of the same-side interior angle theorem: add the two angles and compare with 180°.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Use the notebook for your calculations; give exact answers unless the question requests rounding.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="mid">
+<legend>
+        Segment arithmetic
+       </legend>
+<div class="plane-task">
+        D lies between A and B, AB=19, AD=7. Find the distance from A to the midpoint of DB.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Distance
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="angles">
+<legend>
+        Linear pair
+       </legend>
+<div class="plane-task">
+        Angles 2x+8° and 3x+2° form a linear pair. Find the larger angle.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Angle (°)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="parallel">
+<legend>
+        Transversal
+       </legend>
+<div class="plane-task">
+        Corresponding angles are 71° and 71°. The lines are distinct and coplanar. Find the supplementary angle and decide whether the lines are parallel.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Supplement (°)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Parallel?
+         <select name="a2" required="">
+<option value="">
+           Choose
+          </option>
+<option value="yes">
+           yes
+          </option>
+<option value="no">
+           no
+          </option>
+</select>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="plane-2.html">
+      Next: Triangles and congruence →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

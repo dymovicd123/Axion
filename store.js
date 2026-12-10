@@ -30,7 +30,7 @@ function createStore(file, profile) {
     return {
         read,
         async workshopResults() {
-            return (await read()).courseAttempts.filter(a => a.kind === 'workshop').map(a => ({ workshop:a.workshop, id:a.exercise, correct:a.correct, at:a.at }));
+            return (await read()).courseAttempts.filter(a => a.kind === 'workshop' && ['graph', 'algebra'].includes(a.workshop)).map(a => ({ workshop:a.workshop, id:a.exercise, correct:a.correct, at:a.at }));
         },
         async workshopSubmit(input) {
             let result;

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Coordinate geometry | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<link href="assets/plane.css" rel="stylesheet"/>
+<script defer="" src="assets/course-plane-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/plane-scenes.js"></script><script defer="" src="assets/plane-model.js">
+</script>
+<script defer="" src="assets/plane-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="plane-6" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Plane geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="plane-1.html">
+        1. Points, lines and angles
+       </a>
+</li>
+<li>
+<a href="plane-2.html">
+        2. Triangles and congruence
+       </a>
+</li>
+<li>
+<a href="plane-3.html">
+        3. Similarity and right triangles
+       </a>
+</li>
+<li>
+<a href="plane-4.html">
+        4. Quadrilaterals, polygons and areas
+       </a>
+</li>
+<li>
+<a href="plane-5.html">
+        5. Circles, chords and tangents
+       </a>
+</li>
+<li class="current">
+<a href="plane-6.html">
+        6. Coordinate geometry
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#distances">
+         Distance, midpoint and gradient
+        </a>
+<a href="#lines">
+         Equations of lines and intersections
+        </a>
+<a href="#circles">
+         Circle equations and coordinate areas
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="plane-final.html">
+        7. Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Plane geometry / Lesson 6
+     </p>
+<h1>
+      Coordinate geometry
+     </h1>
+<p class="lead">
+      Translate geometric relationships into equations without losing their geometric meaning. This prepares you for vectors, planes and spatial geometry.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Compute lengths and midpoints, use line and circle equations, intersections and coordinate areas.
+     </p>
+<p>
+      Read the given facts, choose a geometric property, then calculate. Use the notebook for exact fractions, π and radicals.
+     </p>
+</div>
+<section class="lesson-section" id="distances">
+<h2>
+      1. Distance, midpoint and gradient
+     </h2>
+<div class="vector-theory">
+<p>
+       In a Cartesian coordinate system, a point (x,y) specifies signed horizontal and vertical displacements from the origin. For A(x₁,y₁) and B(x₂,y₂), horizontal and vertical differences are the legs of a right triangle; distance is their hypotenuse. The midpoint averages each coordinate independently.
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><msqrt><mrow><msup><mrow><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div>
+<p>
+       The slope m is the vertical change divided by horizontal change, provided x₂≠x₁. A vertical line has no finite slope. Nonvertical parallel lines have equal slopes; two nonvertical perpendicular lines have slopes whose product is −1. A horizontal line and a vertical line are also perpendicular, although the product rule is not defined for them.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="Coordinate differences give the legs of a right triangle: Δx and Δy." role="img" viewbox="0 0 520 290">
+<path class="plane-grid" d="M50.0 18V272">
+</path>
+<path class="plane-grid" d="M102.5 18V272">
+</path>
+<path class="plane-grid" d="M155.0 18V272">
+</path>
+<path class="plane-grid" d="M207.5 18V272">
+</path>
+<path class="plane-grid" d="M260.0 18V272">
+</path>
+<path class="plane-grid" d="M312.5 18V272">
+</path>
+<path class="plane-grid" d="M365.0 18V272">
+</path>
+<path class="plane-grid" d="M417.5 18V272">
+</path>
+<path class="plane-grid" d="M470.0 18V272">
+</path>
+<path class="plane-grid" d="M22 302.5H498">
+</path>
+<path class="plane-grid" d="M22 250.0H498">
+</path>
+<path class="plane-grid" d="M22 197.5H498">
+</path>
+<path class="plane-grid" d="M22 145.0H498">
+</path>
+<path class="plane-grid" d="M22 92.5H498">
+</path>
+<path class="plane-grid" d="M22 40.0H498">
+</path>
+<path class="plane-grid" d="M22 -12.5H498">
+</path>
+<path class="plane-axis" d="M22 302.5H498 M207.5 18V272">
+</path>
+<polygon class="plane-face" points="102.500,250.000 417.500,250.000 417.500,40.000">
+</polygon>
+<circle class="plane-dot" cx="102.5" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="91.5" y="267.0">
+         A
+        </text>
+<circle class="plane-dot" cx="417.5" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="426.5" y="267.0">
+         B
+        </text>
+<circle class="plane-dot" cx="417.5" cy="40.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="426.5" y="30.0">
+         C
+        </text>
+</svg>
+<figcaption>
+        Coordinate differences give the legs of a right triangle: Δx and Δy.
+        Read the exact coordinates from the text, not the grid.</figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A(−2,1), B(4,5): the differences are 6 and 4, so AB=√52=2√13, midpoint (1,3), slope 2/3.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="length" id="problem-length">
+<div class="exercise-head">
+<h3>
+        Coordinate measurements
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A=(−3,2), B=(5,8). Find the distance and midpoint coordinates.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="6-length">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Distance
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Midpoint x
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Midpoint y
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Construct the segment and its midpoint. Use coordinate differences for the distance and averages for the midpoint.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="missing" id="problem-missing">
+<div class="exercise-head">
+<h3>
+        Restore an endpoint
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Midpoint M=(2,−1) of AB and A=(−4,3). Find B.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="6-missing">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        B x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        B y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Reflect A in M. Equivalently, solve each midpoint-coordinate equation for the missing endpoint.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="lines">
+<h2>
+      2. Equations of lines and intersections
+     </h2>
+<div class="vector-theory">
+<p>
+       A nonvertical line of slope m through P(x₀,y₀) satisfies the point-slope equation y−y₀=m(x−x₀). Rearranging gives slope-intercept form y=mx+b. Every line, including a vertical one, can be written as ax+by=c where a and b are not both zero. Two lines intersect where their equations hold simultaneously.
+      </p>
+<p>
+       A perpendicular bisector of segment AB passes through its midpoint and is perpendicular to AB. For nonhorizontal/nonvertical AB its slope is the negative reciprocal. To find the distance from point (x₀,y₀) to line ax+by=c, project the displacement onto the normal vector (a,b); the absolute projected length is
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>a</mi><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>b</mi><msub><mi>y</mi><mn>0</mn></msub><mo>−</mo><mi>c</mi><mo>|</mo></mrow><mrow><msqrt><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div>
+<p>
+       The denominator normalises the normal direction, so multiplying the line equation by a nonzero constant does not change the distance. The line equation is not just a formula to memorise: it expresses all points satisfying a geometric condition.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        Line y=2x−1 and line y=−x+5 meet at 2x−1=−x+5, so x=2 and y=3. The line perpendicular to the first through (2,3) has slope −1/2.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="intersect" id="problem-intersect">
+<div class="exercise-head">
+<h3>
+        Intersect two lines
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Find the intersection of y=3x−2 and y=−x+6.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="6-intersect">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>At an intersection, the two line equations have the same y-value. Set the right sides equal.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="perp" id="problem-perp">
+<div class="exercise-head">
+<h3>
+        Perpendicular bisector
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A=(1,1), B=(7,3). Find the slope and y-intercept of their perpendicular bisector.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="6-perp">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Slope
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Intercept
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Find the midpoint and the negative reciprocal of the segment slope, then write the line equation.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="circles">
+<h2>
+      3. Circle equations and coordinate areas
+     </h2>
+<div class="vector-theory">
+<p>
+       A circle of centre (h,k) and radius r consists of all points whose distance from the centre is r. Squaring the distance formula gives
+      </p>
+<div class="equation plane-equation" data-notation="(x-h)^2+(y-k)^2=r^2">
+</div>
+<p>
+       To recover centre and radius from an expanded equation, complete the square in both x and y. The constant on the right must be positive for an ordinary circle. A zero right-hand side gives a single point; a negative one gives no real points.
+      </p>
+<p>
+       For points A, B, C, use their coordinate differences as two sides. The absolute determinant gives twice the triangle area: it is the area of the parallelogram formed by those two side vectors. A zero determinant means the points are collinear.
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo><mo>(</mo><msub><mi>y</mi><mn>3</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo>)</mo><mo>−</mo><mo>(</mo><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo>)</mo><mo>(</mo><msub><mi>x</mi><mn>3</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo><mo>|</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>
+       For polygon areas, split the polygon into triangles; avoid counting the same interior region twice. These methods will be extended to three-dimensional distances and vector products in Vectors and Solid Geometry.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        x²+y²−6x+4y−3=0 becomes (x−3)²+(y+2)²=16. Centre=(3,−2), radius=4.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="circle" id="problem-circle">
+<div class="exercise-head">
+<h3>
+        Read a circle equation
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Find the centre and radius of x²+y²+4x−8y−5=0.
+      </div>
+<div class="fields vector-fields">
+<label>
+        Centre x
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Centre y
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Radius
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Complete the square in x and y separately. Read the centre and radius from the standard circle equation.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="det" id="problem-det">
+<div class="exercise-head">
+<h3>
+        Coordinate triangle area
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A=(1,1), B=(7,3), C=(2,6). Find the area.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="6-det">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Area
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Construct the triangle. Use half the absolute determinant of the two displacement vectors from one vertex.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Use the notebook for your calculations; give exact answers unless the question requests rounding.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="length">
+<legend>
+        Coordinates
+       </legend>
+<div class="plane-task">
+        A=(−1,−2), B=(5,6). Find distance and midpoint x.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Distance
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Midpoint x
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="distance">
+<legend>
+        Point to a line
+       </legend>
+<div class="plane-task">
+        Find the distance from P=(3,4) to 3x+4y=10.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Distance
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="circle">
+<legend>
+        Circle equation
+       </legend>
+<div class="plane-task">
+        Find centre and radius of x²+y²−2x+6y+1=0.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Centre x
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Centre y
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Radius
+         <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="plane-final.html">
+      Next: Final assessment →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

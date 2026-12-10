@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   From geometry to calculus | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/vectors.css" rel="stylesheet"/>
+  <link href="assets/curved.css" rel="stylesheet"/>
+  <script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+  <script defer="" src="assets/course-curved-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/vector-symbolic.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/curved-model.js">
+  </script>
+  <script defer="" src="assets/curved-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+<link rel="stylesheet" href="assets/visual-lessons.css?v=20261209-fix1">
+<script defer src="assets/visual-lessons.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="curved-5" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Geometry of curved solids
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="curved-1.html">
+        1. Cylinders: sections, capacity and surfaces
+       </a>
+      </li>
+      <li>
+       <a href="curved-2.html">
+        2. Cones and frustums: similarity and nets
+       </a>
+      </li>
+      <li>
+       <a href="curved-3.html">
+        3. Spheres and spherical sections
+       </a>
+      </li>
+      <li>
+       <a href="curved-4.html">
+        4. Composite and hollow solids
+       </a>
+      </li>
+      <li class="current">
+       <a href="curved-5.html">
+        5. From geometry to calculus
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#disks">
+         Add cross-sectional areas
+        </a>
+        <a href="#washers">
+         Holes and shells
+        </a>
+        <a href="#surface">
+         A curved surface is not a stack of flat circles
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="curved-final.html">
+        6. Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main">
+    <header class="lesson-header">
+     <p class="breadcrumb">
+      Geometry of curved solids / Lesson 5
+     </p>
+     <h1>
+      From geometry to calculus
+     </h1>
+     <p class="lead">
+      Use the geometry you already know to derive volume and surface formulas and then handle shapes with no elementary formula.
+     </p>
+     <p class="feedback" id="connection-status">
+     </p>
+    </header>
+
+
+    <div class="limit-entry vector-entry">
+     <strong>
+      Learning goal
+     </strong>
+     <p>
+      Choose an axis, describe the cross-section or shell, and compute volume or surface area by integration. Integral Calculus is recommended before this lesson.
+     </p>
+     <p>
+      For exact answers, use π and fractions rather than rounding. The mathematical notebook accepts named quantities and exact calculations.
+     </p>
+    </div>
+    <section class="lesson-section" id="disks">
+     <h2>
+      1. Add cross-sectional areas
+     </h2>
+     <div class="vector-theory">
+      <p>
+       For a solid with perpendicular cross-section area A(z), a thin slice has approximate volume A(z)Δz. As the maximum slice thickness tends to zero, the volume tends to the definite integral of A over the height. The section area is measured in square units and dz in length units, so the result is cubic.
+      </p>
+      <math display="block">
+       <mrow>
+        <mi>
+         V
+        </mi>
+        <mo>
+         =
+        </mo>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mi>
+         A
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         z
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi>
+         d
+        </mi>
+        <mi>
+         z
+        </mi>
+       </mrow>
+      </math>
+      <p>
+       For a cone with base radius r, height h and z measured from its apex, the section radius is rz/h. Integrate πr²z²/h² from 0 to h: the antiderivative is πr²z³/(3h²), so V=πr²h/3. For a ball the area is π(R²−z²). Integrating from −R to R gives 4πR³/3.
+      </p>
+      <p>
+       To obtain the cap formula, integrate that ball section area from R−h to R. Evaluating π(R²z−z³/3) at both bounds gives π(Rh²−h³/3). The same method handles an arbitrary profile.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        A body has radius 1+z on 0≤z≤2. Its volume is π∫₀²(1+z)² dz = π[(1+z)³/3]₀² = 26π/3.
+       </p>
+      </div>
+     </div>
+     
+<details class="visual-lesson" data-visual-lesson="sphere" id="visual-explanation" open>
+<summary><span class="visual-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span class="visual-heading"><strong>Video explanation: Why a sphere has volume 4πR³/3</strong><small>Visual explanation · 55 seconds · 5 chapters</small></span></summary>
+<div class="visual-body"><p>Use a right triangle to determine the radius of a cross-section, then integrate its area. Pause, replay or jump to any chapter. This video is optional and has no audio.</p>
+<video controls playsinline preload="metadata" poster="videos/visual-sphere.jpg" aria-label="Why a sphere has volume 4πR³/3"><source src="videos/visual-sphere.mp4" type="video/mp4"/>Your browser cannot play this video. Read the transcript below.</video>
+<p class="visual-media-fallback" role="status" hidden>Video could not be played. <a href="videos/visual-sphere.mp4" target="_blank" rel="noopener">Open the MP4 directly</a> or read the explanation below.</p>
+<div class="visual-chapters" aria-label="Video chapters"><button type="button" data-start="0.00">0:00 · Start with a sphere</button><button type="button" data-start="11.25">0:11 · Find the section radius</button><button type="button" data-start="22.50">0:22 · Turn radius into area</button><button type="button" data-start="33.75">0:33 · Add thin slices</button><button type="button" data-start="45.00">0:45 · Evaluate the integral</button></div>
+<details class="visual-transcript"><summary>Read the explanation</summary><ol><li><strong>Start with a sphere.</strong> Every point on the surface is at distance R from the centre. Cut perpendicular to a vertical axis through the centre. Each interior horizontal section is a disk.</li><li><strong>Find the section radius.</strong> At height z, the radius of the sphere, the vertical height and the section radius make a right triangle. The section radius changes with height.</li><li><strong>Turn radius into area.</strong> The area of a circular section is π times its radius squared. Substitute the previous equation. At the centre the area is πR²; at the poles it is zero.</li><li><strong>Add thin slices.</strong> A thin slice has approximately the volume of a short cylinder: area times thickness. Add the slices from −R to R. As the largest slice width approaches zero, the sum becomes exact.</li><li><strong>Evaluate the integral.</strong> Integrate the polynomial. The expression is even, so we can integrate from 0 to R and double the result. The volume formula follows from the geometry of the circular sections.</li></ol></details></div></details>
+<form class="exercise limit-problem vector-problem curved-problem" data-exercise="cone" id="problem-cone">
+      <div class="exercise-head">
+       <h3>
+        Recover the cone formula
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A cone has height 9 and base radius 3. Let z run from apex to base. Find the coefficient of z² in A(z)/π and evaluate the volume.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "cone", "r": 3, "h": 9, "cut": 6}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Coefficient
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="profile" id="problem-profile">
+      <div class="exercise-head">
+       <h3>
+        A nonstandard profile
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A vessel is generated by radius √(1+z) for 0≤z≤8. Find its top radius and its volume.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "profile", "profile": "root", "h": 8}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Top radius
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="washers">
+     <h2>
+      2. Holes and shells
+     </h2>
+     <div class="vector-theory">
+      <p>
+       When a slice has an inner cavity, subtract the smaller disk from the larger one. Measure both radii from the
+       <em>
+        axis of rotation
+       </em>
+       , not from the coordinate axis unless they coincide. The area of a washer is π(R²−r²). For a vertical axis and a region described by height H(x) at radius x, a thin cylindrical shell instead has volume approximately 2πxH(x)Δx.
+      </p>
+      <math display="block">
+       <mrow>
+        <mi>
+         V
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mi>
+         π
+        </mi>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mo>
+         (
+        </mo>
+        <msup>
+         <mi>
+          R
+         </mi>
+         <mn>
+          2
+         </mn>
+        </msup>
+        <mo>
+         −
+        </mo>
+        <msup>
+         <mi>
+          r
+         </mi>
+         <mn>
+          2
+         </mn>
+        </msup>
+        <mo>
+         )
+        </mo>
+        <mi>
+         d
+        </mi>
+        <mi>
+         z
+        </mi>
+       </mrow>
+      </math>
+      <math display="block">
+       <mrow>
+        <mi>
+         V
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mn>
+         2
+        </mn>
+        <mi>
+         π
+        </mi>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mi>
+         x
+        </mi>
+        <mi>
+         H
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         x
+        </mi>
+        <mo>
+         )
+        </mo>
+        <mi>
+         d
+        </mi>
+        <mi>
+         x
+        </mi>
+       </mrow>
+      </math>
+      <p>
+       Use disks and washers when cross-sections are simple; use shells when heights are easier to express in terms of radius. Avoid counting a region twice if it crosses the rotation axis.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        A hollow body has outer radius 3+z, inner radius 1, and 0≤z≤2. Its volume is π∫₀²((3+z)²−1)dz = 92π/3.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="washer" id="problem-washer">
+      <div class="exercise-head">
+       <h3>
+        A tapered bore
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A hollow part has outer radius 4, inner radius 1+z, for 0≤z≤2. Compute the material volume.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "profile", "profile": "bore", "h": 2}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Material volume
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="shell" id="problem-shell">
+      <div class="exercise-head">
+       <h3>
+        A shell calculation
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       The region 0≤x≤2, 0≤y≤4−x² rotates about the y-axis. Use shells. Find the coefficient of π in the shell integral result.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "profile", "profile": "parabola", "h": 4}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Volume / π
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Shell radius is x; height is 4−x².
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="surface">
+     <h2>
+      3. A curved surface is not a stack of flat circles
+     </h2>
+     <div class="vector-theory">
+      <p>
+       A small straight generator of length ds at radius r sweeps out a narrow frustum with lateral area approximately 2πr ds. For a differentiable profile r(z), Pythagoras gives ds=√(1+(dr/dz)²) dz. This yields the lateral surface formula
+      </p>
+      <math display="block">
+       <mrow>
+        <mi>
+         A
+        </mi>
+        <mo>
+         =
+        </mo>
+        <mn>
+         2
+        </mn>
+        <mi>
+         π
+        </mi>
+        <msubsup>
+         <mo>
+          ∫
+         </mo>
+         <mi>
+          a
+         </mi>
+         <mi>
+          b
+         </mi>
+        </msubsup>
+        <mi>
+         r
+        </mi>
+        <mo>
+         (
+        </mo>
+        <mi>
+         z
+        </mi>
+        <mo>
+         )
+        </mo>
+        <msqrt>
+         <mrow>
+          <mn>
+           1
+          </mn>
+          <mo>
+           +
+          </mo>
+          <msup>
+           <mrow>
+            <mo>
+             (
+            </mo>
+            <msup>
+             <mi>
+              r
+             </mi>
+             <mo>
+              ′
+             </mo>
+            </msup>
+            <mo>
+             (
+            </mo>
+            <mi>
+             z
+            </mi>
+            <mo>
+             )
+            </mo>
+            <mo>
+             )
+            </mo>
+           </mrow>
+           <mn>
+            2
+           </mn>
+          </msup>
+         </mrow>
+        </msqrt>
+        <mi>
+         d
+        </mi>
+        <mi>
+         z
+        </mi>
+       </mrow>
+      </math>
+      <p>
+       For r(z)=R constant, this gives 2πRh. For a cone r(z)=Rz/h, the square root is constant l/h, yielding πRl. For a sphere r(z)=√(R²−z²), the product r√(1+r′²)=R on the open interval (−R,R), giving 4πR² by a limiting integral. Flat caps and bases are separate areas; do not add them unless they are exposed.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        For r(z)=z on 0≤z≤3, the derivative equals 1. Lateral area is 2π√2∫₀³z dz = 9π√2.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="cone-surface" id="problem-cone-surface">
+      <div class="exercise-head">
+       <h3>
+        Compare geometric and calculus methods
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A cone has r=3, h=4. Using its linear radius profile, find the constant arc-length factor and lateral area.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Arc-length factor
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Lateral area
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="cap-surface" id="problem-cap-surface">
+      <div class="exercise-head">
+       <h3>
+        A curved band
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A sphere of radius 5 is cut by planes z=−2 and z=2. Find the curved band area only.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "sphere", "R": 5, "z": 2, "lower": -2}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Curved area
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        No circular end faces are included.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <h2>
+      Assessment
+     </h2>
+     <p>
+      Solve these independently. The notebook is available for your working. Exact expressions involving π and square roots are accepted where the question asks for an exact result.
+     </p>
+     <form id="assessment-form">
+      <fieldset data-assessment="disk">
+       <legend>
+        A disk integral
+       </legend>
+       <div class="curved-task">
+        A body has radius z on 0≤z≤3. Compute its volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="washer">
+       <legend>
+        A washer integral
+       </legend>
+       <div class="curved-task">
+        Outer radius 3, inner radius z, 0≤z≤2. Compute the material volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="surface">
+       <legend>
+        A surface integral
+       </legend>
+       <div class="curved-task">
+        Radius 2z on 0≤z≤1. Find curved area only.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="curved-final.html">
+      Next: Final assessment →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

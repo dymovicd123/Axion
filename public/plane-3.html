@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Similarity and right triangles | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<link href="assets/plane.css" rel="stylesheet"/>
+<script defer="" src="assets/course-plane-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/plane-scenes.js"></script><script defer="" src="assets/plane-model.js">
+</script>
+<script defer="" src="assets/plane-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="plane-3" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Plane geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="plane-1.html">
+        1. Points, lines and angles
+       </a>
+</li>
+<li>
+<a href="plane-2.html">
+        2. Triangles and congruence
+       </a>
+</li>
+<li class="current">
+<a href="plane-3.html">
+        3. Similarity and right triangles
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#similar">
+         Similarity and proportional lengths
+        </a>
+<a href="#right">
+         Pythagoras and its converse
+        </a>
+<a href="#trig">
+         Right-triangle trigonometry
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="plane-4.html">
+        4. Quadrilaterals, polygons and areas
+       </a>
+</li>
+<li>
+<a href="plane-5.html">
+        5. Circles, chords and tangents
+       </a>
+</li>
+<li>
+<a href="plane-6.html">
+        6. Coordinate geometry
+       </a>
+</li>
+<li>
+<a href="plane-final.html">
+        7. Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Plane geometry / Lesson 3
+     </p>
+<h1>
+      Similarity and right triangles
+     </h1>
+<p class="lead">
+      Recognise the same shape at different scales and use it to recover lengths that cannot be measured directly.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Use similarity, proportional lengths, Pythagoras and right-triangle trigonometry.
+     </p>
+<p>
+      Read the given facts, choose a geometric property, then calculate. Use the notebook for exact fractions, π and radicals.
+     </p>
+</div>
+<section class="lesson-section" id="similar">
+<h2>
+      1. Similarity and proportional lengths
+     </h2>
+<div class="vector-theory">
+<p>
+       Similar figures have equal corresponding angles and proportional corresponding lengths. The scale factor k is a ratio of a length in the image to its corresponding length in the original. AA, SAS with proportional adjacent sides, and SSS with proportional sides establish similarity of triangles. Write vertices in corresponding order before constructing ratios.
+      </p>
+<p>
+       If a line DE is drawn inside triangle ABC parallel to BC, the triangles ADE and ABC are similar by AA: ∠ADE = ∠ABC and ∠AED = ∠ACB. Hence AD/AB = AE/AC = DE/BC. The ratio of the small triangle to the whole triangle is not AD/DB.
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>AD</mi></mrow><mrow><mi>AB</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>AE</mi></mrow><mrow><mi>AC</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>DE</mi></mrow><mrow><mi>BC</mi></mrow></mfrac></mrow></math></div>
+<p>
+       Length ratios are k, while areas scale as k². This follows because both a base and its perpendicular height scale by k.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="D and E lie on AB and AC. DE is parallel to BC." role="img" viewbox="0 0 520 290">
+<polygon class="plane-face" points="260.000,40.000 50.000,250.000 470.000,250.000">
+</polygon>
+<line class="plane-edge" x1="134.000" x2="386.000" y1="166.000" y2="166.000">
+</line>
+<circle class="plane-dot" cx="260.0" cy="40.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="269.0" y="30.0">
+         A
+        </text>
+<circle class="plane-dot" cx="50.0" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="39.0" y="267.0">
+         B
+        </text>
+<circle class="plane-dot" cx="470.0" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="479.0" y="267.0">
+         C
+        </text>
+<circle class="plane-dot" cx="134.0" cy="166.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="123.0" y="183.0">
+         D
+        </text>
+<circle class="plane-dot" cx="386.0" cy="166.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="395.0" y="183.0">
+         E
+        </text>
+</svg>
+<figcaption>
+        D and E lie on AB and AC. DE is parallel to BC.
+       </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        AD=3, DB=2, AC=10, BC=15. Then AB=5 and the small-to-large ratio is 3/5. AE=6 and DE=9.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="parallel" id="problem-parallel">
+<div class="exercise-head">
+<h3>
+        A parallel cut
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       DE ∥ BC, D is on AB and E is on AC. AD=4, DB=6, AC=15, BC=20. Find AE and DE.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="3-parallel">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        AE
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        DE
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Triangles ADE and ABC are similar by AA. Use AD/AB as the scale factor for corresponding lengths.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="scale" id="problem-scale">
+<div class="exercise-head">
+<h3>
+        Similar areas
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Similar triangles have areas 36 and 81 cm². The smaller triangle has a side of length 10 cm. Find the corresponding longer side and the length scale factor.
+      </div>
+<div class="fields vector-fields">
+<label>
+        Longer side
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Scale factor
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>The ratio of areas is the square of the ratio of corresponding lengths.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="right">
+<h2>
+      2. Pythagoras and its converse
+     </h2>
+<div class="vector-theory">
+<p>
+       For a right triangle with legs a and b and hypotenuse c, the Pythagorean theorem states that the area of the square on c equals the sum of areas of the squares on the legs.
+      </p>
+<div class="equation plane-equation" data-notation="a^2+b^2=c^2">
+</div>
+<p>
+       One area proof arranges four copies of the same right triangle in a square of side a+b, leaving a central square of side c. Its area is (a+b)² − 4(ab/2) = a²+b². Conversely, if positive side lengths form a triangle and the square of its largest side equals the sum of the other two squares, the triangle is right. For a nonright triangle, the formula is not applicable without first constructing an altitude.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="Right triangle ABC. The angle at A is 90°; BC is the hypotenuse." role="img" viewbox="0 0 520 290">
+<polygon class="plane-face" points="181.250,250.000 338.750,250.000 181.250,40.000">
+</polygon>
+<circle class="plane-dot" cx="181.25" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="170.25" y="267.0">
+         A
+        </text>
+<circle class="plane-dot" cx="338.75" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="347.75" y="267.0">
+         B
+        </text>
+<circle class="plane-dot" cx="181.25" cy="40.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="170.25" y="30.0">
+         C
+        </text>
+<text class="plane-dimension" text-anchor="middle" x="260.0" y="264.4375">
+         6
+        </text>
+<text class="plane-dimension" text-anchor="middle" x="165.5" y="145.0">
+         8
+        </text>
+</svg>
+<figcaption>
+        Right triangle ABC. The angle at A is 90°; BC is the hypotenuse.
+       </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A ladder of length 13 reaches a wall 12 m above the ground. The horizontal distance is √(13²−12²)=5 m. The ladder is the hypotenuse, not a leg.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="distance" id="problem-distance">
+<div class="exercise-head">
+<h3>
+        A diagonal across a rectangle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A rectangle has diagonal 17 and one side 8. Find its other side and area.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="3-distance">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Other side
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Area
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Draw a diagonal. It is the hypotenuse of a right triangle whose legs are the rectangle sides.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="classify" id="problem-classify">
+<div class="exercise-head">
+<h3>
+        Check the converse
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A triangle has side lengths 9, 12 and 15. Is it a right triangle? Find the altitude perpendicular to the hypotenuse.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="3-classify">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Right?
+        <select name="a1" required="">
+<option value="">
+          Choose
+         </option>
+<option value="yes">
+          yes
+         </option>
+<option value="no">
+          no
+         </option>
+</select>
+</label>
+<label>
+        Altitude
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Test the Pythagorean equality. Draw the altitude to the longest side and express the area in two ways.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="trig">
+<h2>
+      3. Right-triangle trigonometry
+     </h2>
+<div class="vector-theory">
+<p>
+       For an acute angle θ in a right triangle, sine is opposite/hypotenuse, cosine is adjacent/hypotenuse and tangent is opposite/adjacent. These ratios depend only on θ by AA similarity. Identify the side relative to the chosen angle: the hypotenuse is always opposite the right angle.
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>opposite</mtext></mrow><mrow><mtext>hypotenuse</mtext></mrow></mfrac></mrow></math></div>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>cos</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>adjacent</mtext></mrow><mrow><mtext>hypotenuse</mtext></mrow></mfrac></mrow></math></div>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>tan</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>opposite</mtext></mrow><mrow><mtext>adjacent</mtext></mrow></mfrac></mrow></math></div>
+<p>
+       The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by c². Exact values for 30°, 45° and 60° follow from a bisected equilateral triangle or an isosceles right triangle. In numerical calculations use degrees if the problem is in degrees. An angle of elevation is measured above the horizontal; if the observer is above ground, add their height to the vertical rise.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A tower stands 20 m horizontally from an observer at ground level. At an elevation of 45°, height = 20 tan 45° = 20 m. For an observer at 1.5 m, total height is 21.5 m.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="ratios" id="problem-ratios">
+<div class="exercise-head">
+<h3>
+        Three ratios
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       A right triangle has sides 5, 12, 13. Angle θ is opposite the side of length 5. Find sin θ and tan θ.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="3-ratios">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        sin θ
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        tan θ
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Label the opposite, adjacent and hypotenuse relative to θ. Sine and tangent use different denominators.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="tower" id="problem-tower">
+<div class="exercise-head">
+<h3>
+        An inaccessible height
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       From a point 18 m from the base of a tower, the angle of elevation is 30°. The observer’s eye is 1.6 m above ground. Find the vertical rise from eye level exactly, and the full tower height to the nearest 0.01 m.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="3-tower">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        Rise (m)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Height (m)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Draw the horizontal line from the observer’s eye to the tower. Use tangent in the right triangle above this line, then add the eye height.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Use the notebook for your calculations; give exact answers unless the question requests rounding.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="similar">
+<legend>
+        Scale a triangle
+       </legend>
+<div class="plane-task">
+        Corresponding sides are 6 and 15. The smaller area is 24. Find the larger area.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="right">
+<legend>
+        Right triangle
+       </legend>
+<div class="plane-task">
+        The legs of a right triangle are 7 and 24. Find its hypotenuse and area.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Hypotenuse
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Area
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="trig">
+<legend>
+        Angle ratio
+       </legend>
+<div class="plane-task">
+        A right triangle has hypotenuse 20 and angle 30°. Find the opposite and adjacent lengths exactly.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Opposite
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Adjacent
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="plane-4.html">
+      Next: Quadrilaterals, polygons and areas →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

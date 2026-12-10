@@ -13,6 +13,7 @@ const answers = {
             balance: { h: 4, k: -9 },
             leading: { a: 3, h: 2, k: -7 },
             rewrite: { expression: '6+4x-2x^2' },
+            repair: { difference: -18, expression: '-2(x-3)^2+5' },
             minimum: { a: 2, h: -3, k: -13, other: -1 }
         },
         assessment: {
@@ -41,7 +42,7 @@ const answers = {
     }
 };
 test(
-    'all twenty new practice and assessment keys accept valid solutions',
+    'quadratic transformation practice and assessment keys accept valid solutions',
     () => {
         for (const [lesson, group] of Object.entries(answers)) {
             for (const [id, answer] of Object.entries(group.practice))

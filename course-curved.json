@@ -1,0 +1,863 @@
+[
+  {
+    "id": "curved-1",
+    "title": "Cylinders: sections, capacity and surfaces",
+    "practice": {
+      "axial": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          2.5,
+          60
+        ],
+        "feedback": "By Pythagoras, 2r = √(169 − 144) = 5. The radius is 5/2 and the rectangle has area 5 × 12 = 60.",
+        "hint": "Find the width before dividing by two."
+      },
+      "chord": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          8,
+          56
+        ],
+        "feedback": "The width is a chord of the base: 2√(25 − 9) = 8. The area is 8 × 7 = 56.",
+        "hint": "Draw the perpendicular from the centre to the chord."
+      },
+      "capacity": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          6,
+          {
+            "type": "exactExpression",
+            "expression": "64π"
+          }
+        ],
+        "feedback": "96π/(16π)=6 cm. Another 4 cm requires 64π cm³.",
+        "hint": "Divide volume by the area of the base."
+      },
+      "scale": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "648π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "180π"
+          }
+        ],
+        "feedback": "Volume scales by 27 and area by 9.",
+        "hint": "Apply different scale factors for area and volume."
+      },
+      "open": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "69π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "90π"
+          }
+        ],
+        "feedback": "The lateral area is 60π and the base adds 9π. Capacity is 90π.",
+        "hint": "Include exactly one disk."
+      },
+      "net": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "288π"
+          },
+          192,
+          "first"
+        ],
+        "feedback": "First r = 6, h = 8, so V = 288π. Second r = 4/π, h = 12π, so V = 192. The first is larger.",
+        "hint": "Divide the chosen circumference by 2π. The other side is the height."
+      }
+    },
+    "assessment": {
+      "axial": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          4,
+          17
+        ],
+        "feedback": "r=4, diagonal=√(64+225)=17.",
+        "hint": ""
+      },
+      "volume": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          4,
+          {
+            "type": "exactExpression",
+            "expression": "90π"
+          }
+        ],
+        "feedback": "h=4; area=40π+50π.",
+        "hint": ""
+      },
+      "material": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "60π"
+          }
+        ],
+        "feedback": "Use circumference × length.",
+        "hint": ""
+      }
+    }
+  },
+  {
+    "id": "curved-2",
+    "title": "Cones and frustums: similarity and nets",
+    "practice": {
+      "half": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          3,
+          {
+            "type": "exactExpression",
+            "expression": "18π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "126π"
+          }
+        ],
+        "feedback": "The small height is 6, so volume = π·9·6/3 = 18π; total = 144π.",
+        "hint": "The ratio of linear dimensions is 1/2."
+      },
+      "inverse": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          12,
+          {
+            "type": "exactExpression",
+            "expression": "100π"
+          }
+        ],
+        "feedback": "h=√(169−25)=12; V=π·25·12/3.",
+        "hint": ""
+      },
+      "surface": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          13,
+          {
+            "type": "exactExpression",
+            "expression": "65π"
+          }
+        ],
+        "feedback": "l=13 and lateral area=π·5·13.",
+        "hint": "The shade has no bottom disk."
+      },
+      "cone-net": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          10,
+          216,
+          {
+            "type": "exactExpression",
+            "expression": "60π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "96π"
+          }
+        ],
+        "feedback": "l=10, θ=360·6/10=216°. The area is 60π and volume 96π.",
+        "hint": "Find the generator using Pythagoras, then equate arc length and base circumference."
+      },
+      "frustum": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          12,
+          {
+            "type": "exactExpression",
+            "expression": "224π"
+          }
+        ],
+        "feedback": "The radii are in ratio 2:1, so H=12. Volume=π·6·(64+32+16)/3=224π.",
+        "hint": ""
+      },
+      "frustum-area": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          {
+            "type": "exactExpression",
+            "expression": "55π"
+          }
+        ],
+        "feedback": "l=√(16+9)=5; wall area=π(7+4)5.",
+        "hint": ""
+      }
+    },
+    "assessment": {
+      "similar": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          0.037037037037037035
+        ],
+        "feedback": "The volume scales with the cube of the height ratio.",
+        "hint": ""
+      },
+      "net": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          9,
+          12,
+          {
+            "type": "exactExpression",
+            "expression": "324π"
+          }
+        ],
+        "feedback": "r=9, h=12; V=324π.",
+        "hint": ""
+      },
+      "frustum": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "105π"
+          }
+        ],
+        "feedback": "π·5·(9+18+36)/3=105π.",
+        "hint": ""
+      }
+    }
+  },
+  {
+    "id": "curved-3",
+    "title": "Spheres and spherical sections",
+    "practice": {
+      "section": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          12,
+          {
+            "type": "exactExpression",
+            "expression": "24π"
+          }
+        ],
+        "feedback": "ρ=12 and circumference=2πρ=24π.",
+        "hint": ""
+      },
+      "recover": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          12
+        ],
+        "feedback": "d=√(100−64)=6, so the separation is 2d=12.",
+        "hint": "The planes are on opposite sides of the centre."
+      },
+      "hemisphere": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "128π/3"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "48π"
+          }
+        ],
+        "feedback": "Half the sphere volume is 128π/3; curved area 32π plus base 16π.",
+        "hint": ""
+      },
+      "equal": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          1.5,
+          2
+        ],
+        "feedback": "Each volume is one eighth, so radius halves. Eight times one quarter is two.",
+        "hint": ""
+      },
+      "cap": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          8,
+          {
+            "type": "exactExpression",
+            "expression": "416π/3"
+          }
+        ],
+        "feedback": "d=6, radius=8; volume=π·16·(10−4/3)=416π/3.",
+        "hint": ""
+      },
+      "sphere-cut": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "answer": [
+          -3,
+          3,
+          {
+            "type": "exactExpression",
+            "expression": "52π/3"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "132π"
+          }
+        ],
+        "feedback": "The two heights are ±3. Each small cap has volume 52π/3. The middle volume is 500π/3−104π/3=132π.",
+        "hint": "Compute the section radius first; use the upper cap height 5−3."
+      }
+    },
+    "assessment": {
+      "section": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "25π"
+          }
+        ],
+        "feedback": "ρ=5; area=25π.",
+        "hint": ""
+      },
+      "surface": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "72π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "144π"
+          }
+        ],
+        "feedback": "Use half the sphere formulas.",
+        "hint": ""
+      },
+      "cap": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "64π/3"
+          }
+        ],
+        "feedback": "h=2, V=π·4·(6−2/3)=64π/3.",
+        "hint": ""
+      }
+    }
+  },
+  {
+    "id": "curved-4",
+    "title": "Composite and hollow solids",
+    "practice": {
+      "capsule": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          14,
+          {
+            "type": "exactExpression",
+            "expression": "544π/3"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "112π"
+          }
+        ],
+        "feedback": "Length=6+8=14; volume=96π+256π/3; area=48π+64π.",
+        "hint": ""
+      },
+      "cone-cylinder": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "57π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "54π"
+          }
+        ],
+        "feedback": "Volumes=45π+12π. Exposed area=30π+15π+9π.",
+        "hint": ""
+      },
+      "pipe": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "128π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "160π"
+          }
+        ],
+        "feedback": "Material=π·16·8. Surface=80π+48π+32π=160π.",
+        "hint": ""
+      },
+      "walls": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "244π/3"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "100π"
+          }
+        ],
+        "feedback": "Subtract 4π(125−64)/3; outer area=4π·25.",
+        "hint": ""
+      },
+      "tank-build": {
+        "keys": [
+          "r",
+          "parts",
+          "capacity",
+          "material",
+          "area",
+          "length"
+        ],
+        "answer": [
+          3,
+          "cap,4,cap",
+          72,
+          "205/6",
+          77,
+          11
+        ],
+        "feedback": "A closed capsule adds a cylinder and a sphere at each radius. One valid design is r=3, h=4, t=1/2, capacity=72π, material=205π/6, exterior area=77π, length=11. Other designs can also pass.",
+        "hint": "Count the two caps together as one sphere. Subtract inner volume from outer volume.",
+        "curvedModel": "tank"
+      },
+      "reverse": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          5,
+          {
+            "type": "exactExpression",
+            "expression": "66π"
+          }
+        ],
+        "feedback": "Subtract 36π for the sphere, then divide by 9π. The area is 30π+36π.",
+        "hint": ""
+      }
+    },
+    "assessment": {
+      "join": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "40π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "104π/3"
+          }
+        ],
+        "feedback": "Area=24π+16π, volume=24π+32π/3.",
+        "hint": ""
+      },
+      "tube": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "35π"
+          }
+        ],
+        "feedback": "Annulus area=7π.",
+        "hint": ""
+      },
+      "inverse": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "104π/3"
+          }
+        ],
+        "feedback": "Middle length=6; cylinder and ball total 104π/3.",
+        "hint": ""
+      }
+    }
+  },
+  {
+    "id": "curved-5",
+    "title": "From geometry to calculus",
+    "practice": {
+      "cone": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          0.1111111111111111,
+          {
+            "type": "exactExpression",
+            "expression": "27π"
+          }
+        ],
+        "feedback": "Radius=z/3; A/π=z²/9; integral=27π.",
+        "hint": ""
+      },
+      "profile": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          3,
+          {
+            "type": "exactExpression",
+            "expression": "40π"
+          }
+        ],
+        "feedback": "A(z)=π(1+z); integral=π(8+32)=40π.",
+        "hint": ""
+      },
+      "washer": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "70π/3"
+          }
+        ],
+        "feedback": "Integrate π(16−(1+z)²) from 0 to 2: 32π−26π/3=70π/3.",
+        "hint": ""
+      },
+      "shell": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          8
+        ],
+        "feedback": "2∫₀² x(4−x²)dx=2[2x²−x⁴/4]₀²=8.",
+        "hint": "Shell radius is x; height is 4−x²."
+      },
+      "cone-surface": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          1.25,
+          {
+            "type": "exactExpression",
+            "expression": "15π"
+          }
+        ],
+        "feedback": "r′=3/4, factor=√(1+9/16)=5/4; lateral area=15π.",
+        "hint": ""
+      },
+      "cap-surface": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "40π"
+          }
+        ],
+        "feedback": "The integrand for a sphere is constant 2πR. Multiply by width 4.",
+        "hint": "No circular end faces are included."
+      }
+    },
+    "assessment": {
+      "disk": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "9π"
+          }
+        ],
+        "feedback": "Integrate πz².",
+        "hint": ""
+      },
+      "washer": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "46π/3"
+          }
+        ],
+        "feedback": "Integral of π(9−z²)=46π/3.",
+        "hint": ""
+      },
+      "surface": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "2π*sqrt(5)"
+          }
+        ],
+        "feedback": "The derivative is 2. Integrate 2π√5·2z from 0 to 1, giving 2π√5.",
+        "hint": ""
+      }
+    }
+  },
+  {
+    "id": "curved-final",
+    "title": "Final assessment",
+    "practice": {},
+    "assessment": {
+      "f-cylinder": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          8,
+          {
+            "type": "exactExpression",
+            "expression": "72π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "66π"
+          }
+        ],
+        "feedback": "Width=6, h=8; V=72π and A=66π.",
+        "hint": ""
+      },
+      "f-cone": {
+        "keys": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "answer": [
+          5,
+          12,
+          {
+            "type": "exactExpression",
+            "expression": "65π"
+          }
+        ],
+        "feedback": "r=13(1800/13)/360=5; h=12.",
+        "hint": ""
+      },
+      "f-frustum": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "52π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "40π"
+          }
+        ],
+        "feedback": "Generator=5; volume=π(36+12+4).",
+        "hint": ""
+      },
+      "f-sphere": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "225π"
+          }
+        ],
+        "feedback": "Section radius=15.",
+        "hint": ""
+      },
+      "f-cap": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "45π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "36π"
+          }
+        ],
+        "feedback": "Cap h=3; V=9π(6−1)=45π.",
+        "hint": ""
+      },
+      "f-tank": {
+        "keys": [
+          "a1",
+          "a2"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "72π"
+          },
+          {
+            "type": "exactExpression",
+            "expression": "232π/3"
+          }
+        ],
+        "feedback": "Outer volume=64π+256π/3; subtract 72π.",
+        "hint": ""
+      },
+      "f-disks": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "56π/3"
+          }
+        ],
+        "feedback": "Integrate (2+z)²π.",
+        "hint": ""
+      },
+      "f-shell": {
+        "keys": [
+          "a1"
+        ],
+        "answer": [
+          {
+            "type": "exactExpression",
+            "expression": "9π"
+          }
+        ],
+        "feedback": "2π∫₀³ x(3−x)dx=9π.",
+        "hint": ""
+      }
+    }
+  }
+]

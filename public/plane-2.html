@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   Triangles and congruence | Axion
+  </title>
+<link href="assets/course.css" rel="stylesheet"/>
+<link href="assets/math-field.css" rel="stylesheet"/>
+<link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+<link href="assets/course-limits.css" rel="stylesheet"/>
+<link href="assets/derivative-study.css" rel="stylesheet"/>
+<link href="assets/vectors.css" rel="stylesheet"/>
+<link href="assets/plane.css" rel="stylesheet"/>
+<script defer="" src="assets/course-plane-meta.js">
+</script>
+<script defer="" src="assets/expression.js">
+</script>
+<script defer="" src="assets/math-field.js">
+</script>
+<script defer="" src="assets/course-notebook-ui.js">
+</script>
+<script defer="" src="assets/workshop-math.js">
+</script>
+<script defer="" src="assets/vector-symbolic.js">
+</script>
+<script defer="" src="assets/notebook-notation.js">
+</script>
+<script defer="" src="assets/quadratic-foundations.js">
+</script>
+<script defer="" src="assets/limits-study.js">
+</script>
+<script defer="" src="assets/plane-scenes.js"></script><script defer="" src="assets/plane-model.js">
+</script>
+<script defer="" src="assets/plane-ui.js">
+</script>
+<script defer="" src="assets/course.js">
+</script>
+<link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+<body data-lesson="plane-2" data-page="lesson" class="axion-interface">
+<header id="course-header">
+</header>
+<div class="lesson-shell ax-learning-shell">
+<aside class="course-sidebar">
+<a class="back-link" href="index.html">
+     ← All courses
+    </a>
+<details class="course-outline" open="">
+<summary>
+      Plane geometry
+     </summary>
+<ol class="outline-lessons">
+<li>
+<a href="plane-1.html">
+        1. Points, lines and angles
+       </a>
+</li>
+<li class="current">
+<a href="plane-2.html">
+        2. Triangles and congruence
+       </a>
+<nav aria-label="Lesson sections" class="lesson-outline">
+<a href="#sum">
+         Angle sum and triangle inequality
+        </a>
+<a href="#congruence">
+         Congruence and symmetry
+        </a>
+<a href="#centres">
+         Auxiliary lines and triangle centres
+        </a>
+<a href="#assessment">
+         Assessment
+        </a>
+</nav>
+</li>
+<li>
+<a href="plane-3.html">
+        3. Similarity and right triangles
+       </a>
+</li>
+<li>
+<a href="plane-4.html">
+        4. Quadrilaterals, polygons and areas
+       </a>
+</li>
+<li>
+<a href="plane-5.html">
+        5. Circles, chords and tangents
+       </a>
+</li>
+<li>
+<a href="plane-6.html">
+        6. Coordinate geometry
+       </a>
+</li>
+<li>
+<a href="plane-final.html">
+        7. Final assessment
+       </a>
+</li>
+</ol>
+</details>
+<div class="sidebar-progress">
+<span id="sidebar-status">
+      Loading progress…
+     </span>
+<progress id="lesson-progress" max="1" value="0">
+</progress>
+<small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+</div>
+</aside>
+<main class="lesson-main">
+<header class="lesson-header">
+<p class="breadcrumb">
+      Plane geometry / Lesson 2
+     </p>
+<h1>
+      Triangles and congruence
+     </h1>
+<p class="lead">
+      Learn how a small set of measurements determines a triangle, why triangle angles add to 180°, and how auxiliary constructions reveal its structure.
+     </p>
+<p class="feedback" id="connection-status">
+</p>
+</header>
+<div class="limit-entry vector-entry">
+<strong>
+      Learning goal
+     </strong>
+<p>
+      Use angle sums, congruence, isosceles properties and triangle centres; construct a circumcircle.
+     </p>
+<p>
+      Read the given facts, choose a geometric property, then calculate. Use the notebook for exact fractions, π and radicals.
+     </p>
+</div>
+<section class="lesson-section" id="sum">
+<h2>
+      1. Angle sum and triangle inequality
+     </h2>
+<div class="vector-theory">
+<p>
+       In a triangle, each side lies opposite one angle. Draw a line through one vertex parallel to the opposite side. The other two interior angles reappear as alternate interior angles at that vertex. Together with the vertex angle, they make a straight angle; hence the sum is 180°.
+      </p>
+<div class="equation plane-equation">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>A</mi><mo>+</mo><mo>∠</mo><mi>B</mi><mo>+</mo><mo>∠</mo><mi>C</mi><mo>=</mo><mn>180</mn><mo>°</mo></mrow></math></div>
+<p>
+       An exterior angle formed by extending a side equals the sum of the two nonadjacent interior angles. For three positive lengths to form a nondegenerate triangle, the sum of any two must be greater than the third. Equality gives a straight, collapsed figure. The longer side is opposite the larger angle.
+      </p>
+<figure class="plane-diagram">
+<svg aria-label="A triangle: the side opposite A is BC. Angles are named by their middle vertex." role="img" viewbox="0 0 520 290">
+<polygon class="plane-face" points="102.500,250.000 417.500,250.000 207.500,40.000">
+</polygon>
+<circle class="plane-dot" cx="102.5" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="91.5" y="267.0">
+         A
+        </text>
+<circle class="plane-dot" cx="417.5" cy="250.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="start" x="426.5" y="267.0">
+         B
+        </text>
+<circle class="plane-dot" cx="207.5" cy="40.0" r="3.2">
+</circle>
+<text class="plane-label" text-anchor="end" x="196.5" y="30.0">
+         C
+        </text>
+</svg>
+<figcaption>
+        A triangle: the side opposite A is BC. Angles are named by their middle vertex.
+       </figcaption>
+</figure>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        If angles are 2x, 3x and 4x, then 9x = 180°, so they are 40°, 60° and 80°. The longest side lies opposite 80°.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="angles" id="problem-angles">
+<div class="exercise-head">
+<h3>
+        Exterior angle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       In triangle ABC, ∠A = 42° and the exterior angle at C is 116°. Find ∠B and interior ∠C.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="2-angles">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        ∠B (°)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        ∠C (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>An exterior angle equals the sum of the two non-adjacent interior angles. The adjacent interior angle is supplementary.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="valid" id="problem-valid">
+<div class="exercise-head">
+<h3>
+        Possible side lengths
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Two sides of a triangle have lengths 7 and 12. Find the strict lower and upper bounds for the third side x.
+      </div>
+<div class="fields vector-fields">
+<label>
+        Lower bound (excluded)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Upper bound (excluded)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>The third side must be strictly greater than the difference and strictly less than the sum of the other two sides.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="congruence">
+<h2>
+      2. Congruence and symmetry
+     </h2>
+<div class="vector-theory">
+<p>
+       Congruent triangles match exactly under translations, rotations or reflections. In particular, corresponding side lengths and angles are equal. The standard criteria are SSS (three sides), SAS (two sides and included angle), ASA/AAS (two angles and a corresponding side), and hypotenuse–leg for right triangles. Three angles alone give similarity, not necessarily congruence. Two sides and a non-included angle do not in general determine a triangle.
+      </p>
+<p>
+       In an isosceles triangle AB = AC, the angles at B and C are equal. Draw the median from A to midpoint M of BC. The triangles ABM and ACM have three equal corresponding sides, so they are congruent by SSS. Therefore AM bisects the vertex angle and is perpendicular to BC. These are consequences, not assumptions.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        If AB = AC and ∠A = 40°, the equal base angles are (180−40)/2 = 70°. The median from A bisects 40° into two angles of 20°.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="iso" id="problem-iso">
+<div class="exercise-head">
+<h3>
+        Isosceles triangle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       AB=AC and ∠B=68°. M is the midpoint of BC. Find ∠A and ∠BAM.
+      </div>
+<div class="plane-workspace plane-inline-workspace" data-plane-workspace="2-iso">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        ∠A (°)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        ∠BAM (°)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>Equal sides imply equal base angles. The median from the apex also bisects the apex angle.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="criterion" id="problem-criterion">
+<div class="exercise-head">
+<h3>
+        Choose a sufficient condition
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       Two triangles have corresponding sides 5 and 8 and equal included angles of 50°. Which criterion proves congruence? If the remaining corresponding side in the first triangle is 6, find it in the second.
+      </div>
+<div class="fields vector-fields">
+<label>
+        Criterion
+        <select name="a1" required="">
+<option value="">
+          Choose
+         </option>
+<option value="SSS">
+          SSS
+         </option>
+<option value="SAS">
+          SAS
+         </option>
+<option value="ASA">
+          ASA
+         </option>
+<option value="AAA">
+          AAA
+         </option>
+</select>
+</label>
+<label>
+        Third side
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>The angle is between the two known sides. Which congruence criterion uses that information?</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="centres">
+<h2>
+      3. Auxiliary lines and triangle centres
+     </h2>
+<div class="vector-theory">
+<p>
+       A median joins a vertex to the midpoint of the opposite side. The three medians meet at the centroid, dividing each median in the ratio 2:1 from its vertex. An altitude passes through a vertex perpendicular to the opposite side line. Altitudes can lie outside an obtuse triangle. A perpendicular bisector passes through the midpoint of a side and is perpendicular to it; it need not pass through a vertex.
+      </p>
+<p>
+       Every point on the perpendicular bisector of AB is equally distant from A and B: reflect the segment through its bisector, or use congruent right triangles. The intersection O of the perpendicular bisectors of AB and BC satisfies OA = OB and OB = OC. Thus one circle centred at O passes through all three vertices. The third bisector also passes through O. This is the
+       <strong>
+        circumcentre
+       </strong>
+       , distinct from the centroid and incenter.
+      </p>
+<p>
+       An angle bisector instead consists of points equally distant from the two side lines. The three internal angle bisectors meet at the incenter, which is the centre of the inscribed circle.
+      </p>
+<div class="worked limit-worked">
+<h3>
+        Worked example
+       </h3>
+<p>
+        A median is 12 cm long. Its centroid divides it into 8 cm from the vertex and 4 cm from the side midpoint. For a right triangle, the midpoint of the hypotenuse is the circumcentre: all three vertices lie on its diameter circle.
+       </p>
+</div>
+</div>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="median" id="problem-median">
+<div class="exercise-head">
+<h3>
+        Locate the centroid
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Standard
+      </p>
+<div class="plane-task">
+       The median from vertex A to midpoint M has length 15 cm. Find AG and GM for the centroid G.
+      </div><div class="plane-workspace plane-inline-workspace" data-plane-workspace="2-median">Geometry workspace</div><input name="planeDrawing" type="hidden" value="[]"/>
+<div class="fields vector-fields">
+<label>
+        AG (cm)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        GM (cm)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>The centroid divides each median in a 2:1 ratio, starting at the vertex.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+<form class="exercise limit-problem vector-problem plane-problem" data-exercise="circumcircle" id="problem-circumcircle">
+<div class="exercise-head">
+<h3>
+        Construct the circumcircle
+       </h3>
+<span class="exercise-state">
+</span>
+</div>
+<p class="limit-task-level">
+       Construction
+      </p>
+<div class="plane-task">
+<p>
+<strong>
+         Construction brief:
+        </strong>
+        Draw the unique circle through the three given vertices. Use two perpendicular bisectors, construct their intersection, then use that point as the centre of a circle through a vertex. Use the diagram to check that all three vertices lie on it. Find its radius (the grid is in units) and the distance from the centre to AB.
+       </p>
+</div>
+<div class="plane-workspace" data-plane-workspace="circumcircle">
+</div>
+<div class="fields vector-fields">
+<input name="construction" type="hidden" value="[]"/>
+<label>
+        Radius
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+        Distance to AB
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<details class="optional-solution">
+<summary>
+        Need a hint?
+       </summary>
+<p>A point on a perpendicular bisector is equidistant from the side endpoints. Two such bisectors are enough.</p>
+</details>
+<button class="primary" type="submit">
+       Check answer
+      </button>
+<p class="feedback" role="status">
+</p>
+</form>
+</section>
+<section class="lesson-section" id="assessment">
+<h2>
+      Assessment
+     </h2>
+<p>
+      Work independently. Use the notebook for your calculations; give exact answers unless the question requests rounding.
+     </p>
+<form id="assessment-form">
+<fieldset data-assessment="sum">
+<legend>
+        Angle reasoning
+       </legend>
+<div class="plane-task">
+        The exterior angle at B is 130°, and ∠A is twice ∠C. Find ∠A and ∠C.
+       </div>
+<div class="fields vector-fields">
+<label>
+         ∠A (°)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         ∠C (°)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="iso">
+<legend>
+        Apex symmetry
+       </legend>
+<div class="plane-task">
+        An isosceles triangle has apex angle 72°. Find each base angle and the angle between its altitude and either equal side.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Base (°)
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+<label>
+         Half apex (°)
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<fieldset data-assessment="centre">
+<legend>
+        Circumcentre of a right triangle
+       </legend>
+<div class="plane-task">
+        A right triangle has hypotenuse 18. Find its circumradius.
+       </div>
+<div class="fields vector-fields">
+<label>
+         Radius
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+</label>
+</div>
+<p class="feedback" role="status">
+</p>
+</fieldset>
+<button class="primary" type="submit">
+       Submit assessment
+      </button>
+<p class="feedback" id="assessment-result" role="status">
+</p>
+</form>
+</section>
+<div class="lesson-end">
+<p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+<a class="secondary" href="index.html">
+      ← All courses
+     </a>
+<a class="primary" href="plane-3.html">
+      Next: Similarity and right triangles →
+     </a>
+</div>
+</main>
+</div>
+</body>
+</html>

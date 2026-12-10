@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+<script>
+(function () {
+    var root = document.documentElement;
+    try { root.dataset.theme = localStorage.getItem('axion-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { root.dataset.theme = 'light'; }
+    root.classList.add('axion-booting');
+    // Reveal only after the synchronous layout/module initializers have finished.
+    // This is independent of API responses, images, videos and WebGL assets.
+    document.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () { root.classList.remove('axion-booting'); });
+    }, { once: true });
+})();
+</script>
+<style>
+html.axion-booting body { visibility: hidden; }
+html.axion-booting { background: #f3f5fa; color-scheme: light; }
+html.axion-booting[data-theme="dark"] { background: #121826; color-scheme: dark; }
+</style>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Composite and hollow solids | Axion
+  </title>
+  <link href="assets/course.css" rel="stylesheet"/>
+  <link href="assets/math-field.css" rel="stylesheet"/>
+  <link href="assets/quadratic-foundations.css?v=20261209-fix1" rel="stylesheet"/>
+  <link href="assets/course-limits.css" rel="stylesheet"/>
+  <link href="assets/derivative-study.css" rel="stylesheet"/>
+  <link href="assets/vectors.css" rel="stylesheet"/>
+  <link href="assets/curved.css" rel="stylesheet"/>
+  <script type="importmap">
+   {"imports":{"three":"/vendor/three/three.module.js"}}
+  </script>
+  <script defer="" src="assets/course-curved-meta.js">
+  </script>
+  <script defer="" src="assets/expression.js">
+  </script>
+  <script defer="" src="assets/math-field.js">
+  </script>
+  <script defer="" src="assets/course-notebook-ui.js">
+  </script>
+  <script defer="" src="assets/workshop-math.js">
+  </script>
+  <script defer="" src="assets/vector-symbolic.js">
+  </script>
+  <script defer="" src="assets/notebook-notation.js">
+  </script>
+  <script defer="" src="assets/quadratic-foundations.js">
+  </script>
+  <script defer="" src="assets/limits-study.js">
+  </script>
+  <script defer="" src="assets/curved-model.js">
+  </script>
+  <script defer="" src="assets/curved-ui.js">
+  </script>
+  <script defer="" src="assets/course.js">
+  </script>
+ <link rel="stylesheet" href="assets/axion-design.css">
+<link rel="stylesheet" href="assets/axion-interface.css?v=20261209-fix1">
+<script defer src="assets/axion-interface.js?v=20261209-fix1"></script>
+</head>
+ <body data-lesson="curved-4" data-page="lesson" class="axion-interface">
+  <header id="course-header">
+  </header>
+  <div class="lesson-shell ax-learning-shell">
+   <aside class="course-sidebar">
+    <a class="back-link" href="index.html">
+     ← All courses
+    </a>
+    <details class="course-outline" open="">
+     <summary>
+      Geometry of curved solids
+     </summary>
+     <ol class="outline-lessons">
+      <li>
+       <a href="curved-1.html">
+        1. Cylinders: sections, capacity and surfaces
+       </a>
+      </li>
+      <li>
+       <a href="curved-2.html">
+        2. Cones and frustums: similarity and nets
+       </a>
+      </li>
+      <li>
+       <a href="curved-3.html">
+        3. Spheres and spherical sections
+       </a>
+      </li>
+      <li class="current">
+       <a href="curved-4.html">
+        4. Composite and hollow solids
+       </a>
+       <nav aria-label="Lesson sections" class="lesson-outline">
+        <a href="#join">
+         Add volumes, remove joining faces
+        </a>
+        <a href="#hollow">
+         Subtract the interior
+        </a>
+        <a href="#design">
+         Design within constraints
+        </a>
+        <a href="#assessment">
+         Assessment
+        </a>
+       </nav>
+      </li>
+      <li>
+       <a href="curved-5.html">
+        5. From geometry to calculus
+       </a>
+      </li>
+      <li>
+       <a href="curved-final.html">
+        6. Final assessment
+       </a>
+      </li>
+     </ol>
+    </details>
+    <div class="sidebar-progress">
+     <span id="sidebar-status">
+      Loading progress…
+     </span>
+     <progress id="lesson-progress" max="1" value="0">
+     </progress>
+     <small id="sidebar-assessment">
+      Assessment not completed
+     </small>
+    </div>
+   </aside>
+   <main class="lesson-main">
+    <header class="lesson-header">
+     <p class="breadcrumb">
+      Geometry of curved solids / Lesson 4
+     </p>
+     <h1>
+      Composite and hollow solids
+     </h1>
+     <p class="lead">
+      Real objects are often assembled from simple solids. Learn to count exactly what is filled, removed or exposed.
+     </p>
+     <p class="feedback" id="connection-status">
+     </p>
+    </header>
+    <div class="limit-entry vector-entry">
+     <strong>
+      Learning goal
+     </strong>
+     <p>
+      Decompose a body, distinguish interior capacity from material, and design a reservoir within constraints.
+     </p>
+     <p>
+      For exact answers, use π and fractions rather than rounding. The mathematical notebook accepts named quantities and exact calculations.
+     </p>
+    </div>
+    <section class="lesson-section" id="join">
+     <h2>
+      1. Add volumes, remove joining faces
+     </h2>
+     <div class="vector-theory">
+      <p>
+       If two solids have disjoint interiors, their volumes add. But the exterior surface of their union does not include faces hidden at a joint. For a cylinder capped by two hemispheres of the same radius, the volume is that of a cylinder plus a full ball. The exposed area is the cylinder's curved wall plus the full sphere area. There are no exterior circular bases.
+      </p>
+      <div class="curved-formula" data-notation="V=π*r^2*h+4π*r^3/3">
+      </div>
+      <div class="curved-formula" data-notation="A=2π*r*h+4π*r^2">
+      </div>
+      <p>
+       Here h is the length of the cylindrical middle, not the total end-to-end length h + 2r. Draw a profile and identify each joining plane before calculating.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        For r=3 and h=4, the volume is 36π+36π=72π and the exposed area is 24π+36π=60π.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="capsule" id="problem-capsule">
+      <div class="exercise-head">
+       <h3>
+        A capsule-shaped reservoir
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A capsule consists of a cylinder of radius 4 and middle length 6 with two hemispheres. Find its overall length, volume and exterior area.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "tank", "r": 4, "h": 6, "t": 0, "parts": ["cap", "3", "3", "cap"]}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Length
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Exterior area
+        <input autocomplete="off" maxlength="60" name="a3" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="cone-cylinder" id="problem-cone-cylinder">
+      <div class="exercise-head">
+       <h3>
+        A solid with a conical roof
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A cylinder has radius 3 and height 5. A cone of the same radius and height 4 is joined to its upper base. Find total volume and external area including the cylinder bottom.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "stack", "r": 3, "h": 5, "ch": 4}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Volume
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Area
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="hollow">
+     <h2>
+      2. Subtract the interior
+     </h2>
+     <div class="vector-theory">
+      <p>
+       A hollow solid has an outer envelope and an inner cavity. Material volume equals outer volume minus inner volume; capacity equals the cavity volume. For a tube with outer radius R, inner radius r and length h, the cross-section is an annulus. The material volume is π(R²−r²)h.
+      </p>
+      <p>
+       A tube open at both ends exposes the outside wall, inside wall, and two annular end faces. For a closed capsule with uniform radial wall thickness t, its outer radius R = r+t and the inner and outer cylindrical middle lengths are equal. The hemispherical ends have the respective inner and outer radii.
+      </p>
+      <p>
+       Do not subtract surface areas to obtain a material volume. Compare like units and distinguish the exterior surface from the entire boundary including the inner wall.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        A tube R=5, r=4, h=6 has material volume 54π. Its total exposed area is 60π+48π+18π=126π.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="pipe" id="problem-pipe">
+      <div class="exercise-head">
+       <h3>
+        A hollow pipe
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A pipe is open at both ends. Outer radius 5 cm, inner radius 3 cm, length 8 cm. Find material volume and the total exposed area.
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "tube", "r": 3, "R": 5, "h": 8}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Material volume (cm³)
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Exposed area (cm²)
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="walls" id="problem-walls">
+      <div class="exercise-head">
+       <h3>
+        A spherical shell
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A hollow ball has outer radius 5 and inner radius 4. Find material volume and the area of the outer surface only.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Material volume
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Outer area
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="design">
+     <h2>
+      3. Design within constraints
+     </h2>
+     <div class="vector-theory">
+      <p>
+       A design is not determined by one number. For a tank, volume, outside dimensions and material consumption are simultaneous requirements. Start with the internal radius and cylinder length, evaluate capacity, then add the wall thickness and test the outside constraints. Changing the radius affects volume more strongly than changing the middle length.
+      </p>
+      <p>
+       In the construction below each end cap is a hemisphere; each straight section is a cylinder with a fixed available length. All parts share a radius, so their circular seams coincide. Use the exploded view to see the components. Join only two end caps, with one to three straight parts between them.
+      </p>
+      <div class="worked limit-worked">
+       <h3>
+        Worked example
+       </h3>
+       <p>
+        A tank of internal radius 3, middle length 4 and thickness 1/2 has inner volume 72π; outer radius is 7/2, outside length is 11 and material volume is 205π/6. Its outside area is 77π.
+       </p>
+      </div>
+     </div>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="tank-build" id="problem-tank-build">
+      <div class="exercise-head">
+       <h3>
+        Build a reservoir within a material budget
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Design
+      </p>
+      <div class="curved-task">
+       <strong>
+        Design brief.
+       </strong>
+       Use a catalogue of hemispherical caps and cylinder lengths 2, 3 or 4. Choose an internal radius of 2, 3 or 4 and wall thickness 1/2. Assemble a closed tank. Capacity must be between 60π and 90π; material volume at most 40π; overall outside length at most 12. Calculate the capacity, material, exterior area and length for your own design. Enter volumes and area as coefficients of π (for example, write 15 for 15π).
+      </div>
+      <div class="curved-scene" data-curved-scene='{"kind": "tank-lab"}'>
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Internal radius
+        <select name="r" required="">
+         <option value="">
+          Choose radius
+         </option>
+         <option value="2">
+          2
+         </option>
+         <option value="3">
+          3
+         </option>
+         <option value="4">
+          4
+         </option>
+        </select>
+       </label>
+       <input name="parts" type="hidden" value=""/>
+       <label>
+        Capacity / π
+        <input autocomplete="off" maxlength="60" name="capacity" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Material volume / π
+        <input autocomplete="off" maxlength="60" name="material" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Exterior area / π
+        <input autocomplete="off" maxlength="60" name="area" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        Overall length
+        <input autocomplete="off" maxlength="60" name="length" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+        Count the two caps together as one sphere. Subtract inner volume from outer volume.
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+     <form class="exercise limit-problem vector-problem curved-problem" data-exercise="reverse" id="problem-reverse">
+      <div class="exercise-head">
+       <h3>
+        Recover a missing middle length
+       </h3>
+       <span class="exercise-state">
+       </span>
+      </div>
+      <p class="limit-task-level">
+       Standard
+      </p>
+      <div class="curved-task">
+       A capsule of radius 3 has volume 81π. Find its cylinder length and external surface area.
+      </div>
+      <div class="fields vector-fields">
+       <label>
+        Middle length
+        <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+       </label>
+       <label>
+        External area
+        <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+       </label>
+      </div>
+      <details class="optional-solution">
+       <summary>
+        Need a hint?
+       </summary>
+       <p>
+       </p>
+      </details>
+      <button class="primary" type="submit">
+       Check answer
+      </button>
+      <p class="feedback" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="lesson-section" id="assessment">
+     <h2>
+      Assessment
+     </h2>
+     <p>
+      Solve these independently. The notebook is available for your working. Exact expressions involving π and square roots are accepted where the question asks for an exact result.
+     </p>
+     <form id="assessment-form">
+      <fieldset data-assessment="join">
+       <legend>
+        Joined solids
+       </legend>
+       <div class="curved-task">
+        A cylinder radius 2 and height 6 is capped by two hemispheres. Find exterior area and volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Exterior area
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+        <label>
+         Volume
+         <input autocomplete="off" maxlength="60" name="a2" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="tube">
+       <legend>
+        Hollow cylinder
+       </legend>
+       <div class="curved-task">
+        A tube with radii 4 and 3 and length 5 is open at both ends. Find the material volume.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Material volume
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <fieldset data-assessment="inverse">
+       <legend>
+        Recover length
+       </legend>
+       <div class="curved-task">
+        A closed capsule radius 2 has total length 10. Find capacity, ignoring thickness.
+       </div>
+       <div class="fields vector-fields">
+        <label>
+         Capacity
+         <input autocomplete="off" maxlength="60" name="a1" required="" spellcheck="false" type="text"/>
+        </label>
+       </div>
+       <p class="feedback" role="status">
+       </p>
+      </fieldset>
+      <button class="primary" type="submit">
+       Submit assessment
+      </button>
+      <p class="feedback" id="assessment-result" role="status">
+      </p>
+     </form>
+    </section>
+    <div class="lesson-end">
+     <p aria-live="polite" id="lesson-completion">
+      Progress is saved automatically.
+     </p>
+     <a class="secondary" href="index.html">
+      ← All courses
+     </a>
+     <a class="primary" href="curved-5.html">
+      Next: From geometry to calculus →
+     </a>
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

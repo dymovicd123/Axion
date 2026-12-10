@@ -1,0 +1,81 @@
+/* Geometry-specific diagrams and construction area, using the existing Axion theme. */
+body[data-lesson^="plane-"] .lesson-section,body[data-lesson^="plane-"] [id^="problem-"]{scroll-margin-top:92px}
+body[data-lesson^="plane-"] .lesson-main{line-height:1.65}
+.plane-task{margin:14px 20px 12px;font-weight:400}
+.plane-diagram{margin:16px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--paper)}
+.plane-problem>.plane-diagram{margin:12px 20px}
+.plane-diagram svg{display:block;width:100%;max-height:320px;color:var(--ink)}
+.plane-diagram figcaption{padding:9px 14px;background:var(--subtle);font-size:.82rem;color:var(--muted);border-top:1px solid var(--border)}
+.plane-edge,.plane-circle{stroke:var(--accent);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.plane-face{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;vector-effect:non-scaling-stroke}
+.plane-aux{stroke:#a66e24;stroke-width:1.7;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.plane-dot{fill:var(--accent);stroke:var(--paper);stroke-width:1;vector-effect:non-scaling-stroke}
+.plane-label,.plane-dimension{font-size:14px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3;stroke-linejoin:round;pointer-events:none}
+.plane-grid{stroke:var(--border);stroke-width:.75;fill:none;opacity:.7}
+.plane-axis{stroke:var(--axis);stroke-width:1.2;fill:none}
+.plane-tick{font-size:11px;fill:var(--muted);pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:2}
+.plane-workspace{margin:16px 20px;border:1px solid var(--border);padding:14px;border-radius:8px;background:var(--paper)}
+.plane-workspace-head{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;align-items:baseline}
+.plane-toolbar{display:flex;flex-wrap:wrap;gap:6px}
+.plane-toolbar button,.plane-objects button,.plane-check button,.plane-inspection button{font-size:.8rem;padding:7px 9px;min-height:34px}
+.plane-toolbar button[aria-pressed="true"],.plane-objects button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.plane-tool-status{background:var(--subtle);padding:9px 12px;border-radius:5px;margin:10px 0;font-size:.88rem;min-height:40px}
+.plane-workspace-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,170px);gap:12px;align-items:start}
+.plane-canvas{min-width:0}
+.plane-canvas>svg{display:block;width:100%;background:var(--subtle);border:1px solid var(--border);border-radius:6px;touch-action:manipulation}
+.plane-view-controls{margin-top:7px}
+.plane-objects{border:1px solid var(--border);border-radius:6px;padding:10px;min-width:0}
+.plane-objects h4{margin:0 0 5px}
+.plane-objects p{margin:4px 0 8px}
+.plane-object-list{display:grid;gap:4px;max-height:280px;overflow:auto}
+.plane-object-list button{text-align:left;white-space:normal;line-height:1.3}
+.plane-built{stroke:#ad7627;stroke-width:2.2;fill:none;vector-effect:non-scaling-stroke}
+.plane-line{stroke-dasharray:5 4}
+.plane-given{stroke:var(--accent)}
+.plane-selected{stroke:#ca3d76;stroke-width:3.5}
+.plane-given-dot{fill:var(--accent)}
+.plane-selected-dot{fill:#ca3d76;stroke:var(--ink);stroke-width:1.7}
+.plane-hit{stroke:transparent;stroke-width:17;fill:none;pointer-events:stroke;vector-effect:non-scaling-stroke}
+.plane-pick{cursor:pointer;outline:none}.plane-pick:focus-visible .plane-built,.plane-pick:focus-visible .plane-dot{stroke:#ca3d76;stroke-width:3}
+.plane-inspection{font-size:.85rem;color:var(--muted);min-height:34px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0}
+.plane-check{border-top:1px solid var(--border);padding-top:10px;margin-top:10px}.plane-check p:empty{display:none}
+.plane-equation{padding:9px;overflow-x:auto}.plane-equation math{font-size:1.25rem}
+body[data-module="practice"][data-lesson^="plane-"] .lesson-main>.limit-problem-index{display:block!important}
+body[data-module="practice"][data-lesson^="plane-"] .limit-practice-group>h2{display:block!important;font-size:1.15rem;margin:20px 0 14px}
+@media(max-width:900px){.plane-workspace-grid{grid-template-columns:1fr}.plane-object-list{display:flex;flex-wrap:wrap;max-height:130px}.plane-objects{padding:8px}.plane-objects p{margin:0 0 5px}}
+@media(max-width:520px){.plane-workspace,.plane-problem>.plane-diagram{margin-inline:10px}.plane-workspace{padding:9px}.plane-task{margin-inline:12px}.plane-equation math{font-size:1.05rem}}
+
+.plane-more-tools{align-self:center;max-width:100%}.plane-more-tools summary{cursor:pointer;color:var(--accent);font-size:.84rem;font-weight:550;padding:7px}.plane-more-tools[open]{flex-basis:100%;padding:5px 0;border-top:1px solid var(--border)}.plane-more-tools .plane-toolbar{padding:4px 0}.plane-built.plane-given{stroke:var(--accent)}.plane-built.plane-selected{stroke:#ca3d76;stroke-width:3.5}.plane-workspace .plane-built.plane-circle{fill:none}.plane-workspace .plane-tool-status{color:var(--ink)}body[data-module="labs"][data-lesson^="plane-"] .lesson-main>.limit-problem-index{display:block!important}body[data-module="labs"][data-lesson^="plane-"] .quad-notebook{display:block}
+
+.plane-click-label{pointer-events:all;cursor:pointer}.plane-point-hit{pointer-events:all;cursor:pointer}.plane-constructed-dot{fill:#ad7627}.plane-workspace .plane-selected-dot{fill:#ca3d76}
+
+.plane-angle-arm{stroke:#ad7627;stroke-width:1.3;stroke-dasharray:4 4;fill:none;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* Ordinary problems use the whole drawing area; the object list stays within reach. */
+.plane-inline-workspace .plane-workspace-grid{display:block}
+.plane-inline-workspace .plane-objects{margin-top:8px}
+.plane-inline-workspace .plane-object-list{display:flex;flex-wrap:wrap;max-height:150px}
+.plane-inline-workspace .plane-objects summary{font-size:.86rem;font-weight:600;cursor:pointer;color:var(--accent)}
+.plane-inline-workspace .plane-objects p{margin:8px 0}
+.plane-inline-workspace .plane-canvas>svg{background:var(--paper);min-height:200px}
+.plane-givens{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.plane-givens p{flex-basis:100%;margin:4px 0;color:var(--muted)}
+.plane-given-chip{font-size:.81rem;background:var(--subtle);border:1px solid var(--border);border-radius:4px;padding:3px 7px;font-weight:500}
+.plane-base-face{fill:var(--accent-soft);fill-opacity:.55;stroke:none;pointer-events:none}
+.plane-triangle{fill:#ad7627;fill-opacity:.09}
+.plane-given-angle,.plane-equality{stroke:var(--ink);stroke-width:1.3;fill:none;pointer-events:none;vector-effect:non-scaling-stroke}
+.plane-dimension{font-size:13px;font-weight:600;pointer-events:none}
+.plane-workspace .plane-given-dot{fill:#b77924}
+.plane-workspace .plane-dot{stroke-width:1.4}
+.plane-workspace .plane-label{font-size:14px;font-weight:500}
+.plane-workspace .plane-tool-status{min-height:0}
+.plane-workspace .plane-inspection{min-height:26px}
+.plane-inline-workspace .plane-view-controls{gap:5px}
+@media(min-width:1250px){body[data-lesson^="plane-"] .lesson-shell{max-width:1440px;grid-template-columns:224px minmax(0,1080px);gap:28px}body[data-lesson^="plane-"] .lesson-main{padding-inline:32px}}
+@media(max-width:520px){.plane-inline-workspace .plane-canvas>svg{min-height:0}.plane-workspace .plane-toolbar button{padding:6px 8px}.plane-workspace .plane-label{font-size:16px}}
+.plane-measure-preview{stroke:#ca3d76;stroke-width:1.5;stroke-dasharray:4 4;fill:none;pointer-events:none;vector-effect:non-scaling-stroke}
+.plane-inline-workspace .plane-canvas>svg{max-height:480px}
+
+.plane-reasoning-note{margin:8px 0 12px;font-size:.86rem;color:var(--muted);line-height:1.5}.plane-inspection:empty{display:none}.plane-view-controls button[hidden]{display:none!important}
+
+.plane-given-angle.plane-selected{stroke:#ca3d76;stroke-width:2.5}
